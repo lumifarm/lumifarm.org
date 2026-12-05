@@ -1,0 +1,20 @@
+{{- /* 首頁首屏橫幅：樸爪農園實景照當橫幅背景，裡面放 {{< home_hero >}}…{{< /home_hero >}} 包住的內容。
+       照片只在這張橫幅裡，捲動時跟著往上走，後面的文字都在米白底上，不會跟照片重疊。
+       照片由 Hugo 壓縮：桌機 1280px、手機 800px；用 JPEG 不用 WebP，避免 Cloudflare 的
+       Hugo 0.141 不是 extended 版時編碼失敗。 */ -}}
+<div class="lf-hero">
+  {{- with site.Params.homepage.homepageImage }}
+    {{- with resources.Get . }}
+      {{- $large := .Resize "1280x q65" }}
+      {{- $small := .Resize "800x q72" }}
+  <img
+    class="lf-hero-photo nozoom"
+    src="{{ $large.RelPermalink }}"
+    srcset="{{ $small.RelPermalink }} 800w, {{ $large.RelPermalink }} 1280w"
+    sizes="(max-width: 1200px) 100vw, 1200px"
+    alt="樸爪農園：光農合作社群在桃園市中壢區的實踐基地"
+    fetchpriority="high">
+    {{- end }}
+  {{- end }}
+  {{ .Inner }}
+</div>

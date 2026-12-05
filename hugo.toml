@@ -31,7 +31,7 @@ theme = 'blowfish'
   [params.homepage]
     showRecent = false
     layout = "background"
-    # 首頁背景：樸爪農園實景照（放在 assets/，由 layouts/partials/home/background.html 縮圖）
+    # 首頁首屏橫幅照片：樸爪農園實景照（放在 assets/，由 layouts/shortcodes/home_hero.html 壓縮）
     homepageImage = "images/puzhua-farm.jpg"
 
   [params.article]

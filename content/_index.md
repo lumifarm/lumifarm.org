@@ -6,7 +6,7 @@ cascade:
   showAuthor: false
 ---
 
-<div class="lf-hero">
+{{< home_hero >}}
   <div class="lf-hero-panel">
     <p class="lf-hero-tagline">在桃園中壢，和你一起把土地種成食物森林</p>
     <p class="lf-hero-summary">
@@ -20,7 +20,7 @@ cascade:
     </div>
   </div>
   <div class="lf-hero-place">📍 樸爪農園・桃園市中壢區</div>
-</div>
+{{< /home_hero >}}
 
 <div style="max-width: 1000px; margin: 2rem auto 3rem auto; border-radius: 24px; overflow: hidden; position: relative; background: linear-gradient(120deg, var(--color-leaf-dark) 0%, var(--color-leaf) 55%, var(--color-sun) 130%); box-shadow: 0 8px 24px rgba(31, 77, 43, 0.25); padding: 2.5rem 2rem; text-align: center;">
   <div style="font-size: 0.9rem; font-weight: bold; letter-spacing: 0.1em; color: #fffdf7; opacity: 0.85; margin-bottom: 0.75rem;">🎮 用一款小遊戲，認識光農合作社群</div>

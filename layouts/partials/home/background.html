@@ -1,35 +1,13 @@
 {{- /* 覆寫 Blowfish 的 home/background.html：
-       1. 背景照片交給 Hugo 壓縮（桌機 1280px、手機 800px，JPEG；不用 WebP 是因為
-          Cloudflare 的 Hugo 0.141 不確定是不是 extended 版，WebP 編碼可能失敗）
-       2. 拿掉主題原本蓋在照片上 60% 的白色霧面，改成往下漸層融進米白底色
-       3. 沒用到的作者頭像區塊拿掉；內容區塊的 class 維持原樣（custom.css 靠它放寬首頁寬度） */ -}}
+       主題原本會把 homepageImage 固定在整個首頁後面當背景，捲動時內容文字會壓在照片上讀不清楚。
+       改成照片只放在首屏橫幅裡（見 layouts/shortcodes/home_hero.html），這裡只留標題與內容。
+       內容區塊的 class 維持原樣（custom.css 靠 section.prose.w-full 放寬首頁寬度）。 */ -}}
 <article class="prose dark:prose-invert max-w-full">
   <div class="relative">
     <div class="mx-auto max-w-7xl p-0">
-      <div class="relative sm:overflow-hidden">
-        {{- with .Site.Params.homepage.homepageImage }}
-          {{- with resources.Get . }}
-            {{- /* 照片在漸層底下，1280px、品質 65 看不出差別，檔案從 480KB 降到約 260KB */ -}}
-            {{- $large := .Resize "1280x q65" }}
-            {{- $small := .Resize "800x q72" }}
-            <div class="fixed inset-x-0 top-0 -z-10">
-              <img
-                id="background-image"
-                class="nozoom mt-0 mr-0 mb-0 ml-0 h-[1000px] w-full object-cover lf-home-bg"
-                src="{{ $large.RelPermalink }}"
-                srcset="{{ $small.RelPermalink }} 800w, {{ $large.RelPermalink }} 1280w"
-                sizes="100vw"
-                alt=""
-                role="presentation"
-                fetchpriority="high">
-              <div class="lf-home-bg-fade"></div>
-            </div>
-          {{- end }}
-        {{- end }}
-        <div class="relative flex flex-col items-center justify-center px-1 py-1 text-center">
-          <h1 class="mb-2 text-4xl font-extrabold text-neutral-800 lf-home-title">{{ .Site.Title }}</h1>
-          <section class="prose dark:prose-invert w-full">{{ .Content }}</section>
-        </div>
+      <div class="relative flex flex-col items-center justify-center px-1 py-1 text-center">
+        <h1 class="mb-2 text-4xl font-extrabold text-neutral-800">{{ .Site.Title }}</h1>
+        <section class="prose dark:prose-invert w-full">{{ .Content }}</section>
       </div>
     </div>
   </div>

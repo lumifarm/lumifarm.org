@@ -54,8 +54,8 @@ h1, h2, h3, .article-title, header h1 {
 /* ==========================================
    2. 全站米白底 + 陽光灑落漸層，取代原本的暗色森林照片
    ========================================== */
-/* 米白底只放在 html：首頁的樸爪農園背景照片是 z-index 負值的固定元素，
-   如果 body 也有底色，會把照片整個蓋住 */
+/* 底色只放在 html：body 被主題限制在 1280px 寬，如果 body 也有底色，
+   寬螢幕左右兩側會出現一條色差 */
 html {
     background-color: var(--color-cream) !important;
     background-image: radial-gradient(circle at 10% 10%, rgba(238, 162, 58, 0.16) 0, transparent 40%),
@@ -68,35 +68,35 @@ body {
     background: transparent !important;
 }
 
-/* 首頁背景照片：上方保留天空，往下漸層融進米白底色 */
-.lf-home-bg {
-    object-position: 30% 35%;
-}
-.lf-home-bg-fade {
-    position: absolute;
-    inset: 0;
-    height: 1000px;
-    background: linear-gradient(
-        to bottom,
-        rgba(250, 243, 226, 0.25) 0%,
-        rgba(250, 243, 226, 0) 25%,
-        rgba(250, 243, 226, 0) 55%,
-        var(--color-cream) 92%
-    );
-}
-.prose .lf-home-title {
-    text-shadow: 0 1px 14px rgba(255, 253, 247, 0.95), 0 0 2px rgba(255, 253, 247, 0.9);
-}
-
-/* 首屏：壓在照片上的半透明米白面板，確保文字在任何照片位置都讀得清楚 */
+/* 首屏橫幅：樸爪農園照片只在這張圓角橫幅裡（layouts/shortcodes/home_hero.html），
+   捲動時跟著往上走，後面的文字都在米白底上，不會壓在照片上 */
 .lf-hero {
-    min-height: calc(100vh - 220px);
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    min-height: min(78vh, 760px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
-    margin-bottom: 3rem;
+    padding: 2rem 1.5rem 1.25rem 1.5rem;
+    margin: 0.5rem auto 3rem auto;
+    box-shadow: 0 10px 30px rgba(63, 50, 38, 0.22);
+}
+.prose .lf-hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: 30% 65%;
+    z-index: 0;
+}
+.lf-hero-panel, .lf-hero-place {
+    position: relative;
+    z-index: 1;
 }
 .lf-hero-panel {
     max-width: 760px;
@@ -157,9 +157,9 @@ body {
     box-shadow: 0 2px 8px rgba(63, 50, 38, 0.15);
 }
 @media (max-width: 640px) {
-    .lf-hero { min-height: auto; }
+    .lf-hero { min-height: auto; padding: 0.75rem 0.75rem 1rem 0.75rem; border-radius: 20px; }
     /* 手機上先讓人看到農場照片，說明面板往下移 */
-    .lf-hero-panel { padding: 1.25rem 1.1rem; margin-top: 34vh; }
+    .lf-hero-panel { padding: 1.25rem 1.1rem; margin-top: 30vh; }
     .prose .lf-hero-tagline { font-size: 1.35rem; }
 }
 
