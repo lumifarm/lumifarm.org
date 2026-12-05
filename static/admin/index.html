@@ -3,9 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <title>光農後台管理系統</title>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- 固定版本並加上完整性校驗（SRI）：CDN 上的檔案若被竄改，瀏覽器會拒絕執行。
+         升級 Decap CMS 時，版本號和 integrity 要一起更新（hash 可在 data.jsdelivr.com 查到）。 -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/decap-cms.js"
+      integrity="sha256-P5JSwfRe0Oydfc/8H9O8lCfzEey2YnbYhkWSjyB3MTc="
+      crossorigin="anonymous"></script>
   </body>
 </html>

@@ -1,0 +1,14 @@
+# Cloudflare Pages 回應標頭設定（Hugo 會把 static/ 原樣複製到輸出目錄）
+# 注意：同一個標頭若被兩條規則都套用，Cloudflare 會用逗號合併數值，所以 /admin/ 只加全站沒有的標頭。
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/admin/*
+  Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
