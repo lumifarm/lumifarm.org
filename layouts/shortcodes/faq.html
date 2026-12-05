@@ -1,0 +1,10 @@
+{{- with .Page.Params.faq -}}
+<div style="display: flex; flex-direction: column; gap: 1.25rem; margin: 2rem 0 3rem 0;">
+  {{- range . }}
+  <section class="natural-card" style="border-radius: 16px; padding: 1.5rem 1.75rem;">
+    <h2 style="font-size: 1.3rem; margin: 0 0 0.75rem 0; padding-bottom: 0; color: var(--color-leaf);">{{ .q }}</h2>
+    <div style="line-height: 1.8;">{{ .a | markdownify }}</div>
+  </section>
+  {{- end }}
+</div>
+{{- end -}}

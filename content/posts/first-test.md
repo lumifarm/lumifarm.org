@@ -1,7 +1,12 @@
 ---
 title: 我們對生命理解的“道”（TAO）
+slug: tao-principles-ernst-gotsch
+aliases:
+  - /posts/first-test/
+author_name: Ernst Götsch
+translator: true
 date: 2026-03-28
-description: 探索如何透過模擬自然生態系統，建立一個多層次、高產且低維護的耕作模式。
+description: 趨合農法創始人恩斯特・戈奇（Ernst Götsch）〈生命理解的十五項原則〉中文全文，由光農合作社群經原作者授權翻譯整理（CC BY-NC-ND 4.0）。
 summary: 趨合農業（Syntropic
   Farming）不只是種田，更是一場關於生命能量的循環。透過高度密集的植物配對與修剪，我們可以在退化的土地上重新找回豐饒的森林生態。
 tags:

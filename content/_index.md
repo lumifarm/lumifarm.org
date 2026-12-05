@@ -1,6 +1,6 @@
 ---
 title: "光農合作社群 Luminous Farmer's Network"
-description: "我們是一個致力於推廣永續農耕與生態共生的合作社群。以樸爪農園為實驗基地，邀請大家在泥土中找回生活的節奏，重新建立人與土地的深厚連結。"
+description: "光農合作社群是 2024 年由林奕衡在桃園市中壢區創立的食農行動社群，以趨合農法（Syntropic Farming）經營樸爪農園的食物森林，舉辦工作坊、農務體驗與共食活動，歡迎報名參加或聯繫合作。"
 cascade:
   showDate: false
   showAuthor: false
@@ -23,8 +23,8 @@ cascade:
 
   <div style="margin-bottom: 2.5rem;">
     <p style="font-size: 1.3rem; line-height: 2; font-weight: 600;">
-      🌱 <strong>我們是誰：</strong>光農合作社群，是一群關心土地與食物未來的青農、志工與消費者組成的行動社群。<br>
-      🤝 <strong>我們在做什麼：</strong>用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。<br>
+      🌱 <strong>我們是誰：</strong>光農合作社群，是 2024 年由青農林奕衡在桃園中壢發起，一群關心土地與食物未來的青農、志工與消費者組成的行動社群。<br>
+      🤝 <strong>我們在做什麼：</strong>在中壢的樸爪農園實踐趨合農法，用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。<br>
       👉 <strong>你可以怎麼開始：</strong>從一場近期活動報名開始，實際走進田間認識我們。
     </p>
   </div>

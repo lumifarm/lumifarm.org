@@ -99,6 +99,25 @@ body > .main-menu .hidden.md\:flex a:hover {
     color: var(--color-sun) !important;
 }
 
+/* 綠色導覽列上「直接看得到」的元素也要白字：站名，以及手機版的搜尋、漢堡按鈕。
+   用 > 只選第一層，全螢幕彈窗裡的關閉鈕（也是 label[for=mobile-menu-toggle]）不會被選到。 */
+body > .main-menu > a,
+body > .main-menu .flex.md\:hidden > div > #search-button-mobile,
+body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
+    color: #fffdf7 !important;
+}
+
+/* 導覽列有 7 個項目，1200px 以下塞成一排會每個字斷成兩行，
+   這個寬度改用漢堡選單。 */
+@media (min-width: 768px) and (max-width: 1199px) {
+    body > .main-menu .hidden.md\:flex {
+        display: none !important;
+    }
+    body > .main-menu .flex.md\:hidden {
+        display: flex !important;
+    }
+}
+
 /* ==========================================
    3-1. 導覽列「支持我們」按鈕：陽光橘實心膠囊，跟報名系統的按鈕手感一致
    ========================================== */

@@ -1,0 +1,106 @@
+{{- /* 覆寫 Blowfish 的 schema.html：主題原本的 publisher/author 名稱是空字串，
+       這裡改從 data/org.yaml 產生組織、創辦人與 FAQ 的結構化資料。 */ -}}
+{{- /* 用 site.Data 而不是 hugo.Data：Cloudflare Pages 用 Hugo 0.141 建置，hugo.Data 要 0.156 才有 */ -}}
+{{- $d := site.Data.org -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $founderID := printf "%s#founder" $home -}}
+{{- $place := printf "%s%s" $d.area.region $d.area.locality -}}
+
+{{- $memberOf := slice -}}
+{{- range $d.founder.memberOf -}}
+  {{- $memberOf = $memberOf | append (dict "@type" "Organization" "name" .) -}}
+{{- end -}}
+
+{{- $founder := dict
+  "@type" "Person"
+  "@id" $founderID
+  "name" $d.founder.name
+  "alternateName" $d.founder.alternateName
+  "jobTitle" $d.founder.jobTitle
+  "description" $d.founder.description
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" $d.founder.alumniOf)
+  "knowsAbout" $d.founder.knowsAbout
+  "memberOf" $memberOf
+  "worksFor" (dict "@id" $orgID)
+  "url" (absURL "/about/")
+-}}
+
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" $d.name
+  "alternateName" $d.alternateName
+  "description" $d.description
+  "url" $home
+  "logo" (absURL $d.logo)
+  "email" $d.email
+  "foundingDate" $d.foundingDate
+  "foundingLocation" (dict "@type" "Place" "name" $place)
+  "areaServed" (dict "@type" "Place" "name" $place)
+  "address" (dict "@type" "PostalAddress" "addressLocality" $d.area.locality "addressRegion" $d.area.region "addressCountry" $d.area.country)
+  "knowsAbout" $d.knowsAbout
+  "sameAs" $d.sameAs
+  "founder" (dict "@id" $founderID)
+-}}
+
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+      "@type" "WebSite"
+      "@id" (printf "%s#website" $home)
+      "name" site.Title
+      "url" $home
+      "inLanguage" site.LanguageCode
+      "description" .Description
+      "publisher" (dict "@id" $orgID)) -}}
+  {{- $graph = $graph | append $org $founder -}}
+{{- else if eq .RelPermalink "/about/" -}}
+  {{- $graph = $graph | append (dict
+      "@type" "AboutPage"
+      "name" .Title
+      "url" .Permalink
+      "description" .Description
+      "inLanguage" site.LanguageCode
+      "about" (dict "@id" $orgID)
+      "mainEntity" (dict "@id" $orgID)) -}}
+  {{- $graph = $graph | append $org $founder -}}
+{{- else if .Params.faq -}}
+  {{- $questions := slice -}}
+  {{- range .Params.faq -}}
+    {{- $questions = $questions | append (dict
+        "@type" "Question"
+        "name" .q
+        "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify | htmlUnescape))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+      "@type" "FAQPage"
+      "name" .Title
+      "url" .Permalink
+      "inLanguage" site.LanguageCode
+      "mainEntity" $questions) -}}
+  {{- $graph = $graph | append $org -}}
+{{- else -}}
+  {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+  {{- $author := dict "@id" $orgID -}}
+  {{- with .Params.author_name -}}
+    {{- $author = dict "@type" "Person" "name" . -}}
+  {{- end -}}
+  {{- $article := dict
+      "@type" "Article"
+      "headline" .Title
+      "name" .Title
+      "url" .Permalink
+      "inLanguage" site.LanguageCode
+      "author" $author
+      "publisher" (dict "@id" $orgID)
+      "mainEntityOfPage" .Permalink -}}
+  {{- with .Description -}}{{- $article = merge $article (dict "description" .) -}}{{- end -}}
+  {{- with .PublishDate -}}{{- $article = merge $article (dict "datePublished" (.Format $iso8601)) -}}{{- end -}}
+  {{- with .Lastmod -}}{{- $article = merge $article (dict "dateModified" (.Format $iso8601)) -}}{{- end -}}
+  {{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" .) -}}{{- end -}}
+  {{- with .Params.translator -}}{{- $article = merge $article (dict "translator" (dict "@id" $orgID)) -}}{{- end -}}
+  {{- $graph = $graph | append $article $org -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

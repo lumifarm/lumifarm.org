@@ -1,2 +1,32 @@
+# 光農合作社群 www.lumifarm.org
+# 政策：歡迎搜尋引擎與「AI 搜尋即時引用」讀取本站；不同意拿本站內容訓練 AI 模型。
+# search = 一般搜尋；ai-input = AI 回答問題時即時讀取並引用；ai-train = 訓練模型
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# --- AI 搜尋／即時引用：放行 ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: DuckAssistBot
+Allow: /
+
+# --- AI 模型訓練：不放行 ---
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# --- 其他所有爬蟲（含 Google、Bing 一般搜尋）---
 User-agent: *
+Allow: /
+
 Sitemap: https://www.lumifarm.org/sitemap.xml

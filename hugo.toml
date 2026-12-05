@@ -1,5 +1,5 @@
 baseURL = 'https://www.lumifarm.org/'
-languageCode = 'zh-tw'
+languageCode = 'zh-TW'
 title = "光農合作社群"
 buildFuture = true
 theme = 'blowfish'
@@ -13,6 +13,8 @@ theme = 'blowfish'
   disableThemeToggle = true
   autoSwitchAppearance = false
   logo = "logo.webp"
+  # 社群分享與 AI 預覽用的縮圖（主題用 resources.Get 讀取，所以檔案要放在 assets/）
+  defaultSocialImage = "images/hero-field-day.jpg"
   
   # 👇 把它放在這裡！這才是 Blowfish 真正認得的護身符！
   copyright = "© { year } 光農合作社群 Luminous Farmer's Network。<br>除非另有說明，本網站上的所有原創素材（包含文字、圖片及視覺內容），其智慧財產權均屬光農合作社群所有。<br>部分內容依照創用 CC (Creative Commons) 授權條款分享，並已適當標註原創作者。<br>如需轉載或散佈本站原創內容，請<a href='/about' style='color: #4ade80; text-decoration: underline;'>與我們聯絡</a>。<br><br><a href='/admin' style='color: rgba(255,255,255,0.2); font-size: 0.8rem; text-decoration: none;' onmouseover=\"this.style.color='#4ade80'\" onmouseout=\"this.style.color='rgba(255,255,255,0.2)'\">⚙️ 管理員登入</a>"
@@ -79,6 +81,11 @@ theme = 'blowfish'
     name = "食農新日常"
     url = "https://game.lumifarm.org/"
     weight = 35
+
+  [[menu.main]]
+    name = "常見問題"
+    pageRef = "/faq"
+    weight = 38
 
   [[menu.main]]
     name = "支持我們"

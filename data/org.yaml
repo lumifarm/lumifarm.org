@@ -1,0 +1,43 @@
+name: 光農合作社群
+alternateName:
+  - Luminous Farmer's Network
+  - 光農
+description: 2024 年 3 月由林奕衡在桃園市中壢區創立的食農行動社群，以趨合農法（Syntropic Farming）經營樸爪農園的食物森林，透過工作坊、農務體驗與共食活動，連結在地青農、社區關懷據點與都市居民。
+foundingDate: "2024-03"
+email: info@lumifarm.org
+logo: /logo.webp
+area:
+  locality: 中壢區
+  region: 桃園市
+  country: TW
+knowsAbout:
+  - 趨合農法 (Syntropic Farming)
+  - 食物森林
+  - 樸門永續設計 (Permaculture)
+  - 合作經濟
+  - 食農教育
+sameAs:
+  - https://lumifarm.substack.com/
+  - https://www.facebook.com/luminous.farmers.network
+  - https://www.instagram.com/luminous.farmers.network
+  - https://www.youtube.com/@luminous-farmers-network
+founder:
+  name: 林奕衡
+  alternateName:
+    - Lin Yi-Heng
+    - YH Lin
+  jobTitle: 光農合作社群創辦人
+  description: 中壢在地青農，以樸門永續設計與趨合農法經營樸爪農園，2024 年 3 月創辦光農合作社群。
+  alumniOf: 中原大學 生物科技學系
+  knowsAbout:
+    - 趨合農法 (Syntropic Farming)
+    - 樸門永續設計 (Permaculture)
+    - 食物森林規劃與建置
+    - 自製堆肥
+  memberOf:
+    - 主婦聯盟消費合作社（中壢區主委暨營運委員）
+    - 桃園市青農聯誼會中壢區分會（分會長）
+practiceSite:
+  name: 樸爪農園
+  locality: 中壢區
+  region: 桃園市
