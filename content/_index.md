@@ -39,88 +39,167 @@ cascade:
   </div>
 
   <div style="margin-bottom: 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
-    <a href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: linear-gradient(135deg, #379654, var(--color-leaf-dark)); color: #fffdf7; padding: 14px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(47, 107, 62, 0.35); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 14px rgba(238, 162, 58, 0.45)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(47, 107, 62, 0.35)';">
+    <a href="#join" style="display: inline-block; background: linear-gradient(135deg, #379654, var(--color-leaf-dark)); color: #fffdf7; padding: 14px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(47, 107, 62, 0.35); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 14px rgba(238, 162, 58, 0.45)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(47, 107, 62, 0.35)';">
       查看近期活動並報名
     </a>
     <a href="/about" style="display: inline-block; border: 2px solid var(--color-bark); color: var(--color-soil); padding: 12px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: all 0.3s;" onmouseover="this.style.backgroundColor='var(--color-bark)'; this.style.color='#fffdf7';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--color-soil)';">
       深入了解
     </a>
   </div>
+</div>
 
-  <div style="display: flex; justify-content: center; gap: 1.5rem; align-items: center;">
-    <a href="https://lumifarm.substack.com" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
+<nav class="intent-nav" aria-label="你想怎麼參與">
+  <a href="#join">🤝 我想參加活動</a>
+  <a href="#learn">🌱 我想學趨合農法</a>
+  <a href="#partner">🏡 我想合作邀約</a>
+  <a href="#support">💚 我想支持光農</a>
+</nav>
+
+<section id="join" class="intent-section">
+  <div class="intent-eyebrow">🤝 我想參加活動</div>
+  <h2>近期活動</h2>
+  <p class="intent-lead">工作坊、農務體驗、共食與走讀，都在中壢與桃園各地舉辦，不需要任何農業經驗。點活動就能直接報名。</p>
+
+{{< upcoming_events >}}
+
+  <div class="intent-grid">
+    <a class="intent-card natural-card" href="/volunteer/">
+      <img src="/images/volunteer-recruitment.webp" alt="光農志工在樸爪農園田間" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>當志工，固定來田裡</h3>
+        <p>每月一次農務共食日，在樸爪農園一起整地、照顧食物森林，再來場一人一菜的田邊野餐。</p>
+        <span class="intent-card-link">看志工招募 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer">
+      <div class="intent-card-icon">🎫</div>
+      <div class="intent-card-body">
+        <h3>報名系統怎麼用？</h3>
+        <p>Google 帳號登入就能報名，報名資料自動帶入；報名後拿到專屬 QR Code，現場出示即可報到。換工活動報到後還會累積點數。</p>
+        <span class="intent-card-link">打開報名系統 →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="learn" class="intent-section">
+  <div class="intent-eyebrow">🌱 我想學趨合農法</div>
+  <h2>從這裡開始認識趨合農法</h2>
+  <p class="intent-lead">趨合農法（Syntropic Farming）模仿森林的自然演替，讓收穫與土地復育同時發生。這些是我們整理的入門資源，也記錄了我們在中壢的實踐。</p>
+  <div class="intent-grid">
+    <a class="intent-card natural-card" href="/posts/what-is-syntropic-farming/">
+      <img src="/images/lesson.webp" alt="光農合作社群的食農課程現場" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>什麼是趨合農法？</h3>
+        <p>核心概念、「趨合」一詞的由來，以及光農在桃園中壢樸爪農園的實踐。</p>
+        <span class="intent-card-link">閱讀入門文章 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="/posts/tao-principles-ernst-gotsch/">
+      <img src="/images/work.webp" alt="在樸爪農園的田間實作" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>生命理解的十五項原則</h3>
+        <p>趨合農法創始人 Ernst Götsch 的原文，經原作者授權的中文全文翻譯。</p>
+        <span class="intent-card-link">讀十五項原則 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="#newsletter">
+      <img src="/images/party.webp" alt="光農農務共食日的田邊野餐" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>光農電子報</h3>
+        <p>田野紀錄、國際農法轉譯與合作經濟觀察，最完整的內容都在電子報裡。</p>
+        <span class="intent-card-link">看最新電子報 →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="partner" class="intent-section">
+  <div class="intent-eyebrow">🏡 我想合作邀約</div>
+  <h2>一起讓食農走進更多地方</h2>
+  <p class="intent-lead">我們正在建立讓都市居民與在地青農互相信任的「社區食聯網」，歡迎各種形式的合作。來信請簡單說明需求，我們會盡快回覆。</p>
+  <div class="intent-grid">
+    <a class="intent-card natural-card" href="mailto:info@lumifarm.org?subject=合作洽詢：社區與團體">
+      <div class="intent-card-icon">🏘️</div>
+      <div class="intent-card-body">
+        <h3>社區與團體合作</h3>
+        <p>社區關懷據點、學校、合作社與企業團體，一起規劃食農課程、共購或農務體驗。</p>
+        <span class="intent-card-link">寄信洽詢 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="mailto:info@lumifarm.org?subject=邀約：演講或工作坊">
+      <div class="intent-card-icon">🎤</div>
+      <div class="intent-card-body">
+        <h3>演講與工作坊邀約</h3>
+        <p>趨合農法、食物森林、合作經濟與食農教育，可依場地與對象調整內容。</p>
+        <span class="intent-card-link">寄信邀約 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="mailto:info@lumifarm.org?subject=媒體採訪">
+      <div class="intent-card-icon">📰</div>
+      <div class="intent-card-body">
+        <h3>媒體採訪</h3>
+        <p>想了解光農合作社群與創辦人林奕衡，可以先看<span style="white-space: nowrap;">「關於我們」與「常見問題」</span>。</p>
+        <span class="intent-card-link">寄信聯繫 →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="support" class="intent-section">
+  <div class="intent-eyebrow">💚 我想支持光農</div>
+  <h2>讓永續在土地紮根</h2>
+  <p class="intent-lead">每一份支持都會投入樸爪農園的維護、知識轉譯，以及降低大家參與活動的門檻。</p>
+  <div class="intent-grid">
+    <a class="intent-card natural-card" href="/support/">
+      <div class="intent-card-icon">💚</div>
+      <div class="intent-card-body">
+        <h3>贊助光農</h3>
+        <p>LINE Pay 小額支持或銀行轉帳，也可以看看資金用途說明。</p>
+        <span class="intent-card-link">看支持方式 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="#subscribe">
+      <div class="intent-card-icon">💌</div>
+      <div class="intent-card-body">
+        <h3>訂閱電子報</h3>
+        <p>免費訂閱，第一時間收到新活動與田野紀錄。</p>
+        <span class="intent-card-link">馬上訂閱 →</span>
+      </div>
+    </a>
+    <div class="intent-card natural-card">
+      <div class="intent-card-icon">📣</div>
+      <div class="intent-card-body">
+        <h3>追蹤與分享</h3>
+        <p>追蹤我們的社群，把光農分享給可能有興趣的朋友。</p>
+        <div style="display: flex; gap: 1.25rem; align-items: center; margin-top: 0.75rem;">
+      <a href="https://lumifarm.substack.com" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-    </a>
-    <a href="https://www.facebook.com/luminous.farmers.network" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
+      </a>
+      <a href="https://www.facebook.com/luminous.farmers.network" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-    </a>
-    <a href="https://www.instagram.com/luminous.farmers.network" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
+      </a>
+      <a href="https://www.instagram.com/luminous.farmers.network" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-    </a>
-    <a href="https://www.youtube.com/@luminous-farmers-network" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
+      </a>
+      <a href="https://www.youtube.com/@luminous-farmers-network" target="_blank" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.501 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.377.55 9.377.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-    </a>
+      </a>
+      </div>
+      </div>
+    </div>
   </div>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin: 0 auto 4rem auto; max-width: 1200px;">
-
-  <div style="text-align: center;">
-    <img src="/images/lesson.webp" alt="永續農耕知識" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: 1.5rem; border-radius: 8px; border: 1px solid var(--color-bark-light);">
-    <h3 style="color: var(--color-leaf); font-size: 1.5rem; margin-top: 0; margin-bottom: 1rem; font-weight: bold;">永續農耕知識</h3>
-    <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.85; color: var(--color-soil);">匯集友善土地的農耕心法，從土壤復育到生態共建，打造開放的農業知識庫。</p>
-  </div>
-
-  <div style="text-align: center;">
-    <img src="/images/volunteer-recruitment.webp" alt="志工共學行動" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: 1.5rem; border-radius: 8px; border: 1px solid var(--color-bark-light);">
-    <h3 style="color: var(--color-leaf); font-size: 1.5rem; margin-top: 0; margin-bottom: 1rem; font-weight: bold;">志工共學行動</h3>
-    <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.85; color: var(--color-soil);">邀請多元背景的夥伴走入田間，在勞動中互相學習，體驗與自然共處的節奏。</p>
-  </div>
-
-  <div style="text-align: center;">
-    <img src="/images/party.webp" alt="農務共食派對" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: 1.5rem; border-radius: 8px; border: 1px solid var(--color-bark-light);">
-    <h3 style="color: var(--color-leaf); font-size: 1.5rem; margin-top: 0; margin-bottom: 1rem; font-weight: bold;">農務共食派對</h3>
-    <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.85; color: var(--color-soil);">結合產地到餐桌的概念，一人一菜共享美味，在汗水過後建立緊密的社群連結。</p>
-  </div>
-
-  <div style="text-align: center;">
-    <img src="/images/work.webp" alt="樸爪農園實作" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: 1.5rem; border-radius: 8px; border: 1px solid var(--color-bark-light);">
-    <h3 style="color: var(--color-leaf); font-size: 1.5rem; margin-top: 0; margin-bottom: 1rem; font-weight: bold;">樸爪農園實作</h3>
-    <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.85; color: var(--color-soil);">以樸爪農園為實驗基地，將理論化為實踐，展示生態農業在台灣的無限可能性。</p>
-  </div>
-
-</div>
-
-<div style="max-width: 800px; margin: 0 auto 4rem auto; text-align: center;">
-  <div style="font-size: 0.9rem; font-weight: bold; letter-spacing: 0.1em; color: var(--color-leaf); margin-bottom: 0.5rem;">🎫 光農活動報名系統</div>
-  <h2 style="margin: 0 0 1rem 0; padding-bottom: 0;">想參加活動？一個系統搞定報名到報到</h2>
-  <p style="opacity: 0.9; font-size: 1.05rem; line-height: 1.8; max-width: 640px; margin: 0 auto 2rem auto;">不用再私訊詢問還有沒有名額、手動轉帳對帳。我們有一套專屬的線上報名系統，從瀏覽活動、線上報名到現場報到，通通在同一個地方完成。</p>
-
-  <div class="natural-card" style="border-radius: 16px; padding: 2rem; text-align: left; display: inline-block; margin-bottom: 2rem;">
-    <ul style="list-style: none; padding: 0; margin: 0; font-size: 1.05rem;">
-      <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">✅ <span>瀏覽所有近期活動，隨時看剩餘名額</span></li>
-      <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">✅ <span>用 Google 帳號登入，報名資料自動帶入不用重複填</span></li>
-      <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">✅ <span>報名成功立即拿到專屬 QR Code，現場報到免排隊</span></li>
-      <li style="display: flex; align-items: flex-start; gap: 10px;">✅ <span>換工／志工活動報到後自動累積點數</span></li>
-    </ul>
-  </div>
-
-  <div>
-    <a href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: linear-gradient(135deg, #379654, var(--color-leaf-dark)); color: #fffdf7; padding: 14px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(47, 107, 62, 0.35); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 14px rgba(238, 162, 58, 0.45)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(47, 107, 62, 0.35)';">
-      前往報名系統 →
-    </a>
-  </div>
-</div>
+</section>
 
 ---
 
-## 📢 光農電子報精選
+## 📢 光農電子報精選 {#newsletter}
 <p style="opacity: 0.85; margin-bottom: 2rem; max-width: 700px;">我們最深入的觀察、田野紀錄與農法轉譯，都寫在 Substack 電子報裡。</p>
 {{< substack_latest >}}
 
 ---
 
-## 💌 訂閱光農電子報
+## 💌 訂閱光農電子報 {#subscribe}
 <div style="background: var(--color-card); border: 1px solid var(--color-bark-light); padding: 1rem; border-radius: 12px; margin-top: 1rem; margin-bottom: 3rem;">
   <iframe src="https://lumifarm.substack.com/embed" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
 </div>

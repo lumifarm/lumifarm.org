@@ -1,0 +1,69 @@
+{{- /* 近期活動：建置時向報名系統（Firestore）查詢尚未舉辦的活動，直接寫進 HTML，
+       讓不執行 JavaScript 的 AI 爬蟲也讀得到；訪客打開頁面時再由
+       assets/js/upcoming-events.js 重新抓一次，主辦方新增活動不必等官網重新部署。
+       兩邊的卡片 HTML 要保持一致。 */ -}}
+{{- $checkin := "https://checkin.lumifarm.org/" -}}
+{{- $url := "https://firestore.googleapis.com/v1/projects/lumifarm-event-checkin/databases/(default)/documents:runQuery" -}}
+{{- $nowUTC := now.UTC.Format "2006-01-02T15:04:05Z" -}}
+{{- $query := dict "structuredQuery" (dict
+      "from" (slice (dict "collectionId" "events"))
+      "where" (dict "fieldFilter" (dict
+          "field" (dict "fieldPath" "date")
+          "op" "GREATER_THAN_OR_EQUAL"
+          "value" (dict "timestampValue" $nowUTC)))
+      "orderBy" (slice (dict "field" (dict "fieldPath" "date") "direction" "ASCENDING"))
+      "limit" 4) -}}
+{{- $opts := dict "method" "post" "body" ($query | jsonify) "headers" (dict "Content-Type" "application/json") -}}
+{{- $events := slice -}}
+{{- with resources.GetRemote $url $opts -}}
+  {{- range (. | transform.Unmarshal) -}}
+    {{- with .document -}}{{- $events = $events | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $weekday := dict "Sun" "日" "Mon" "一" "Tue" "二" "Wed" "三" "Thu" "四" "Fri" "五" "Sat" "六" -}}
+
+<div id="upcoming-events-list" class="event-list" data-checkin="{{ $checkin }}">
+{{- range $events -}}
+  {{- $f := .fields -}}
+  {{- $id := path.Base .name -}}
+  {{- /* 台灣沒有日光節約時間，UTC 固定加 8 小時就是台北時間 */ -}}
+  {{- $tw := (time.AsTime (index $f "date").timestampValue).Add (time.ParseDuration "8h") -}}
+  {{- $price := 0 -}}{{- with index $f "price" -}}{{- with .integerValue -}}{{- $price = int . -}}{{- end -}}{{- end -}}
+  {{- $max := 0 -}}{{- with index $f "maxCap" -}}{{- with .integerValue -}}{{- $max = int . -}}{{- end -}}{{- end -}}
+  {{- $count := 0 -}}{{- with index $f "currentCount" -}}{{- with .integerValue -}}{{- $count = int . -}}{{- end -}}{{- end -}}
+  {{- $summary := "" -}}{{- with index $f "summary" -}}{{- with .stringValue -}}{{- $summary = . -}}{{- end -}}{{- end -}}
+  {{- $location := "" -}}{{- with index $f "location" -}}{{- with .stringValue -}}{{- $location = . -}}{{- end -}}{{- end -}}
+  <a class="event-item natural-card" href="{{ $checkin }}#/event?id={{ $id }}" target="_blank" rel="noopener noreferrer">
+    <div class="event-date">
+      <span class="event-month">{{ $tw.Format "1" }} 月</span>
+      <span class="event-day">{{ $tw.Format "2" }}</span>
+      <span class="event-weekday">週{{ index $weekday ($tw.Format "Mon") }}</span>
+    </div>
+    <div class="event-body">
+      <h3 class="event-title">{{ (index $f "title").stringValue }}</h3>
+      <div class="event-meta">
+        <span>🕒 {{ $tw.Format "15:04" }}</span>
+        {{- with $location }}<span>📍 {{ . }}</span>{{ end }}
+        <span>💰 {{ if gt $price 0 }}NT${{ $price }}{{ else }}免費{{ end }}</span>
+        <span>🎟️ {{ if gt $max 0 }}{{ $left := sub $max $count }}{{ if gt $left 0 }}剩 {{ $left }} 個名額{{ else }}已額滿{{ end }}{{ else }}名額不限{{ end }}</span>
+      </div>
+      {{- with $summary }}<p class="event-summary">{{ replace . "\n" " " | truncate 80 }}</p>{{ end }}
+      <span class="event-cta">查看詳情並報名 →</span>
+    </div>
+  </a>
+{{- else -}}
+  <div class="events-empty natural-card">
+    <p class="events-empty-title">目前沒有開放報名中的活動</p>
+    <p>新的工作坊與農務體驗會先公告在電子報和 Instagram，訂閱就不會錯過。</p>
+    <div class="events-empty-actions">
+      <a href="https://lumifarm.substack.com/" target="_blank" rel="noopener noreferrer">訂閱光農電子報</a>
+      <a href="https://www.instagram.com/luminous.farmers.network" target="_blank" rel="noopener noreferrer">追蹤 Instagram</a>
+    </div>
+  </div>
+{{- end -}}
+</div>
+<p class="events-all"><a href="{{ $checkin }}" target="_blank" rel="noopener noreferrer">到報名系統看全部活動 →</a></p>
+{{- /* 經過 fingerprint：內容一改網址就跟著變，瀏覽器不會沿用舊版快取 */ -}}
+{{- with resources.Get "js/upcoming-events.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
