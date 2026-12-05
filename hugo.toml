@@ -92,6 +92,34 @@ theme = 'blowfish'
     weight = 40
 
 # ==========================================
+# 頁尾選單：每一頁最下方都會出現，網站地圖放第一個
+# ==========================================
+  [[menu.footer]]
+    name = "🗺️ 網站地圖"
+    pageRef = "/sitemap"
+    weight = 10
+
+  [[menu.footer]]
+    name = "關於我們"
+    pageRef = "/about"
+    weight = 20
+
+  [[menu.footer]]
+    name = "常見問題"
+    pageRef = "/faq"
+    weight = 30
+
+  [[menu.footer]]
+    name = "活動報名系統"
+    url = "https://checkin.lumifarm.org/"
+    weight = 40
+
+  [[menu.footer]]
+    name = "聯絡我們"
+    url = "mailto:info@lumifarm.org"
+    weight = 50
+
+# ==========================================
 # 核心功能設定 (必須獨立出來，不能縮進到選單內)
 # ==========================================
 [markup]
