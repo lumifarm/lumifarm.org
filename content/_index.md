@@ -6,6 +6,22 @@ cascade:
   showAuthor: false
 ---
 
+<div class="lf-hero">
+  <div class="lf-hero-panel">
+    <p class="lf-hero-tagline">在桃園中壢，和你一起把土地種成食物森林</p>
+    <p class="lf-hero-summary">
+      🌱 <strong>我們是誰：</strong>光農合作社群，是 2024 年由青農林奕衡在桃園中壢發起，一群關心土地與食物未來的青農、志工與消費者組成的行動社群。<br>
+      🤝 <strong>我們在做什麼：</strong>在中壢的樸爪農園實踐趨合農法，用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。<br>
+      👉 <strong>你可以怎麼開始：</strong>從一場近期活動報名開始，實際走進田間認識我們。
+    </p>
+    <div class="lf-hero-actions">
+      <a class="lf-btn-primary" href="#join">查看近期活動並報名</a>
+      <a class="lf-btn-secondary" href="/about/">認識光農合作社群</a>
+    </div>
+  </div>
+  <div class="lf-hero-place">📍 樸爪農園・桃園市中壢區</div>
+</div>
+
 <div style="max-width: 1000px; margin: 2rem auto 3rem auto; border-radius: 24px; overflow: hidden; position: relative; background: linear-gradient(120deg, var(--color-leaf-dark) 0%, var(--color-leaf) 55%, var(--color-sun) 130%); box-shadow: 0 8px 24px rgba(31, 77, 43, 0.25); padding: 2.5rem 2rem; text-align: center;">
   <div style="font-size: 0.9rem; font-weight: bold; letter-spacing: 0.1em; color: #fffdf7; opacity: 0.85; margin-bottom: 0.75rem;">🎮 用一款小遊戲，認識光農合作社群</div>
   <h2 style="color: #fffdf7; font-size: 1.8rem; margin: 0 0 1rem 0; padding-bottom: 0;">食農新日常：從產地到餐桌的農業經濟民主之路</h2>
@@ -19,15 +35,7 @@ cascade:
   <img src="/images/hero-field-day.jpg" alt="光農合作社群夥伴在田間合影" width="2000" height="1125" fetchpriority="high" style="width: 100%; max-height: 500px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 30px rgba(63,50,38,0.25);" class="medium-zoom-image">
 </div>
 
-<div style="text-align: center; max-width: 800px; margin: 0 auto 6rem auto; color: var(--color-soil);">
-
-  <div style="margin-bottom: 2.5rem;">
-    <p style="font-size: 1.3rem; line-height: 2; font-weight: 600;">
-      🌱 <strong>我們是誰：</strong>光農合作社群，是 2024 年由青農林奕衡在桃園中壢發起，一群關心土地與食物未來的青農、志工與消費者組成的行動社群。<br>
-      🤝 <strong>我們在做什麼：</strong>在中壢的樸爪農園實踐趨合農法，用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。<br>
-      👉 <strong>你可以怎麼開始：</strong>從一場近期活動報名開始，實際走進田間認識我們。
-    </p>
-  </div>
+<div style="text-align: center; max-width: 800px; margin: 0 auto 5rem auto; color: var(--color-soil);">
 
   <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2.5rem; opacity: 0.9;">
     我們是一個致力於推廣永續農耕與生態共生的合作社群。以樸爪農園為實驗基地，我們透過開放的知識共享與實地農務參與，邀請大家在泥土中找回生活的節奏，重新建立人與土地的深厚連結。
@@ -37,15 +45,6 @@ cascade:
     <p style="font-size: 1.15rem; margin-bottom: 1rem;"><strong>我們的任務：</strong>透過舉辦共學工作坊、農務共食行動與志工參與，推廣友善土地的生態農法，讓永續生活成為人人皆可實踐的日常。</p>
     <p style="font-size: 1.15rem;"><strong>我們的願景：</strong>創造一個充滿生機、資源共享的生態圈，讓每一片土地都能重獲生機，並激發人類與自然和諧共存的無限可能。</p>
   </div>
-
-  <div style="margin-bottom: 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
-    <a href="#join" style="display: inline-block; background: linear-gradient(135deg, #379654, var(--color-leaf-dark)); color: #fffdf7; padding: 14px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(47, 107, 62, 0.35); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 14px rgba(238, 162, 58, 0.45)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(47, 107, 62, 0.35)';">
-      查看近期活動並報名
-    </a>
-    <a href="/about" style="display: inline-block; border: 2px solid var(--color-bark); color: var(--color-soil); padding: 12px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: all 0.3s;" onmouseover="this.style.backgroundColor='var(--color-bark)'; this.style.color='#fffdf7';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--color-soil)';">
-      深入了解
-    </a>
-  </div>
 </div>
 
 <nav class="intent-nav" aria-label="你想怎麼參與">
@@ -53,6 +52,7 @@ cascade:
   <a href="#learn">🌱 我想學趨合農法</a>
   <a href="#partner">🏡 我想合作邀約</a>
   <a href="#support">💚 我想支持光農</a>
+  <a href="/sitemap/">🗺️ 網站地圖</a>
 </nav>
 
 <section id="join" class="intent-section">

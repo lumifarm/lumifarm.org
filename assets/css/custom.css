@@ -54,13 +54,113 @@ h1, h2, h3, .article-title, header h1 {
 /* ==========================================
    2. 全站米白底 + 陽光灑落漸層，取代原本的暗色森林照片
    ========================================== */
-html, body {
+/* 米白底只放在 html：首頁的樸爪農園背景照片是 z-index 負值的固定元素，
+   如果 body 也有底色，會把照片整個蓋住 */
+html {
     background-color: var(--color-cream) !important;
     background-image: radial-gradient(circle at 10% 10%, rgba(238, 162, 58, 0.16) 0, transparent 40%),
         radial-gradient(circle at 90% 6%, rgba(47, 107, 62, 0.14) 0, transparent 36%),
         radial-gradient(circle at 50% 100%, rgba(138, 99, 57, 0.12) 0, transparent 45%) !important;
     background-attachment: fixed !important;
     background-size: cover !important;
+}
+body {
+    background: transparent !important;
+}
+
+/* 首頁背景照片：上方保留天空，往下漸層融進米白底色 */
+.lf-home-bg {
+    object-position: 30% 35%;
+}
+.lf-home-bg-fade {
+    position: absolute;
+    inset: 0;
+    height: 1000px;
+    background: linear-gradient(
+        to bottom,
+        rgba(250, 243, 226, 0.25) 0%,
+        rgba(250, 243, 226, 0) 25%,
+        rgba(250, 243, 226, 0) 55%,
+        var(--color-cream) 92%
+    );
+}
+.prose .lf-home-title {
+    text-shadow: 0 1px 14px rgba(255, 253, 247, 0.95), 0 0 2px rgba(255, 253, 247, 0.9);
+}
+
+/* 首屏：壓在照片上的半透明米白面板，確保文字在任何照片位置都讀得清楚 */
+.lf-hero {
+    min-height: calc(100vh - 220px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+.lf-hero-panel {
+    max-width: 760px;
+    background: rgba(255, 253, 247, 0.86);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(226, 210, 179, 0.8);
+    border-radius: 24px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 10px 30px rgba(63, 50, 38, 0.18);
+}
+.prose .lf-hero-tagline {
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-leaf-dark);
+    margin: 0 0 1rem 0;
+}
+.prose .lf-hero-summary {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    margin: 0 0 1.5rem 0;
+    text-align: left;
+}
+.lf-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+}
+.prose .lf-hero-actions a {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 9999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.prose .lf-hero-actions a:hover { transform: translateY(-2px); }
+.prose .lf-hero-actions .lf-btn-primary {
+    background: linear-gradient(135deg, #379654, var(--color-leaf-dark));
+    color: #fffdf7;
+    box-shadow: 0 2px 8px rgba(47, 107, 62, 0.35);
+}
+.prose .lf-hero-actions .lf-btn-secondary {
+    border: 2px solid var(--color-bark);
+    color: var(--color-soil);
+    background: rgba(255, 253, 247, 0.7);
+}
+.lf-hero-place {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-soil);
+    background: rgba(255, 253, 247, 0.85);
+    border-radius: 9999px;
+    padding: 0.35rem 1rem;
+    box-shadow: 0 2px 8px rgba(63, 50, 38, 0.15);
+}
+@media (max-width: 640px) {
+    .lf-hero { min-height: auto; }
+    /* 手機上先讓人看到農場照片，說明面板往下移 */
+    .lf-hero-panel { padding: 1.25rem 1.1rem; margin-top: 34vh; }
+    .prose .lf-hero-tagline { font-size: 1.35rem; }
 }
 
 button[id^="appearance-switcher"], .theme-toggle {
@@ -421,4 +521,58 @@ section.prose.w-full {
     .prose .event-item { gap: 0.9rem; padding: 0.9rem; }
     .event-date { flex-basis: 62px; }
     .event-day { font-size: 1.6rem; }
+}
+
+/* ==========================================
+   網站地圖（/sitemap/）
+   ========================================== */
+.sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0 2rem 0;
+}
+.sitemap-group {
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+}
+.prose .sitemap-group h2 {
+    margin: 0 0 0.75rem 0;
+    padding-bottom: 0;
+    font-size: 1.25rem;
+    color: var(--color-leaf);
+}
+.prose .sitemap-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.prose .sitemap-group li {
+    padding: 0;
+    margin: 0 0 0.75rem 0;
+}
+.prose .sitemap-group li a {
+    font-weight: 700;
+    color: var(--color-soil);
+}
+.prose .sitemap-group li.sitemap-sub {
+    margin: -0.35rem 0 0.6rem 1rem;
+    font-size: 0.95rem;
+}
+.prose .sitemap-group li.sitemap-sub a {
+    font-weight: 500;
+}
+.prose .sitemap-group li.sitemap-sub a::before {
+    content: "└ ";
+    opacity: 0.5;
+}
+.sitemap-note {
+    display: block;
+    font-size: 0.88rem;
+    opacity: 0.75;
+    line-height: 1.5;
+}
+.prose .sitemap-machine {
+    font-size: 0.9rem;
+    opacity: 0.75;
 }

@@ -8,6 +8,7 @@ Luminous Farmer's Network (光農合作社群) is a food-and-farming community f
 
 - [關於我們](https://www.lumifarm.org/about/)：社群介紹、實踐基地樸爪農園（桃園市中壢區）、創辦人林奕衡的經歷
 - [常見問題](https://www.lumifarm.org/faq/)：我們是誰、在哪裡、創辦人是誰、什麼是趨合農法、怎麼報名與聯繫
+- [網站地圖](https://www.lumifarm.org/sitemap/)：官網所有頁面與站外連結一覽
 
 ## 趨合農法
 

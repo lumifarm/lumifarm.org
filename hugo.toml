@@ -31,9 +31,8 @@ theme = 'blowfish'
   [params.homepage]
     showRecent = false
     layout = "background"
-    homepageImage = "images/food-forest-bg.webp"
-    # 背景遮罩：讓背景變暗，文字更顯眼
-    imageFilter = "brightness(0.4) contrast(1.1)"
+    # 首頁背景：樸爪農園實景照（放在 assets/，由 layouts/partials/home/background.html 縮圖）
+    homepageImage = "images/puzhua-farm.jpg"
 
   [params.article]
     showDate = true          # 👉 建議把日期打開，這樣「活動紀實」才有時間感
