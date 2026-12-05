@@ -1,0 +1,12 @@
+{{- /* 光農足跡頁：依年份列出官網上的活動紀錄（content/events），新增活動頁就會自動出現 */ -}}
+{{- $evs := where site.RegularPages "Section" "events" -}}
+{{- range $evs.GroupByDate "2006" "desc" }}
+<div class="natural-card" style="padding: 1.25rem 1.5rem; border-radius: 16px; margin-bottom: 1rem;">
+  <h3 style="margin-top: 0; color: var(--color-leaf);">{{ .Key }} 年・{{ len .Pages }} 場活動</h3>
+  <ul style="margin-bottom: 0;">
+    {{- range .Pages.ByDate }}
+    <li><span style="opacity: 0.7;">{{ .Date.Format "1/2" }}</span>　<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

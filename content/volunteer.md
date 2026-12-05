@@ -6,10 +6,6 @@ showDate: false
 showAuthor: false
 showReadingTime: false
 showWordCount: false
-menu:
-  main:
-    name: "志工招募"
-    weight: 40
 ---
 
 <div style="max-width: 800px; margin: 0 auto; text-align: center; line-height: 1.8; padding-top: 2rem;">

@@ -23,6 +23,7 @@
     <ul>
       {{ template "lf-sitemap-item" (dict "path" "/" "label" "首頁" "note" "光農合作社群是誰、近期活動與參與方式") }}
       {{ template "lf-sitemap-item" (dict "path" "/about") }}
+      {{ template "lf-sitemap-item" (dict "path" "/footprints") }}
       {{ template "lf-sitemap-item" (dict "path" "/faq") }}
     </ul>
   </section>
@@ -30,6 +31,7 @@
   <section class="sitemap-group natural-card">
     <h2>🤝 參加活動</h2>
     <ul>
+      {{ template "lf-sitemap-item" (dict "path" "/get-involved") }}
       {{ template "lf-sitemap-ext" (dict "url" "https://checkin.lumifarm.org/" "label" "活動報名系統" "note" "所有工作坊、農務體驗與共學活動的報名入口") }}
       {{ template "lf-sitemap-item" (dict "path" "/volunteer") }}
       {{ template "lf-sitemap-item" (dict "path" "/events" "label" "活動月曆" "note" "過去舉辦過的活動紀錄") }}
@@ -61,6 +63,7 @@
       {{ template "lf-sitemap-ext" (dict "url" "https://www.facebook.com/luminous.farmers.network" "label" "Facebook" "note" "活動公告與現場紀錄") }}
       {{ template "lf-sitemap-ext" (dict "url" "https://www.instagram.com/luminous.farmers.network" "label" "Instagram" "note" "田間日常與活動照片") }}
       {{ template "lf-sitemap-ext" (dict "url" "https://www.youtube.com/@luminous-farmers-network" "label" "YouTube" "note" "活動影片與講座") }}
+      {{ template "lf-sitemap-item" (dict "path" "/privacy") }}
     </ul>
   </section>
 

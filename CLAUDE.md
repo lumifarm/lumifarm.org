@@ -17,7 +17,7 @@
 - 正式環境是 **Hugo 0.141.0**（本機是較新的版本），所以：
   - 用 `site.Data`，不要用 `hugo.Data`；不要用 `try`。
   - 圖片處理用 `.Resize` 輸出 JPEG，不要轉 WebP。
-- repo 裡的 `public/` 是過期的舊輸出，Cloudflare 不會用到，不要依賴它。本機建置請輸出到 scratchpad：`hugo --gc --minify -d <scratchpad>/build`。
+- `public/` 已列入 `.gitignore`（Cloudflare 會自己建置），不要再 commit。本機建置請輸出到 scratchpad：`hugo --gc --minify -d <scratchpad>/build`。
 - 驗證正式站要用背景指令輪詢，不要用 `sleep`。
 
 ## 上稿
@@ -40,6 +40,9 @@
 - `static/llms.txt`：給 AI 的網站摘要。新增重要頁面時記得更新。
 - `static/robots.txt`：放行 AI 搜尋即時抓取的爬蟲，擋掉收集訓練資料的爬蟲。不要隨意改。
 - `content/sitemap.md`：網站地圖頁，由 `layouts/shortcodes/site_map.html` 自動列出頁面。
+- `content/privacy.md`：隱私權與個資保護，官網與報名系統共用（報名系統的資料維護、孩童報名、聯絡我們都連到這頁）。報名系統改變個資的蒐集或使用方式時要一起更新，並修改頁面上的「最後更新」日期。
+- `content/footprints.md`（光農足跡）：里程碑手動維護，活動紀錄由 `layouts/shortcodes/event_list.html` 從 `content/events` 自動列出。依內容規則不寫營收金額。
+- `content/get-involved.md`（參與光農）：所有參與方式的總入口，在主選單。
 
 ## 樣式
 

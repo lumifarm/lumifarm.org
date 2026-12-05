@@ -67,9 +67,9 @@ theme = 'blowfish'
     weight = 20
 
   [[menu.main]]
-    name = "志工招募"
-    pageRef = "/volunteer"
-    weight = 25
+    name = "參與光農"
+    pageRef = "/get-involved"
+    weight = 15
 
   [[menu.main]]
     name = "永續知識"
@@ -105,6 +105,16 @@ theme = 'blowfish'
     weight = 20
 
   [[menu.footer]]
+    name = "光農足跡"
+    pageRef = "/footprints"
+    weight = 25
+
+  [[menu.footer]]
+    name = "參與光農"
+    pageRef = "/get-involved"
+    weight = 28
+
+  [[menu.footer]]
     name = "常見問題"
     pageRef = "/faq"
     weight = 30
@@ -118,6 +128,11 @@ theme = 'blowfish'
     name = "聯絡我們"
     url = "mailto:info@lumifarm.org"
     weight = 50
+
+  [[menu.footer]]
+    name = "隱私權與個資保護"
+    pageRef = "/privacy"
+    weight = 60
 
 # ==========================================
 # 核心功能設定 (必須獨立出來，不能縮進到選單內)

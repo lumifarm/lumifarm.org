@@ -1,2 +1,6 @@
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Hugo 建置輸出：Cloudflare Pages 會自己建置，不進 git
+/public/
+/resources/_gen/
