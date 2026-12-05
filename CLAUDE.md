@@ -1,0 +1,59 @@
+# 光農合作社群官網（www.lumifarm.org）
+
+回覆一律使用**繁體中文**。
+
+## 相關網站
+
+| 網站 | 網址 | Repo / 技術 |
+|---|---|---|
+| 官網（本 repo） | https://www.lumifarm.org | `lumifarm/lumifarm.org`，Hugo + Blowfish 佈景主題（`themes/blowfish` 是 git submodule） |
+| 活動報名系統 | https://checkin.lumifarm.org | `lumifarm/lumifarm-event-checkin`，純前端 + Firebase，GitHub Pages。**存有身分證字號，資安上刻意和官網分開，不要合併** |
+| 食農新日常（遊戲） | https://game.lumifarm.org | 另一個專案 |
+| 電子報 | https://lumifarm.substack.com | Substack |
+
+## 部署
+
+- 推到 `main` 就會由 Cloudflare Pages（專案 `lumifarm-org`）自動建置上線，約 1 分鐘。使用者同意直接推 `main`。
+- 正式環境是 **Hugo 0.141.0**（本機是較新的版本），所以：
+  - 用 `site.Data`，不要用 `hugo.Data`；不要用 `try`。
+  - 圖片處理用 `.Resize` 輸出 JPEG，不要轉 WebP。
+- repo 裡的 `public/` 是過期的舊輸出，Cloudflare 不會用到，不要依賴它。本機建置請輸出到 scratchpad：`hugo --gc --minify -d <scratchpad>/build`。
+- 驗證正式站要用背景指令輪詢，不要用 `sleep`。
+
+## 上稿
+
+使用者說「上稿」或丟來文章／照片時，照 `.claude/skills/publish-post/SKILL.md` 的流程做。
+後台 `/admin`（Decap CMS）先保留，當作 Claude 額度用完時的備用上稿管道。
+
+## 內容規則
+
+- **本 repo 是公開的**。不公開的內容規則放在本機的 `CLAUDE.local.md`（不進 git），動內容前必讀。不要把那些規則抄進這個檔或 skill。
+- 創辦人是林奕衡。
+- 光農合作社群是「行動社群」，不要寫成「非營利組織」。成立於 2024 年 3 月，據點桃園市中壢區，實踐基地是樸爪農園。
+- 不放任何個資（身分證字號、電話、住址等）。
+- 組織與創辦人的事實集中在 `data/org.yaml`，結構化資料（JSON-LD）從這裡產生。事實有變動改這個檔，不要在模板裡寫死。
+
+## AEO（讓 AI 找得到我們）相關檔案
+
+- `layouts/partials/schema.html`：JSON-LD。首頁輸出 Organization + Person，`/about/` 輸出 AboutPage，有 `faq` front matter 的頁面輸出 FAQPage，其他頁面輸出 Article。
+- `content/faq.md`：常見問題，`faq` front matter 同時產生頁面和 FAQPage。
+- `static/llms.txt`：給 AI 的網站摘要。新增重要頁面時記得更新。
+- `static/robots.txt`：放行 AI 搜尋即時抓取的爬蟲，擋掉收集訓練資料的爬蟲。不要隨意改。
+- `content/sitemap.md`：網站地圖頁，由 `layouts/shortcodes/site_map.html` 自動列出頁面。
+
+## 樣式
+
+- 自然色系變數（`--color-soil`、`--color-leaf` 等）與 `.natural-card` 定義在 `assets/css/custom.css`。
+- Tailwind 的 `.prose` 會自己設定文字顏色，要改文字色得直接選到 `.prose`。
+- 圖片不想被點擊放大時加 `nozoom` class。
+- 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
+
+## 資安
+
+- `static/_headers`：Cloudflare Pages 回應標頭（HSTS、防嵌入等）。同一個標頭不要在兩條規則重複設定，Cloudflare 會用逗號合併成無效值。
+- `functions/api/auth.js`、`callback.js`：後台 GitHub 登入。權杖只能傳給 `https://www.lumifarm.org`，並且要驗證 state，不要放寬。
+- `static/admin/index.html`：Decap CMS 固定版本並加 SRI。升級時版本號和 integrity 要一起更新。
+
+## Commit
+
+- 訊息用中文寫一行重點，例如「新增文章：冬季修剪工作坊紀錄」。
