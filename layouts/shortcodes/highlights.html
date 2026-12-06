@@ -1,0 +1,73 @@
+{{- /* 首頁的成果數字、參加者回饋、這個季節的樸爪農園、合作夥伴與報導。資料在 data/highlights.yaml。
+       用法：{{< highlights "stats" >}}、"quotes"、"season"、"partners"（合作夥伴＋媒體報導） */ -}}
+{{- $h := site.Data.highlights -}}
+{{- $part := .Get 0 -}}
+
+{{- if eq $part "stats" }}
+<div class="lf-stats">
+  {{- range $h.stats }}
+  <div class="lf-stat">
+    <p class="lf-stat-value">{{ .value }}</p>
+    <p class="lf-stat-label">{{ .label }}</p>
+    {{- with .note }}<p class="lf-stat-note">{{ . }}</p>{{ end }}
+  </div>
+  {{- end }}
+</div>
+{{- with $h.stats_note }}<p class="lf-stats-note">{{ . }}</p>{{ end }}
+
+{{- else if eq $part "quotes" }}
+<div class="lf-quotes">
+  {{- range $h.quotes }}
+  <figure class="lf-quote natural-card">
+    <blockquote>{{ .text }}</blockquote>
+    <figcaption>— {{ .who }}{{ with .date }}，{{ . }}{{ end }}</figcaption>
+  </figure>
+  {{- end }}
+</div>
+
+{{- else if eq $part "season" }}
+{{- with $h.season }}
+{{- with .title }}<p class="lf-season-title">{{ . }}</p>{{ end }}
+<div class="lf-season">
+  {{- range $item := .items }}
+  <div class="lf-season-card natural-card">
+    {{- with $item.image }}<img src="{{ printf "/%s" . }}" alt="樸爪農園的{{ $item.name }}" loading="lazy" class="nozoom">{{ end }}
+    <div class="lf-season-body">
+      <h3>{{ .icon }} {{ .name }}</h3>
+      <p>{{ .text }}</p>
+    </div>
+  </div>
+  {{- end }}
+</div>
+{{- end }}
+
+{{- else if eq $part "partners" }}
+<div class="lf-trust">
+  {{- with $h.partners }}
+  <div class="lf-trust-block">
+    <h3>🤝 合作過的夥伴</h3>
+    <ul class="lf-partners">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </div>
+  {{- end }}
+  {{- with $h.media }}
+  <div class="lf-trust-block">
+    <h3>📰 媒體報導</h3>
+    <ul class="lf-media">
+      {{- range . }}
+      <li>
+        <span class="lf-media-meta">{{ with .date }}{{ . }}・{{ end }}{{ .outlet }}</span>
+        {{- if .url }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} ↗</a>
+        {{- else }}
+        <span class="lf-media-title">{{ .title }}</span>
+        {{- end }}
+        {{- with .note }}<span class="lf-media-note">{{ . }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</div>
+{{- end }}

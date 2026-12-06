@@ -812,3 +812,112 @@ article > section.prose > .min-w-0 {
 @media (min-width: 640px) {
     .prose img.lf-founder-about { float: right; width: 38%; margin: 0 0 1rem 1.5rem; }
 }
+
+/* =====================================================================
+   首頁：成果數字、參加者回饋、這個季節的樸爪農園、合作夥伴與報導
+   （layouts/shortcodes/highlights.html，資料在 data/highlights.yaml）
+   ===================================================================== */
+.lf-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 0.5rem 0;
+}
+.lf-stat {
+    background: var(--color-card);
+    border: 1px solid var(--color-bark-light);
+    border-radius: 16px;
+    padding: 1.1rem 0.75rem;
+    box-shadow: 0 3px 12px rgba(138, 99, 57, 0.1);
+}
+.prose .lf-stat p { margin: 0; }
+.prose .lf-stat-value {
+    font-family: "Noto Serif TC", serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-leaf);
+}
+.prose .lf-stat-label { font-weight: 700; color: var(--color-soil); line-height: 1.5; }
+.prose .lf-stat-note { font-size: 0.8rem; opacity: 0.7; }
+.prose .lf-stats-note { font-size: 0.8rem; opacity: 0.65; margin: 0.5rem 0 0 0; }
+
+.lf-quotes {
+    display: grid;
+    gap: 1.25rem;
+    text-align: left;
+}
+@media (min-width: 768px) {
+    .lf-quotes { grid-template-columns: 1fr 1fr; }
+}
+.prose .lf-quote {
+    margin: 0;
+    padding: 1.4rem 1.5rem 1.2rem 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.prose .lf-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-style: normal;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--color-soil);
+    quotes: "「" "」";
+}
+.prose .lf-quote blockquote::before { content: open-quote; }
+.prose .lf-quote blockquote::after { content: close-quote; }
+.prose .lf-quote figcaption { margin: 0; font-size: 0.85rem; color: var(--color-leaf); font-weight: 700; }
+
+.prose .lf-season-title { margin: 0 0 1.25rem 0; font-weight: 700; color: var(--color-bark); }
+.lf-season {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    text-align: left;
+}
+.prose .lf-season-card { border-radius: 16px; overflow: hidden; }
+.prose .lf-season-card img { margin: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.lf-season-body { padding: 1.2rem 1.4rem 1.3rem 1.4rem; }
+.prose .lf-season-body h3 { margin: 0 0 0.4rem 0; font-size: 1.2rem; color: var(--color-leaf); }
+.prose .lf-season-body p { margin: 0; line-height: 1.8; }
+
+.lf-trust {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    text-align: left;
+}
+@media (min-width: 768px) {
+    .lf-trust { grid-template-columns: 1fr 1.6fr; }
+}
+.prose .lf-trust-block h3 { margin: 0 0 0.75rem 0; font-size: 1.1rem; color: var(--color-soil); }
+.prose .lf-partners { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.prose .lf-partners li {
+    margin: 0;
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    background: var(--color-card);
+    border: 1px solid var(--color-bark-light);
+    font-weight: 700;
+    color: var(--color-soil);
+}
+.prose .lf-partners li::before, .prose .lf-media li::before { display: none; }
+.prose .lf-media { list-style: none; padding: 0; margin: 0; }
+.prose .lf-media li {
+    margin: 0;
+    padding: 0.7rem 0;
+    border-top: 1px dashed var(--color-bark-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.prose .lf-media li:first-child { border-top: none; padding-top: 0; }
+.prose .lf-media-meta { font-size: 0.8rem; opacity: 0.7; }
+.prose .lf-media a, .prose .lf-media-title { font-weight: 700; color: var(--color-leaf); text-decoration: none; }
+.prose .lf-media a:hover { text-decoration: underline; }
+.prose .lf-media-note { font-size: 0.88rem; opacity: 0.85; }

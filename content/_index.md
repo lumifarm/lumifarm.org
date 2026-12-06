@@ -57,6 +57,15 @@ cascade:
   </div>
 </section>
 
+<section id="voices" class="intent-section">
+  <div class="intent-eyebrow">💬 參加過的人怎麼說</div>
+  <h2>來自田間與課堂的回饋</h2>
+  <p class="intent-lead">每場活動結束後，我們都會請參加者填寫回饋問卷。這些是他們寫下的話（匿名）。</p>
+
+{{< highlights "quotes" >}}
+
+</section>
+
 <section id="about" class="intent-section">
   <div class="intent-eyebrow">🌾 認識光農</div>
   <h2>一群人，一片食物森林</h2>
@@ -73,6 +82,10 @@ cascade:
       <p class="lf-about-links"><a href="/about/">認識我們 →</a><a href="/footprints/">看光農足跡 →</a></p>
     </div>
   </div>
+
+{{< highlights "stats" >}}
+
+
 </section>
 
 <section id="founder" class="intent-section">
@@ -112,6 +125,14 @@ cascade:
 {{< shop_products limit="3" >}}
 
   <p class="lf-section-more"><a href="/shop/">看全部品項與預購表單 →</a></p>
+</section>
+
+<section id="season" class="intent-section">
+  <div class="intent-eyebrow">🌱 田裡現在長什麼</div>
+  <h2>這個季節的樸爪農園</h2>
+
+{{< highlights "season" >}}
+
 </section>
 
 <section id="learn" class="intent-section">
@@ -176,6 +197,10 @@ cascade:
       </div>
     </a>
   </div>
+
+{{< highlights "partners" >}}
+
+
 </section>
 
 <section id="support" class="intent-section">

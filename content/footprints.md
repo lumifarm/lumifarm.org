@@ -20,6 +20,7 @@ showDate: false
 
 **2025**
 
+- 1 月：林奕衡在中壢區慶祝農民節表彰大會獲表揚為優良青年農民（[自由時報報導](https://news.ltn.com.tw/news/life/breakingnews/4931069)）
 - 執行教育部青年署 Young 飛全球創新行動計畫，訪談 Agenda Götsch、Slow Food 等十餘個國際農業與食物組織，把國際經驗帶回桃園
 - 接受國立教育廣播電臺「幸福聯合國」專訪
 
