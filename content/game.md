@@ -77,6 +77,16 @@ faq:
 
 ---
 
+## 🌱 玩完想實際體驗？
+
+遊戲裡談到的合作、共購與食農教育，光農也在實際推動。工作坊和田間活動都公布在[活動報名系統](https://checkin.lumifarm.org/#/events)，玩過遊戲再來參加，會更有感。
+
+<div style="text-align: center; margin: 1.5rem 0 2rem 0;">
+  <a href="https://checkin.lumifarm.org/#/events" target="_blank" rel="noopener" style="display: inline-block; border: 2px solid var(--color-leaf); color: var(--color-leaf); padding: 10px 28px; border-radius: 99px; text-decoration: none; font-weight: bold;">📅 看看光農近期活動 →</a>
+</div>
+
+---
+
 ## 📚 內容從哪裡來
 
 - **初階**改編自洪敬舒的簡報《從產地到餐桌：如何經濟民主》與論文《合作的艱難：勞動合作社的比較利益－以勞動者觀點出發》，情境與案例都是改寫詮釋，不是逐字引用。
