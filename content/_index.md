@@ -19,7 +19,6 @@ cascade:
       <a class="lf-btn-secondary" href="/about/">認識光農合作社群</a>
     </div>
   </div>
-  <div class="lf-hero-place">📍 樸爪農園・桃園市中壢區</div>
 {{< /home_hero >}}
 
 <div style="max-width: 1000px; margin: 2rem auto 3rem auto; border-radius: 24px; overflow: hidden; position: relative; background: linear-gradient(120deg, var(--color-leaf-dark) 0%, var(--color-leaf) 55%, var(--color-sun) 130%); box-shadow: 0 8px 24px rgba(31, 77, 43, 0.25); padding: 2.5rem 2rem; text-align: center;">

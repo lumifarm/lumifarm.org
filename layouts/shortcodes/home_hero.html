@@ -1,8 +1,9 @@
-{{- /* 首頁首屏橫幅：樸爪農園實景照當橫幅背景，裡面放 {{< home_hero >}}…{{< /home_hero >}} 包住的內容。
-       照片只在這張橫幅裡，捲動時跟著往上走，後面的文字都在米白底上，不會跟照片重疊。
+{{- /* 首頁首屏：樸爪農園全景照在上（不被任何東西遮住，只在底部放一個地點小標籤），
+       {{< home_hero >}}…{{< /home_hero >}} 包住的說明卡片接在照片下方的米白底上。
        照片由 Hugo 壓縮：桌機 1280px、手機 800px；用 JPEG 不用 WebP，避免 Cloudflare 的
        Hugo 0.141 不是 extended 版時編碼失敗。 */ -}}
 <div class="lf-hero">
+  <div class="lf-hero-figure">
   {{- with site.Params.homepage.homepageImage }}
     {{- with resources.Get . }}
       {{- $large := .Resize "1280x q65" }}
@@ -16,5 +17,7 @@
     fetchpriority="high">
     {{- end }}
   {{- end }}
+    <div class="lf-hero-place">📍 樸爪農園・桃園市中壢區</div>
+  </div>
   {{ .Inner }}
 </div>
