@@ -46,6 +46,8 @@ products:
 pickup:
   - 市集擺攤現場取貨
   - 樸爪農園自取（中壢，時間地點另外約）
+  - 店到店取貨
+  - 宅配
 payment:
   - 轉帳
   - LINE Pay
@@ -65,18 +67,23 @@ markets:
   - date: "2026-11-22"
     name: 桃原農場成果展市集
     role: 代表光農合作社群（公共參與組）擺攤
+    items:
+      - product: pandan-coconut-cake
+      - name: 米布朗尼
+      - name: 酸梅湯
+      - name: 香茅香蘭茶
   - date: "2026-11-08"
     name: 中壢區芝芭里農村綠色市集・中壢青農農產品展售
     role: 樸爪農園擺攤
     image: images/shop/markets/2026-11-08-zhibali.jpg
-    image_alt: 樸爪農園的攤位：手寫價目板與香蘭椰汁糕、香料佛卡夏、香蘭香茅茶
+    image_alt: 樸爪農園攤位的手寫價目板：香蘭椰汁糕、香料佛卡夏、南洋沙嗲米麵包、香蘭布丁、香蘭香茅茶
     items:
       - product: pandan-coconut-cake
       - product: herb-focaccia
       - product: satay-rice-bread
       - product: pandan-pudding
       - product: pandan-lemongrass-tea
-  - date: ""
+  - date: "2025-03-07"
     name: 桃園市植樹節市集
     role: 代表樸爪農園擺攤
     image: images/shop/markets/arbor-day.jpg
@@ -88,7 +95,7 @@ markets:
     name: 中壢區芝芭里農村綠色市集・中壢青農農產品展售
     role: 樸爪農園擺攤
     image: images/shop/markets/2024-11-21-zhibali.jpg
-    image_alt: 中壢青農農產品展售的攤位，桌上有飲品、糯飯與商品介紹
+    image_alt: 中壢青農農產品展售的攤位，桌上有蜂蜜檸檬與商品介紹
     items:
       - name: 芭蕉米布朗尼
         price: 130
