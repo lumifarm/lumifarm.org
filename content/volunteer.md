@@ -49,3 +49,14 @@ showWordCount: false
   <img src="/images/volunteer-03.webp" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
   <img src="/images/volunteer-04.webp" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
 </div>
+
+<div class="natural-card" style="max-width: 800px; margin: 0 auto 4rem auto; border-radius: 16px; padding: 2rem; box-sizing: border-box;">
+  <h2 style="margin-top: 0; color: var(--color-leaf); font-size: 1.6rem;">📒 已加入的管理者與志工：光農合作社群工作日誌</h2>
+  <p style="line-height: 1.8;">在田裡做完工作後，用手機記一筆：做了什麼、花了多少時間、誰一起做，可以附上照片。收穫量、土壤檢測和農機保養也記在這裡。這些紀錄會整理成趨合農法的實證資料，用在之後的課程與分享。</p>
+  <ul style="line-height: 1.8;">
+    <li>目前的場域是<strong>樸爪農園</strong>，之後有其他場地也會一起記在這裡。</li>
+    <li>用 Google 帳號登入。只有加入名單的管理者與志工能使用，紀錄不對外公開。</li>
+    <li>想開始使用，請寫信到 <a href="mailto:info@lumifarm.org">info@lumifarm.org</a>，告訴我們你要用來登入的 Google 帳號。</li>
+  </ul>
+  <p style="margin-bottom: 0;"><a href="https://log.lumifarm.org/"><strong>開啟工作日誌 →</strong></a></p>
+</div>
