@@ -28,6 +28,7 @@ cascade:
   <a href="#learn">🌱 我想學趨合農法</a>
   <a href="#partner">🏡 我想合作邀約</a>
   <a href="#support">💚 我想支持光農</a>
+  <a class="intent-nav-tool" href="https://log.lumifarm.org/" title="給已加入名單的管理者與志工使用">📒 工作日誌（志工登入）</a>
 </nav>
 
 <section id="join" class="intent-section">

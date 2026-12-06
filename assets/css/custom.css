@@ -344,6 +344,11 @@ header nav ul li a {
     box-shadow: 0 2px 8px rgba(138, 99, 57, 0.12);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+/* 首頁快捷列裡給管理者與志工用的工作日誌入口，用葉綠色邊框和其他參與方式區分 */
+.prose .intent-nav a.intent-nav-tool {
+    border-color: var(--color-leaf);
+    color: var(--color-leaf);
+}
 .prose .intent-nav a:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 14px rgba(238, 162, 58, 0.35);
