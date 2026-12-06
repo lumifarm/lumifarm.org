@@ -25,6 +25,7 @@
   "worksFor" (dict "@id" $orgID)
   "url" (absURL "/about/")
 -}}
+{{- with $d.founder.image }}{{ $founder = merge $founder (dict "image" (absURL .)) }}{{ end -}}
 
 {{- $org := dict
   "@type" "Organization"

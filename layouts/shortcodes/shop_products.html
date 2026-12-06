@@ -1,9 +1,12 @@
 {{- /* 光農小舖的預購商品卡片：資料在 data/shop.yaml 的 products。
-       樣式仿樸爪農園市集價目卡（米色標籤、點點引線、右邊價格），定義在 assets/css/custom.css 的 .shop-*。 */ -}}
+       樣式仿樸爪農園市集價目卡（米色標籤、點點引線、右邊價格），定義在 assets/css/custom.css 的 .shop-*。
+       首頁用 {{< shop_products limit="3" >}} 只列前幾樣。 */ -}}
 {{- $shop := site.Data.shop -}}
+{{- $items := where $shop.products "available" true -}}
+{{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end -}}
 <div class="shop-board" id="shop-products">
   <div class="shop-grid">
-    {{- range where $shop.products "available" true }}
+    {{- range $items }}
     <div class="shop-card" id="{{ .id }}">
       <div class="shop-label">
         <p class="shop-brand">🌿 {{ $shop.brand }}</p>

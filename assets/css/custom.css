@@ -362,7 +362,7 @@ section.prose.w-full {
     text-align: center;
 }
 /* 區塊標題置中，卡片內文靠左比較好讀 */
-.intent-card, .event-item, .events-empty { text-align: left; }
+.intent-card, .event-item, .events-empty, .shop-card { text-align: left; }
 .prose .intent-section h2 {
     margin: 0 0 0.5rem 0;
     padding-bottom: 0;
@@ -735,4 +735,80 @@ article > section.prose > .min-w-0 {
     margin-inline: auto;
     width: 100%;
     max-width: 40rem;
+}
+
+/* =====================================================================
+   首頁「認識光農」：照片在左、具體做了哪些事在右（手機上下排）
+   ===================================================================== */
+.lf-about {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+    text-align: left;
+}
+@media (min-width: 768px) {
+    .lf-about { grid-template-columns: 1fr 1fr; }
+}
+.prose .lf-about img {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(63, 50, 38, 0.22);
+}
+.prose .lf-about-text p { margin: 0 0 0.9rem 0; line-height: 1.85; }
+.prose .lf-about-text ul { list-style: none; padding: 0; margin: 0 0 1rem 0; }
+.prose .lf-about-text li { padding: 0; margin: 0 0 0.6rem 0; line-height: 1.75; }
+.prose .lf-about-text li::before { display: none; }
+.prose .lf-about-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; }
+.prose .lf-about-links a,
+.prose .lf-section-more a { color: var(--color-leaf); font-weight: 700; text-decoration: none; }
+.prose .lf-about-links a:hover,
+.prose .lf-section-more a:hover { text-decoration: underline; }
+.prose .lf-section-more { margin: -0.5rem 0 0 0; }
+.lf-subscribe {
+    margin-top: 2.5rem;
+    padding: 1rem;
+    border-radius: 12px;
+    scroll-margin-top: 1.5rem;
+}
+
+/* 首頁「認識創辦人」：文字在左、照片在右（手機上照片在上） */
+.lf-founder {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+    text-align: left;
+}
+@media (min-width: 768px) {
+    .lf-founder { grid-template-columns: 3fr 2fr; }
+}
+.prose .lf-founder img {
+    margin: 0;
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(63, 50, 38, 0.22);
+}
+@media (max-width: 767px) {
+    .prose .lf-founder img { order: -1; max-height: 380px; }
+}
+.prose .lf-founder-text p { margin: 0 0 0.9rem 0; line-height: 1.85; }
+.prose .lf-founder-tags { list-style: none; padding: 0; margin: 0 0 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.prose .lf-founder-tags li {
+    margin: 0;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.85rem;
+    border-radius: 9999px;
+    background: var(--color-card);
+    border: 1px solid var(--color-bark-light);
+}
+.prose .lf-founder-tags li::before { display: none; }
+/* 關於我們頁的創辦人照片：寬螢幕靠右浮動，手機滿版 */
+.prose img.lf-founder-about { margin: 0 0 1rem 0; width: 100%; border-radius: 12px; }
+@media (min-width: 640px) {
+    .prose img.lf-founder-about { float: right; width: 38%; margin: 0 0 1rem 1.5rem; }
 }

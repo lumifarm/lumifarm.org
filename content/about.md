@@ -51,6 +51,8 @@ description: "光農合作社群是 2024 年由林奕衡在桃園市中壢區創
 
 <div class="natural-card" style="padding: 1.75rem; border-radius: 16px; margin-top: 1rem;">
 
+<img src="/images/founder-lin-yiheng.jpg" alt="光農合作社群創辦人林奕衡，捧著一籃自種的洛神花與蔬菜" width="800" height="818" loading="lazy" class="nozoom lf-founder-about">
+
 **林奕衡（Lin Yi-Heng）**，光農合作社群創辦人，中壢在地青農。
 
 在都市長大、沒有故鄉農地可以回去，為了弄懂食安與農地開發的問題，他到各地有機農場打工換宿，回來後從承租 80 坪的市民農園自耕自食開始，後來以樸門永續設計與趨合農法經營樸爪農園。2024 年 3 月，他發起光農合作社群，希望讓小農不只是農作物的供應者，而是維繫人與人情感的樞紐。
