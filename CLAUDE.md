@@ -52,6 +52,8 @@
 - 圖片不想被點擊放大時加 `nozoom` class。
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
 
+- 頁尾最下方的「光農網站列」（官網・活動報名・食農新日常遊戲・光農電子報・隱私權與個資保護・聯絡我們）在 `layouts/partials/extend-footer.html`。報名系統（`index.html`）和遊戲（`shared/suite.js`）各有一份相同的，改連結時三邊一起改。官網自己的頁面放在 `hugo.toml` 的 `menu.footer`，不要和網站列重複。
+
 ## 資安
 
 - `static/_headers`：Cloudflare Pages 回應標頭（HSTS、防嵌入等）。同一個標頭不要在兩條規則重複設定，Cloudflare 會用逗號合併成無效值。

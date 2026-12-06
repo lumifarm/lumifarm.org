@@ -92,7 +92,7 @@ theme = 'blowfish'
     weight = 40
 
 # ==========================================
-# 頁尾選單：每一頁最下方都會出現，網站地圖放第一個
+# 頁尾選單：每一頁最下方都會出現，網站地圖放第一個（只放官網自己的頁面）
 # ==========================================
   [[menu.footer]]
     name = "🗺️ 網站地圖"
@@ -124,20 +124,8 @@ theme = 'blowfish'
     pageRef = "/faq"
     weight = 30
 
-  [[menu.footer]]
-    name = "活動報名系統"
-    url = "https://checkin.lumifarm.org/"
-    weight = 40
-
-  [[menu.footer]]
-    name = "聯絡我們"
-    url = "mailto:info@lumifarm.org"
-    weight = 50
-
-  [[menu.footer]]
-    name = "隱私權與個資保護"
-    pageRef = "/privacy"
-    weight = 60
+  # 活動報名、電子報、隱私權、聯絡我們放在頁尾最下方的「光農網站列」
+  # （layouts/partials/extend-footer.html，三個網站共用同一排），這裡不重複
 
 # ==========================================
 # 核心功能設定 (必須獨立出來，不能縮進到選單內)

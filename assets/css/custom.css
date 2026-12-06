@@ -576,3 +576,44 @@ section.prose.w-full {
     font-size: 0.9rem;
     opacity: 0.75;
 }
+
+/* ==========================================
+   光農網站列（頁尾最下方）：官網、活動報名、遊戲三個網站共用同一排連結，
+   樣式也和另外兩個網站一致（見 layouts/partials/extend-footer.html）
+   ========================================== */
+.lf-network {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(63, 50, 38, 0.15);
+    text-align: center;
+    font-size: 0.9rem;
+}
+.lf-network-title {
+    margin: 0 0 0.4rem 0;
+    font-weight: bold;
+    color: var(--color-leaf-dark);
+}
+.lf-network ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0;
+}
+.lf-network li + li::before {
+    content: "・";
+    color: rgba(63, 50, 38, 0.4);
+}
+.lf-network a {
+    color: var(--color-leaf);
+    text-decoration: none;
+}
+.lf-network a:hover {
+    text-decoration: underline;
+}
+.lf-network a[aria-current="page"] {
+    font-weight: bold;
+    color: var(--color-leaf-dark);
+}
