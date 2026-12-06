@@ -7,8 +7,8 @@
 | 網站 | 網址 | Repo / 技術 |
 |---|---|---|
 | 官網（本 repo） | https://www.lumifarm.org | `lumifarm/lumifarm.org`，Hugo + Blowfish 佈景主題（`themes/blowfish` 是 git submodule） |
-| 活動報名系統 | https://checkin.lumifarm.org | `lumifarm/lumifarm-event-checkin`，純前端 + Firebase，GitHub Pages。**存有身分證字號，資安上刻意和官網分開，不要合併** |
-| 食農新日常（遊戲） | https://game.lumifarm.org | 另一個專案 |
+| 活動報名系統 | https://checkin.lumifarm.org | `lumifarm/lumifarm-event-checkin`，純前端 + Firebase，Cloudflare Pages（專案 `lumifarm-event-checkin`）。**存有身分證字號，資安上刻意和官網分開，不要合併** |
+| 食農新日常（遊戲） | https://game.lumifarm.org | `lumifarm/lumifarm-coop-game`，純前端，Cloudflare Pages（專案 `lumifarm-coop-game`）。不用登入、不碰報名系統的資料庫 |
 | 電子報 | https://lumifarm.substack.com | Substack |
 
 ## 部署
@@ -53,6 +53,10 @@
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
 
 - 頁尾最下方的「光農網站列」（官網・活動報名・食農新日常遊戲・光農電子報・隱私權與個資保護・聯絡我們）在 `layouts/partials/extend-footer.html`。報名系統（`index.html`）和遊戲（`shared/suite.js`）各有一份相同的，改連結時三邊一起改。官網自己的頁面放在 `hugo.toml` 的 `menu.footer`，不要和網站列重複。
+
+## 流量統計
+
+- Cloudflare Web Analytics（不用 Cookie），後台網站選「lumifarm.org」，用「主機」篩選三個網站。官網與遊戲由 Cloudflare 對整個網域自動加入；報名系統用 `Cache-Control: no-transform` 擋掉自動加入，改由自己的 `js/analytics.js` 只在公開頁面載入。不使用 Google Analytics。
 
 ## 資安
 
