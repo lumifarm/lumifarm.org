@@ -23,7 +23,7 @@ faq:
   - q: 想跟光農合作、邀請演講或採訪，要怎麼聯繫？
     a: 請寄信到 [info@lumifarm.org](mailto:info@lumifarm.org)，簡單說明合作內容或邀約主題，我們會盡快回覆。
   - q: 「食農新日常」遊戲是什麼？
-    a: 「食農新日常」是光農把同名工作坊的內容做成的免費線上遊戲。玩家扮演生產者與消費者合作社的發起人，體驗合作社怎麼經營、民主治理怎麼落實，又常在哪裡失敗。網址是 [game.lumifarm.org](https://game.lumifarm.org/)。
+    a: 「食農新日常」是光農把同名工作坊的內容做成的免費線上遊戲，分成兩關：初階「從產地到餐桌」扮演生產者與消費者合作社的發起人，體驗合作社怎麼經營、民主治理怎麼落實，又常在哪裡失敗；進階「轉型之路」要說服產業鏈上的各方，看看談成了是不是就公平。不用登入，課堂也能投影帶玩。詳見[遊戲介紹](/game/)，網址是 [game.lumifarm.org](https://game.lumifarm.org/)。
   - q: 怎麼持續收到光農的消息？
     a: 訂閱[光農電子報（Substack）](https://lumifarm.substack.com/)，或追蹤我們的 [Facebook](https://www.facebook.com/luminous.farmers.network) 與 [Instagram](https://www.instagram.com/luminous.farmers.network)。
 ---

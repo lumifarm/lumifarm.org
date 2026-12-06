@@ -78,7 +78,7 @@ theme = 'blowfish'
 
   [[menu.main]]
     name = "食農新日常"
-    url = "https://game.lumifarm.org/"
+    pageRef = "/game"
     weight = 35
 
   [[menu.main]]
@@ -113,6 +113,11 @@ theme = 'blowfish'
     name = "參與光農"
     pageRef = "/get-involved"
     weight = 28
+
+  [[menu.footer]]
+    name = "食農新日常遊戲"
+    pageRef = "/game"
+    weight = 29
 
   [[menu.footer]]
     name = "常見問題"

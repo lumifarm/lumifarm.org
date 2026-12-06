@@ -26,5 +26,5 @@ Luminous Farmer's Network (光農合作社群) is a food-and-farming community f
 
 ## 延伸資源
 
-- [食農新日常線上遊戲](https://game.lumifarm.org/)：體驗生產者與消費者合作社怎麼經營的免費網頁遊戲
+- [食農新日常線上遊戲](https://www.lumifarm.org/game/)：認識合作社的免費網頁遊戲，分初階「從產地到餐桌」（經營生產者＋消費者合作社）與進階「轉型之路」（說服各方、用轉型帳本檢視是否公平），不用登入，課堂可用主持模式投影帶玩。遊戲網址 https://game.lumifarm.org/
 - [光農電子報（Substack）](https://lumifarm.substack.com/)：田野紀錄、合作經濟與趨合農法文章

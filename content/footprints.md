@@ -28,7 +28,7 @@ showDate: false
 - 3 月：經原作者授權，翻譯趨合農法創始人 Ernst Götsch 的[〈生命理解的十五項原則〉](/posts/tao-principles-ernst-gotsch/)，免費公開
 - 「光農行動：中壢三民里跨世代綠色處方箋」獲信義房屋社區一家幸福獎
 - 文化部社造築夢培養皿「光農數位先遣隊」獲獎
-- 自己開發並上線[活動報名系統](https://checkin.lumifarm.org/)（線上報名、QR Code 報到）與食農教育遊戲[「食農新日常」](https://game.lumifarm.org/)
+- 自己開發並上線[活動報名系統](https://checkin.lumifarm.org/)（線上報名、QR Code 報到）與食農教育遊戲[「食農新日常」](/game/)
 
 </div>
 

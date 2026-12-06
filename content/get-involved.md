@@ -41,8 +41,8 @@ showDate: false
 
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">
     <h3 style="margin-top: 0; color: var(--color-leaf);">🎮 先在線上認識我們</h3>
-    <p>玩玩免費的網頁遊戲「食農新日常」，或讀讀我們的永續知識文章。</p>
-    <p style="margin-bottom: 0;"><a href="https://game.lumifarm.org/"><strong>玩遊戲 →</strong></a>　<a href="/posts/"><strong>看文章 →</strong></a></p>
+    <p>玩玩免費的網頁遊戲「食農新日常」（分初階、進階兩關，課堂也能用），或讀讀我們的永續知識文章。</p>
+    <p style="margin-bottom: 0;"><a href="/game/"><strong>認識遊戲 →</strong></a>　<a href="/posts/"><strong>看文章 →</strong></a></p>
   </div>
 
 </div>
