@@ -719,3 +719,18 @@ section.prose.w-full {
 .prose .preorder-status { margin: 10px 0 0; font-weight: 700; }
 .preorder-status.is-error { color: #b3261e; }
 .preorder-status.is-ok { color: var(--color-leaf); }
+
+/* =====================================================================
+   單頁內容置中：Blowfish 的單頁把標題與內文限制在 max-w-prose 但靠左，
+   寬螢幕右邊會空一大塊。這裡讓標題、內文一樣寬並置中。
+   ===================================================================== */
+#single_header,
+.article-content {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+article > section.prose > .min-w-0 {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 40rem;
+}

@@ -1,7 +1,7 @@
 {{- /* 光農小舖的預購商品卡片：資料在 data/shop.yaml 的 products。
        樣式仿樸爪農園市集價目卡（米色標籤、點點引線、右邊價格），定義在 assets/css/custom.css 的 .shop-*。 */ -}}
 {{- $shop := site.Data.shop -}}
-<div class="shop-board">
+<div class="shop-board" id="shop-products">
   <div class="shop-grid">
     {{- range where $shop.products "available" true }}
     <div class="shop-card" id="{{ .id }}">
