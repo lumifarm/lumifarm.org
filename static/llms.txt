@@ -10,7 +10,7 @@ Luminous Farmer's Network (光農合作社群) is a food-and-farming community f
 - [光農足跡](https://www.lumifarm.org/footprints/)：成立以來的里程碑、獲獎、媒體報導與歷年活動紀錄
 - [常見問題](https://www.lumifarm.org/faq/)：我們是誰、在哪裡、創辦人是誰、什麼是趨合農法、怎麼報名與聯繫
 - [網站地圖](https://www.lumifarm.org/sitemap/)：官網所有頁面與站外連結一覽
-- [隱私權與個資保護](https://www.lumifarm.org/privacy/)：官網與活動報名系統蒐集哪些個資、用途、保存與查詢刪除方式
+- [隱私權與個資保護](https://www.lumifarm.org/privacy/)：官網、活動報名系統與遊戲蒐集哪些個資、用途、保存與查詢刪除方式
 
 ## 趨合農法
 
