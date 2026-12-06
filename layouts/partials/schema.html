@@ -65,6 +65,49 @@
       "about" (dict "@id" $orgID)
       "mainEntity" (dict "@id" $orgID)) -}}
   {{- $graph = $graph | append $org $founder -}}
+{{- else if .Params.shop -}}
+  {{- /* 光農小舖：預購商品（Product + Offer）與下一次擺攤（Event），資料在 data/shop.yaml */ -}}
+  {{- $shop := site.Data.shop -}}
+  {{- $page := . -}}
+  {{- $items := slice -}}
+  {{- range $i, $p := where $shop.products "available" true -}}
+    {{- $desc := $p.desc -}}
+    {{- with $p.ingredients }}{{ $desc = printf "%s。材料：%s" $desc . }}{{ end -}}
+    {{- $items = $items | append (dict
+        "@type" "ListItem"
+        "position" (add $i 1)
+        "item" (dict
+          "@type" "Product"
+          "name" $p.name
+          "description" $desc
+          "image" (absURL $p.image)
+          "brand" (dict "@type" "Brand" "name" $shop.brand)
+          "offers" (dict
+            "@type" "Offer"
+            "price" (string $p.price)
+            "priceCurrency" "TWD"
+            "availability" "https://schema.org/PreOrder"
+            "url" (printf "%s#%s" $page.Permalink $p.id)
+            "seller" (dict "@id" $orgID)))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+      "@type" "CollectionPage"
+      "name" .Title
+      "url" .Permalink
+      "description" .Description
+      "inLanguage" site.LanguageCode
+      "publisher" (dict "@id" $orgID)
+      "mainEntity" (dict "@type" "ItemList" "itemListElement" $items)) -}}
+  {{- range $shop.upcoming -}}
+    {{- $graph = $graph | append (dict
+        "@type" "Event"
+        "name" (printf "%s（%s擺攤）" .name $shop.brand)
+        "startDate" .date
+        "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+        "location" (dict "@type" "Place" "name" (.place | default .name) "address" (dict "@type" "PostalAddress" "addressRegion" $d.area.region "addressCountry" $d.area.country))
+        "organizer" (dict "@id" $orgID)) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $org -}}
 {{- else if .Params.faq -}}
   {{- $questions := slice -}}
   {{- range .Params.faq -}}

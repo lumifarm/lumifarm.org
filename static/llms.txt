@@ -22,6 +22,7 @@ Luminous Farmer's Network (光農合作社群) is a food-and-farming community f
 - [參與光農](https://www.lumifarm.org/get-involved/)：所有參與方式的總入口（活動、志工、電子報、支持、合作邀約）
 - [活動報名系統](https://checkin.lumifarm.org/)：所有工作坊、農務體驗與共學活動的報名入口（Google 登入、QR Code 報到）
 - [志工招募](https://www.lumifarm.org/volunteer/)：每月農務共食日，不需要農業經驗
+- [光農小舖](https://www.lumifarm.org/shop/)：樸爪農園用自種香蘭、香茅做的手作點心與飲品（香蘭椰汁糕、香蘭布丁、香蘭香茅茶等），全部採預購；也列出到桃園中壢農村市集擺攤的紀錄與下一次擺攤時間
 - [支持我們](https://www.lumifarm.org/support/)：LINE Pay 贊助與資金用途
 
 ## 延伸資源

@@ -1,0 +1,56 @@
+{{- /* 光農小舖的市集擺攤：{{< shop_markets "upcoming" >}} 列出下一次擺攤，{{< shop_markets "past" >}} 列出參加過的市集。
+       資料在 data/shop.yaml 的 upcoming 與 markets。 */ -}}
+{{- $shop := site.Data.shop -}}
+{{- $which := .Get 0 | default "past" -}}
+{{- $products := dict -}}
+{{- range $shop.products }}{{ $products = merge $products (dict .id .) }}{{ end -}}
+
+{{- if eq $which "upcoming" -}}
+  {{- with $shop.upcoming -}}
+  <div class="shop-upcoming">
+    {{- range . }}
+    <div class="natural-card shop-upcoming-card">
+      <p class="shop-upcoming-date">📅 {{ time.Format "2006 年 1 月 2 日" (time.AsTime .date) }}{{ with .time }}　{{ . }}{{ end }}</p>
+      <p class="shop-upcoming-name">{{ .name }}</p>
+      {{- with .place }}<p class="shop-upcoming-place">📍 {{ . }}</p>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+  {{- else -}}
+  <div class="natural-card shop-upcoming-card shop-upcoming-card--empty">
+    <p class="shop-upcoming-name">下一次擺攤的時間地點還在安排中</p>
+    <p>確定後會公布在這裡，也會寫在<a href="https://lumifarm.substack.com/" target="_blank" rel="noopener">光農電子報</a>。等不及的話，可以先用下面的表單預購。</p>
+  </div>
+  {{- end -}}
+{{- else -}}
+  <div class="shop-markets">
+    {{- range $shop.markets }}
+    {{- $m := . }}
+    <div class="natural-card shop-market">
+      <div class="shop-market-body">
+        <p class="shop-market-date">{{ with .date }}{{ time.Format "2006 年 1 月 2 日" (time.AsTime .) }}{{ else }}日期待補{{ end }}</p>
+        <h3 class="shop-market-name">{{ .name }}</h3>
+        {{- with .role }}<p class="shop-market-role">{{ . }}</p>{{ end }}
+        {{- with .items }}
+        <ul class="shop-market-items">
+          {{- range . }}
+            {{- $it := . -}}
+            {{- with .product }}{{ $it = merge (index $products .) $it }}{{ end }}
+            <li>
+              {{- with $it.image }}<img src="{{ printf "/%s" . }}" alt="" class="nozoom" loading="lazy">{{ end }}
+              <span class="shop-market-item">
+                <strong>{{ $it.name }}</strong>{{ with $it.price }}<span class="shop-market-price">{{ . }} 元</span>{{ end }}
+                {{- with $it.desc }}<span class="shop-market-desc">{{ . }}</span>{{ end }}
+              </span>
+            </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{- with .image }}
+      <img class="shop-market-photo nozoom" src="{{ printf "/%s" . }}" alt="{{ $m.image_alt | default $m.name }}" loading="lazy">
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+{{- end -}}

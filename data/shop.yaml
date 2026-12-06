@@ -1,0 +1,108 @@
+# 光農小舖（/shop/）：預購商品、取貨付款方式、市集擺攤紀錄。
+# 頁面卡片、預購表單、結構化資料（JSON-LD）都從這個檔產生，改價格或加商品只要改這裡。
+# 價格單位是新台幣（元）。商品暫停預購就把 available 改成 false。
+# 依內容規則：不寫營收、銷售數量；照片不放可辨識的人臉。
+
+brand: 樸爪農園
+
+# ---------------------------------------------------------------- 目前接受預購的商品
+products:
+  - id: pandan-coconut-cake
+    name: 香蘭椰汁糕
+    price: 100
+    desc: 純椰漿・自產香蘭（中壢）
+    image: images/shop/products/coconut.jpg
+    available: true
+  - id: herb-focaccia
+    name: 香料佛卡夏
+    price: 100
+    desc: 手工製・加入本地香草
+    tags: [奶素]
+    image: images/shop/products/focaccia.jpg
+    available: true
+  - id: satay-rice-bread
+    name: 南洋沙嗲米麵包
+    price: 100
+    desc: 沙嗲南瓜醬，甜味來自南瓜
+    ingredients: 辣椒、薑黃、香蘭、香茅、橄欖油（有機）
+    image: images/shop/products/satay.jpg
+    available: true
+  - id: pandan-pudding
+    name: 香蘭布丁
+    price: 80
+    desc: 香甜滋味・自帶香蘭的芋香
+    # 組合優惠：每 bundle.qty 個算 bundle.price 元，剩下的照原價
+    bundle: { qty: 3, price: 200 }
+    image: images/shop/products/pudding.jpg
+    available: true
+  - id: pandan-lemongrass-tea
+    name: 香蘭香茅茶
+    price: 50
+    desc: 自家種植香蘭葉、香茅
+    image: images/shop/products/tea.jpg
+    available: true
+
+# ---------------------------------------------------------------- 預購表單的選項
+pickup:
+  - 市集擺攤現場取貨
+  - 樸爪農園自取（中壢，時間地點另外約）
+payment:
+  - 轉帳
+  - LINE Pay
+  - 取貨時付現金
+
+# ---------------------------------------------------------------- 下一次擺攤（確定後填上，結束後移到 markets）
+# 例：
+#   - date: 2027-01-10
+#     time: "09:00–13:00"
+#     name: 中壢區芝芭里農村綠色市集
+#     place: 中壢區芝芭里
+upcoming: []
+
+# ---------------------------------------------------------------- 參加過的市集（新的放最上面）
+# items 可以寫 product（對應上面的商品 id）或直接寫 name／price／desc。
+markets:
+  - date: "2026-11-22"
+    name: 桃原農場成果展市集
+    role: 代表光農合作社群（公共參與組）擺攤
+  - date: "2026-11-08"
+    name: 中壢區芝芭里農村綠色市集・中壢青農農產品展售
+    role: 樸爪農園擺攤
+    image: images/shop/markets/2026-11-08-zhibali.jpg
+    image_alt: 樸爪農園的攤位：手寫價目板與香蘭椰汁糕、香料佛卡夏、香蘭香茅茶
+    items:
+      - product: pandan-coconut-cake
+      - product: herb-focaccia
+      - product: satay-rice-bread
+      - product: pandan-pudding
+      - product: pandan-lemongrass-tea
+  - date: ""
+    name: 桃園市植樹節市集
+    role: 代表樸爪農園擺攤
+    image: images/shop/markets/arbor-day.jpg
+    image_alt: 植樹節市集的樸爪農園攤位，桌上擺著洛神花果醬
+    items:
+      - name: 洛神花果醬
+      - product: pandan-coconut-cake
+  - date: "2024-11-21"
+    name: 中壢區芝芭里農村綠色市集・中壢青農農產品展售
+    role: 樸爪農園擺攤
+    image: images/shop/markets/2024-11-21-zhibali.jpg
+    image_alt: 中壢青農農產品展售的攤位，桌上有飲品、糯飯與商品介紹
+    items:
+      - name: 芭蕉米布朗尼
+        price: 130
+        desc: 自產芭蕉、有機燕麥粉、米穀粉、公平貿易可可粉、82% 巧克力豆、無糖豆奶、雞蛋、糖、橄欖油・約 95 克
+        image: images/shop/products/brownie.jpg
+      - name: 南瓜米肉桂捲
+        price: 200
+        desc: 糙米粉、蕎麥粉、白米粉、在來米粉、自培糙米酵母、肉桂粉、椰子蜜糖、楓糖、自產友善南瓜等・約 110 克
+        image: images/shop/products/cinnamon.jpg
+      - name: 蜂蜜檸檬
+        price: 60
+        desc: 在地養蜂園蜂蜜、在地萊姆園檸檬、水・約 450 克
+        image: images/shop/products/lemon.jpg
+      - name: 手作洛神蜜餞
+        price: 120
+        desc: 在地小農新鮮洛神、白砂糖、在地萊姆園檸檬・約 150 克
+        image: images/shop/products/roselle.jpg

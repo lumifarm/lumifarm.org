@@ -82,6 +82,11 @@ theme = 'blowfish'
     weight = 35
 
   [[menu.main]]
+    name = "光農小舖"
+    pageRef = "/shop"
+    weight = 37
+
+  [[menu.main]]
     name = "常見問題"
     pageRef = "/faq"
     weight = 38
@@ -120,9 +125,14 @@ theme = 'blowfish'
     weight = 29
 
   [[menu.footer]]
+    name = "光農小舖"
+    pageRef = "/shop"
+    weight = 30
+
+  [[menu.footer]]
     name = "常見問題"
     pageRef = "/faq"
-    weight = 30
+    weight = 32
 
   # 活動報名、電子報、隱私權、聯絡我們放在頁尾最下方的「光農網站列」
   # （layouts/partials/extend-footer.html，三個網站共用同一排），這裡不重複

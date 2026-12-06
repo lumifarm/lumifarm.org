@@ -1,0 +1,55 @@
+{{- /* 光農小舖的預購表單：商品、取貨與付款選項都來自 data/shop.yaml。
+       送出時經光農的寄信中繼站（lumifarm-event-checkin 的 worker/mailer.js，kind = "preorder"）
+       寄到 info@lumifarm.org，要通過 Cloudflare Turnstile 防機器人驗證。不存進任何資料庫。
+       程式在 assets/js/preorder.js。 */ -}}
+{{- $shop := site.Data.shop -}}
+<form id="preorder-form" class="natural-card preorder" novalidate>
+  <fieldset class="preorder-items">
+    <legend>想預購的品項與數量</legend>
+    {{- range where $shop.products "available" true }}
+    <div class="preorder-item" data-name="{{ .name }}" data-price="{{ .price }}"{{ with .bundle }} data-bundle-qty="{{ .qty }}" data-bundle-price="{{ .price }}"{{ end }}>
+      <label for="qty-{{ .id }}">
+        <span class="preorder-item-name">{{ .name }}</span>
+        <span class="preorder-item-price">{{ .price }} 元{{ with .bundle }}（{{ .qty }} 個 {{ .price }} 元）{{ end }}</span>
+      </label>
+      <input id="qty-{{ .id }}" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" aria-label="{{ .name }}數量">
+    </div>
+    {{- end }}
+    <p class="preorder-total">預估金額：<strong id="preorder-total">0</strong> 元<span>（實際金額以我們回信確認為準）</span></p>
+  </fieldset>
+
+  <div class="preorder-fields">
+    <label>稱呼 <span class="preorder-req">必填</span>
+      <input id="po-name" type="text" maxlength="50" autocomplete="name" required>
+    </label>
+    <label>Email <span class="preorder-req">必填，用來回信確認訂單</span>
+      <input id="po-email" type="email" maxlength="200" autocomplete="email" required>
+    </label>
+    <label>電話 <span class="preorder-opt">選填，取貨當天方便聯絡</span>
+      <input id="po-phone" type="tel" maxlength="30" autocomplete="tel">
+    </label>
+    <label>取貨方式 <span class="preorder-req">必填</span>
+      <select id="po-pickup" required>
+        <option value="">請選擇</option>
+        {{- range $shop.pickup }}<option>{{ . }}</option>{{ end }}
+      </select>
+    </label>
+    <label>付款方式 <span class="preorder-req">必填</span>
+      <select id="po-payment" required>
+        <option value="">請選擇</option>
+        {{- range $shop.payment }}<option>{{ . }}</option>{{ end }}
+      </select>
+    </label>
+    <label class="preorder-wide">備註 <span class="preorder-opt">選填，例如希望取貨的日期、過敏或其他需求</span>
+      <textarea id="po-note" rows="3" maxlength="1000"></textarea>
+    </label>
+  </div>
+
+  <div id="preorder-turnstile" class="preorder-turnstile"></div>
+  <p class="preorder-privacy">預購資料直接寄到光農的信箱，只用來確認這筆訂單、聯絡取貨，不存進資料庫。詳見<a href="/privacy/">隱私權與個資保護</a>。</p>
+  <button type="submit" id="preorder-submit" class="preorder-submit">送出預購</button>
+  <p id="preorder-status" class="preorder-status" role="status" aria-live="polite"></p>
+</form>
+{{- with resources.Get "js/preorder.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

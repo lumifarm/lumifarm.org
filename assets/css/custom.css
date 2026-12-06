@@ -617,3 +617,105 @@ section.prose.w-full {
     font-weight: bold;
     color: var(--color-leaf-dark);
 }
+
+/* =====================================================================
+   光農小舖（/shop/）：商品卡仿樸爪農園的市集價目卡，資料在 data/shop.yaml
+   ===================================================================== */
+.shop-board {
+    background: #2c5a2e;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 1.5rem 0 2rem;
+}
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+}
+.shop-card {
+    display: flex;
+    flex-direction: column;
+    background: #f6efe0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.prose .shop-label { padding: 12px 16px 10px; border-bottom: 2px solid #d9c9a6; }
+.prose .shop-brand { margin: 0; font-size: 0.75rem; color: #7a6a4f; letter-spacing: 0.1em; }
+.prose .shop-head { display: flex; align-items: baseline; gap: 8px; }
+.prose .shop-name { margin: 0.1rem 0 0.2rem; font-size: 1.35rem; color: #5b4630; letter-spacing: 0.08em; }
+.shop-leader { flex: 1; border-bottom: 2px dotted #b9a682; transform: translateY(-6px); min-width: 16px; }
+.prose .shop-price { margin: 0; font-size: 1.6rem; color: #5b4630; font-weight: 600; white-space: nowrap; }
+.prose .shop-price small { font-size: 0.75rem; margin-left: 2px; }
+.prose .shop-desc { margin: 0; font-size: 0.85rem; color: #5b4630; line-height: 1.6; }
+.prose .shop-badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.shop-badge { display: inline-block; background: #3f6a3c; color: #f6efe0; font-size: 0.8rem; font-weight: 700; padding: 2px 12px; border-radius: 999px; }
+.shop-badge--soft { background: #e6dcc4; color: #5b4630; }
+.prose img.shop-photo { margin: 0; width: 100%; aspect-ratio: 4 / 3; flex-grow: 1; object-fit: cover; display: block; }
+
+/* 下一次擺攤 */
+.shop-upcoming { display: grid; gap: 12px; margin: 1rem 0 1.5rem; }
+.prose .shop-upcoming-card { padding: 16px 20px; border-radius: 14px; }
+.prose .shop-upcoming-card p { margin: 0.2rem 0; }
+.prose .shop-upcoming-date { font-weight: 700; color: var(--color-leaf); }
+.prose .shop-upcoming-name { font-weight: 700; font-size: 1.1rem; }
+
+/* 參加過的市集 */
+.shop-markets { display: grid; gap: 18px; margin: 1rem 0 2rem; }
+.prose .shop-market { display: grid; grid-template-columns: 1fr; border-radius: 16px; overflow: hidden; }
+@media (min-width: 768px) {
+    .prose .shop-market { grid-template-columns: 3fr 2fr; }
+}
+.prose .shop-market-body { padding: 16px 20px; }
+.prose .shop-market-date { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--color-bark); }
+.prose .shop-market-name { margin: 0.2rem 0; font-size: 1.15rem; }
+.prose .shop-market-role { margin: 0 0 0.5rem; font-size: 0.9rem; opacity: 0.8; }
+.prose .shop-market-items { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.prose .shop-market-items li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; margin: 0; border-top: 1px dashed #d9c9a6; }
+.prose .shop-market-items li::before { display: none; }
+.prose .shop-market-items img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; margin: 0; flex-shrink: 0; }
+.shop-market-item { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.95rem; }
+.shop-market-price { color: var(--color-leaf); font-weight: 700; }
+.shop-market-desc { flex-basis: 100%; font-size: 0.8rem; opacity: 0.8; line-height: 1.5; }
+.prose img.shop-market-photo { margin: 0; width: 100%; height: 100%; min-height: 200px; max-height: 420px; object-fit: cover; display: block; }
+
+/* 預購表單 */
+.prose .preorder { padding: 20px; border-radius: 16px; margin: 1rem 0 2rem; }
+.preorder fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.prose .preorder legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.preorder-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #d9c9a6; }
+.preorder-item label { display: flex; flex-direction: column; }
+.preorder-item-name { font-weight: 700; }
+.preorder-item-price { font-size: 0.85rem; opacity: 0.8; }
+.preorder-item input { width: 5.5rem; text-align: center; }
+.prose .preorder-total { margin: 10px 0 0; }
+.preorder-total span { font-size: 0.8rem; opacity: 0.75; margin-left: 4px; }
+.preorder-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; }
+.preorder-fields label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 0.95rem; }
+.preorder-wide { grid-column: 1 / -1; }
+.preorder-req, .preorder-opt { font-weight: 400; font-size: 0.8rem; opacity: 0.7; }
+.preorder input, .preorder select, .preorder textarea {
+    border: 1px solid #cdbd99;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #fffdf7;
+    color: var(--color-soil);
+    font: inherit;
+    font-weight: 400;
+}
+.preorder input:focus, .preorder select:focus, .preorder textarea:focus { outline: 2px solid var(--color-leaf); outline-offset: 1px; }
+.preorder-turnstile { margin: 16px 0 8px; min-height: 65px; }
+.prose .preorder-privacy { font-size: 0.8rem; opacity: 0.75; margin: 0 0 12px; }
+.preorder-submit {
+    background: var(--color-leaf);
+    color: #fffdf7;
+    font-weight: 700;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 32px;
+    cursor: pointer;
+}
+.preorder-submit:hover { background: var(--color-leaf-dark); }
+.preorder-submit:disabled { opacity: 0.6; cursor: wait; }
+.prose .preorder-status { margin: 10px 0 0; font-weight: 700; }
+.preorder-status.is-error { color: #b3261e; }
+.preorder-status.is-ok { color: var(--color-leaf); }

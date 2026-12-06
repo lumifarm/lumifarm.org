@@ -28,6 +28,12 @@ showDate: false
   </div>
 
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">
+    <h3 style="margin-top: 0; color: var(--color-leaf);">🌿 買樸爪農園的手作</h3>
+    <p>香蘭椰汁糕、香蘭布丁、香蘭香茅茶……用實踐基地自己種的香草做成，採預購，也可以到市集擺攤時來找我們。</p>
+    <p style="margin-bottom: 0;"><a href="/shop/"><strong>逛光農小舖 →</strong></a></p>
+  </div>
+
+  <div class="natural-card" style="padding: 24px; border-radius: 16px;">
     <h3 style="margin-top: 0; color: var(--color-leaf);">💚 支持我們</h3>
     <p>你的支持會用在實踐基地維護、國際知識轉譯，以及讓更多人能負擔得起的工作坊。</p>
     <p style="margin-bottom: 0;"><a href="/support/"><strong>支持光農 →</strong></a></p>

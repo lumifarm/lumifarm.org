@@ -44,6 +44,8 @@
 - `content/footprints.md`（光農足跡）：里程碑手動維護，活動紀錄由 `layouts/shortcodes/event_list.html` 從 `content/events` 自動列出。依內容規則不寫營收金額。
 - `content/get-involved.md`（參與光農）：所有參與方式的總入口，在主選單。
 - `content/game.md`（食農新日常遊戲介紹，`/game/`）：主選單的「食農新日常」連到這頁，再連到 game.lumifarm.org。遊戲關卡或功能有變動時一起更新，`faq` front matter 會產生 FAQPage。插圖放在 `static/images/game/`（從遊戲 repo 複製）。
+- `content/shop.md`（光農小舖，`/shop/`）：樸爪農園手作的預購與市集擺攤紀錄，在主選單。品項、價格、取貨與付款選項、下一次擺攤（`upcoming`）、參加過的市集都在 `data/shop.yaml`，改這個檔就好；頁面與 JSON-LD（Product + Offer、擺攤 Event）都從這裡產生。照片放在 `static/images/shop/`，**不放有人臉的照片**。
+  - 預購表單（`layouts/shortcodes/preorder_form.html` + `assets/js/preorder.js`）經報名系統 repo 的寄信中繼站（`worker/mailer.js`，kind `preorder`，要通過 Turnstile）寄到信箱，不存資料庫。改表單欄位時記得同步更新 `content/privacy.md`。
 
 ## 樣式
 
