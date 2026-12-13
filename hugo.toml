@@ -120,6 +120,11 @@ theme = 'blowfish'
     weight = 28
 
   [[menu.footer]]
+    name = "樹木溝通"
+    pageRef = "/tree-talk"
+    weight = 28
+
+  [[menu.footer]]
     name = "食農新日常遊戲"
     pageRef = "/game"
     weight = 29
