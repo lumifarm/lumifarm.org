@@ -14,9 +14,9 @@ products:
     name: 米芭蕉布朗尼
     price: 120
     tier: { qty: 10, price: 100 }
-    desc: 自產芭蕉，濃郁巧克力，撒上核桃
-    ingredients: 自產芭蕉、有機燕麥粉、米穀粉、公平貿易可可粉、82% 巧克力豆、無糖豆奶、雞蛋、糖、橄欖油、核桃
-    allergens: 堅果（核桃）、蛋、大豆（豆奶）、含麩質之穀物（燕麥）；巧克力可能含牛奶
+    desc: 自產芭蕉，濃郁巧克力，撒上胡桃
+    ingredients: 自產芭蕉、有機燕麥粉、米穀粉、公平貿易可可粉、82% 巧克力豆、無糖豆奶、雞蛋、糖、橄欖油、胡桃
+    allergens: 堅果（胡桃）、蛋、大豆（豆奶）、含麩質之穀物（燕麥）；巧克力可能含牛奶
     image: images/shop/products/banana-brownie.jpg
     available: true
   - id: rice-bread
