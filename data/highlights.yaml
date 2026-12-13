@@ -58,6 +58,11 @@ partners:
 
 # ---------------------------------------------------------------- 媒體報導（新的放最上面）
 media:
+  - date: 2026 年 12 月
+    outlet: 蕃新聞
+    title: 第十屆青年公益實踐計畫 29組入圍團隊決審
+    note: 光農合作社群入圍決審，之後以「光農食聯網」入選
+    url: https://n.yam.com/Article/20261202525439
   - outlet: 桃園市政府
     title: 中壢區慶祝農民節表彰優秀青農 王明鉅：力挺農業 市府挹注經費支持
     url: https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1605869

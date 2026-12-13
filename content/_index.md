@@ -90,7 +90,7 @@ cascade:
         <li>🌳 <strong>在田裡：</strong>每月一次農務共食日，大家一起整地、照顧食物森林，再來一場一人一菜的田邊野餐。</li>
         <li>📚 <strong>在課堂：</strong>辦工作坊、電影沙龍與線上分享會；經原作者授權，翻譯趨合農法創始人 Ernst Götsch 的〈生命理解的十五項原則〉免費公開。</li>
         <li>🌍 <strong>帶回國際經驗：</strong>2025 年訪談 Agenda Götsch、Slow Food 等十餘個國際農業與食物組織。</li>
-        <li>🏆 <strong>獲得肯定：</strong>2026 年獲信義房屋社區一家幸福獎，「光農數位先遣隊」獲文化部社造築夢培養皿獎項。</li>
+        <li>🏆 <strong>獲得肯定：</strong>2026 年獲信義房屋社區一家幸福獎，「光農數位先遣隊」獲文化部社造築夢培養皿獎項，「光農食聯網」入選慈濟慈善事業基金會第十屆青年公益實踐計畫。</li>
       </ul>
       <p class="lf-about-links"><a href="/about/">認識我們 →</a><a href="/footprints/">看光農足跡 →</a></p>
     </div>
