@@ -133,9 +133,9 @@ cascade:
 <section id="shop" class="intent-section">
   <div class="intent-eyebrow">🌿 買樸爪農園的手作</div>
   <h2>光農小舖</h2>
-  <p class="intent-lead">樸爪農園用自己種的香蘭、香茅做的手作點心和飲品，全部採預購，也會到桃園中壢的農村市集擺攤。</p>
+  <p class="intent-lead">樸爪農園用自己種的芭蕉、香蘭、香茅做的手作點心和醬料，採預購，用全家冷凍店到店寄送；擺攤限定的品項，到市集才買得到。</p>
 
-{{< shop_products limit="3" >}}
+{{< shop_products brief="true" >}}
 
   <p class="lf-section-more"><a href="/shop/">看全部品項與預購表單 →</a></p>
 </section>
@@ -233,7 +233,7 @@ cascade:
       <div class="intent-card-icon">🌿</div>
       <div class="intent-card-body">
         <h3>預購樸爪手作</h3>
-        <p>買一份香蘭椰汁糕或香蘭香茅茶，也是在支持樸爪農園的食物森林。</p>
+        <p>買一份米芭蕉布朗尼或南洋沙嗲醬，也是在支持樸爪農園的食物森林。</p>
         <span class="intent-card-link">逛光農小舖 →</span>
       </div>
     </a>

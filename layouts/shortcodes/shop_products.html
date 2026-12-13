@@ -1,28 +1,31 @@
-{{- /* 光農小舖的預購商品卡片：資料在 data/shop.yaml 的 products。
-       樣式仿樸爪農園市集價目卡（米色標籤、點點引線、右邊價格），定義在 assets/css/custom.css 的 .shop-*。
-       首頁用 {{< shop_products limit="3" >}} 只列前幾樣。 */ -}}
+{{- /* 光農小舖的商品卡片：資料在 data/shop.yaml 的 products。
+       {{< shop_products >}} 列出網路預購（冷凍寄送）的商品；{{< shop_products channel="stall" >}} 列出擺攤限定。
+       首頁用 {{< shop_products brief="true" >}}，不列材料，過敏原仍會顯示。
+       樣式仿樸爪農園市集價目卡（米色標籤、點點引線、右邊價格），定義在 assets/css/custom.css 的 .shop-*。 */ -}}
 {{- $shop := site.Data.shop -}}
-{{- $items := where $shop.products "available" true -}}
-{{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end -}}
-<div class="shop-board" id="shop-products">
+{{- $channel := .Get "channel" | default "frozen" -}}
+{{- $brief := eq (.Get "brief") "true" -}}
+{{- $items := where (where $shop.products "available" true) "channel" $channel -}}
+<div class="shop-board" id="{{ if eq $channel "stall" }}shop-stall{{ else }}shop-products{{ end }}">
   <div class="shop-grid">
     {{- range $items }}
     <div class="shop-card" id="{{ .id }}">
       <div class="shop-label">
         <p class="shop-brand">🌿 {{ $shop.brand }}</p>
         <div class="shop-head">
-          <h3 class="shop-name">{{ .name }}</h3>
+          <h3 class="shop-name">{{ .name }}{{ with .unit }}<span class="shop-unit">{{ . }}</span>{{ end }}</h3>
           <span class="shop-leader" aria-hidden="true"></span>
           <p class="shop-price">{{ .price }}<small>元</small></p>
         </div>
         <p class="shop-desc">{{ .desc }}</p>
-        {{- with .ingredients }}<p class="shop-desc">{{ . }}</p>{{ end }}
-        {{- if or .bundle .tags }}
+        {{- if not $brief }}{{ with .ingredients }}<p class="shop-desc shop-ingredients">材料：{{ . }}</p>{{ end }}{{ end }}
+        {{- with .allergens }}<p class="shop-desc shop-allergens">過敏原：{{ . }}</p>{{ end }}
         <p class="shop-badges">
+          {{- with .tier }}<span class="shop-badge">{{ .qty }} 個以上每個 {{ .price }} 元</span>{{ end }}
           {{- with .bundle }}<span class="shop-badge">{{ .qty }} 個 {{ .price }} 元</span>{{ end }}
+          {{- if eq $channel "stall" }}<span class="shop-badge shop-badge--soft">擺攤限定</span>{{ else }}<span class="shop-badge shop-badge--soft">❄️ 冷凍寄送</span>{{ end }}
           {{- range .tags }}<span class="shop-badge shop-badge--soft">{{ . }}</span>{{ end }}
         </p>
-        {{- end }}
       </div>
       <img class="shop-photo nozoom" src="{{ printf "/%s" .image }}" alt="{{ .name }}" loading="lazy">
     </div>

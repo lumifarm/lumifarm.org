@@ -29,7 +29,7 @@ showDate: false
 
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">
     <h3 style="margin-top: 0; color: var(--color-leaf);">🌿 買樸爪農園的手作</h3>
-    <p>香蘭椰汁糕、香蘭布丁、香蘭香茅茶……用實踐基地自己種的香草做成，採預購，也可以到市集擺攤時來找我們。</p>
+    <p>米芭蕉布朗尼、米麵包、南洋沙嗲醬可以在網路預購，冷凍寄到全家門市；香蘭椰汁糕、香蘭布丁等擺攤限定品項，歡迎到市集來找我們。</p>
     <p style="margin-bottom: 0;"><a href="/shop/"><strong>逛光農小舖 →</strong></a></p>
   </div>
 

@@ -5,15 +5,49 @@
 
 brand: 樸爪農園
 
-# ---------------------------------------------------------------- 目前接受預購的商品
+# ---------------------------------------------------------------- 商品
+# channel: frozen＝網路預購（冷凍寄送），會出現在預購表單；stall＝擺攤限定，只列出來，不能在網路預購。
+# tier: 買滿 qty 個以上，每個都算 price 元。allergens 寫給客人看，改配方時一定要一起改。
 products:
+  - id: banana-rice-brownie
+    channel: frozen
+    name: 米芭蕉布朗尼
+    price: 120
+    tier: { qty: 10, price: 100 }
+    desc: 自產芭蕉，濃郁巧克力
+    ingredients: 自產芭蕉、有機燕麥粉、米穀粉、公平貿易可可粉、82% 巧克力豆、無糖豆奶、雞蛋、糖、橄欖油
+    allergens: 蛋、大豆（豆奶）、含麩質之穀物（燕麥）；巧克力與裝飾可能含牛奶、堅果
+    image: images/shop/products/brownie.jpg
+    available: true
+  - id: rice-bread
+    channel: frozen
+    name: 米麵包
+    price: 150
+    desc: 米穀粉做的麵包；照片中的沙嗲醬需另購
+    ingredients: 米穀粉、馬鈴薯粉、亞麻籽粉、速發酵母、糖、鹽、水、橄欖油
+    allergens: 材料沒有使用法定應標示的過敏原；對亞麻籽、酵母敏感者請留意
+    image: images/shop/products/rice-bread.jpg
+    available: true
+  - id: satay-sauce
+    channel: frozen
+    name: 南洋沙嗲醬
+    price: 50
+    unit: 100g
+    desc: 花生、椰漿、南瓜，加上新鮮薑黃與香茅
+    ingredients: 辣椒、椰漿、橄欖油、花生醬、檸檬葉、香蘭葉、香茅、新鮮薑黃、檸檬汁、鹽、糖、南瓜
+    tags: [素食]
+    allergens: 花生；另含椰漿與辣椒，敏感者請留意
+    image: images/shop/products/satay-sauce.jpg
+    available: true
   - id: pandan-coconut-cake
+    channel: stall
     name: 香蘭椰汁糕
     price: 100
     desc: 純椰漿・自產香蘭（中壢）
     image: images/shop/products/coconut.jpg
     available: true
   - id: herb-focaccia
+    channel: stall
     name: 香料佛卡夏
     price: 100
     desc: 手工製・加入本地香草
@@ -21,13 +55,16 @@ products:
     image: images/shop/products/focaccia.jpg
     available: true
   - id: satay-rice-bread
+    channel: stall
     name: 南洋沙嗲米麵包
     price: 100
     desc: 沙嗲南瓜醬，甜味來自南瓜
     ingredients: 辣椒、薑黃、香蘭、香茅、橄欖油（有機）
+    allergens: 花生（沙嗲醬）
     image: images/shop/products/satay.jpg
     available: true
   - id: pandan-pudding
+    channel: stall
     name: 香蘭布丁
     price: 80
     desc: 香甜滋味・自帶香蘭的芋香
@@ -36,6 +73,7 @@ products:
     image: images/shop/products/pudding.jpg
     available: true
   - id: pandan-lemongrass-tea
+    channel: stall
     name: 香蘭香茅茶
     price: 50
     desc: 自家種植香蘭葉、香茅
@@ -43,15 +81,13 @@ products:
     available: true
 
 # ---------------------------------------------------------------- 預購表單的選項
-pickup:
-  - 市集擺攤現場取貨
-  - 樸爪農園自取（中壢，時間地點另外約）
-  - 店到店取貨
-  - 宅配
+# 寄送只有一種方式，運費固定；擺攤現場不在表單裡處理。
+shipping:
+  method: 全家冷凍店到店
+  fee: 99
 payment:
   - 轉帳
   - LINE Pay
-  - 取貨時付現金
 
 # ---------------------------------------------------------------- 下一次擺攤（確定後填上，結束後移到 markets）
 # 例：
@@ -99,7 +135,7 @@ markets:
     items:
       - name: 芭蕉米布朗尼
         price: 130
-        desc: 自產芭蕉、有機燕麥粉、米穀粉、公平貿易可可粉、82% 巧克力豆、無糖豆奶、雞蛋、糖、橄欖油・約 95 克
+        desc: 自產芭蕉、有機燕麥粉、米穀粉、公平貿易可可粉、82% 巧克力豆、無糖豆奶、雞蛋、糖、橄欖油
         image: images/shop/products/brownie.jpg
       - name: 南瓜米肉桂捲
         price: 200

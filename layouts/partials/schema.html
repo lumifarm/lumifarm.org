@@ -71,9 +71,10 @@
   {{- $shop := site.Data.shop -}}
   {{- $page := . -}}
   {{- $items := slice -}}
-  {{- range $i, $p := where $shop.products "available" true -}}
+  {{- range $i, $p := where (where $shop.products "available" true) "channel" "frozen" -}}
     {{- $desc := $p.desc -}}
     {{- with $p.ingredients }}{{ $desc = printf "%s。材料：%s" $desc . }}{{ end -}}
+    {{- with $p.allergens }}{{ $desc = printf "%s。過敏原：%s" $desc . }}{{ end -}}
     {{- $items = $items | append (dict
         "@type" "ListItem"
         "position" (add $i 1)
@@ -89,6 +90,10 @@
             "priceCurrency" "TWD"
             "availability" "https://schema.org/PreOrder"
             "url" (printf "%s#%s" $page.Permalink $p.id)
+            "shippingDetails" (dict
+              "@type" "OfferShippingDetails"
+              "shippingRate" (dict "@type" "MonetaryAmount" "value" (string $shop.shipping.fee) "currency" "TWD")
+              "shippingDestination" (dict "@type" "DefinedRegion" "addressCountry" "TW"))
             "seller" (dict "@id" $orgID)))) -}}
   {{- end -}}
   {{- $graph = $graph | append (dict

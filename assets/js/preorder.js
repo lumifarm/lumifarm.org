@@ -25,7 +25,10 @@
 
   const $ = (id) => document.getElementById(id);
   const items = Array.from(form.querySelectorAll(".preorder-item"));
+  const goodsEl = $("preorder-goods");
   const totalEl = $("preorder-total");
+  const shippingFee = Number(form.dataset.shipping) || 0;
+  const shippingMethod = form.dataset.method;
   const statusEl = $("preorder-status");
   const submitBtn = $("preorder-submit");
 
@@ -37,12 +40,10 @@
 
   function priceOf(item, qty) {
     const price = Number(item.dataset.price);
-    const bQty = Number(item.dataset.bundleQty);
-    const bPrice = Number(item.dataset.bundlePrice);
-    if (bQty > 0 && bPrice > 0) {
-      return Math.floor(qty / bQty) * bPrice + (qty % bQty) * price;
-    }
-    return qty * price;
+    const tierQty = Number(item.dataset.tierQty);
+    const tierPrice = Number(item.dataset.tierPrice);
+    // 買滿 tierQty 個，每個都算優惠價
+    return qty * (tierQty > 0 && tierPrice > 0 && qty >= tierQty ? tierPrice : price);
   }
 
   function chosen() {
@@ -53,7 +54,9 @@
   }
 
   function updateTotal() {
-    totalEl.textContent = String(chosen().reduce((sum, x) => sum + x.amount, 0));
+    const goods = chosen().reduce((sum, x) => sum + x.amount, 0);
+    goodsEl.textContent = String(goods);
+    totalEl.textContent = String(goods ? goods + shippingFee : 0);
   }
   items.forEach((item) => item.querySelector("input").addEventListener("input", updateTotal));
   updateTotal();
@@ -116,28 +119,32 @@
     const name = $("po-name").value.trim();
     const email = $("po-email").value.trim();
     const phone = $("po-phone").value.trim();
-    const pickup = $("po-pickup").value;
+    const store = $("po-store").value.trim();
     const payment = $("po-payment").value;
     const note = $("po-note").value.trim();
 
     if (!list.length) return setStatus("請至少選一樣商品的數量。", true);
-    if (!name) return setStatus("請填寫稱呼。", true);
+    if (!name) return setStatus("請填寫取件人姓名。", true);
+    if (phone.replace(/\D/g, "").length < 9) return setStatus("請填寫取件人手機，到貨通知會用到。", true);
     if (!isEmail(email)) return setStatus("請填寫正確的 Email，我們會回信確認訂單。", true);
-    if (!pickup) return setStatus("請選擇取貨方式。", true);
+    if (!store) return setStatus("請填寫取貨的全家門市。", true);
     if (!payment) return setStatus("請選擇付款方式。", true);
     const token = turnstileToken();
     if (!token) return setStatus("請先完成下方的「驗證您是人類」。", true);
 
-    const total = list.reduce((sum, x) => sum + x.amount, 0);
+    const goods = list.reduce((sum, x) => sum + x.amount, 0);
+    const total = goods + shippingFee;
     const lines = [
       "【預購品項】",
       ...list.map((x) => `${x.name} × ${x.qty}（${x.amount} 元）`),
-      `預估金額：${total} 元`,
+      `商品小計：${goods} 元`,
+      `運費：${shippingFee} 元（${shippingMethod}）`,
+      `合計：${total} 元`,
       "",
-      `稱呼：${name}`,
+      `取件人姓名：${name}`,
       `Email：${email}`,
-      `電話：${phone || "（未填）"}`,
-      `取貨方式：${pickup}`,
+      `取件人手機：${phone}`,
+      `取貨門市：${store}（${shippingMethod}）`,
       `付款方式：${payment}`,
       `備註：${note || "（無）"}`,
       "",
@@ -168,7 +175,7 @@
     if (res && res.ok) {
       form.reset();
       updateTotal();
-      setStatus(`已收到你的預購（預估 ${total} 元）！我們會寄信到 ${email} 確認數量、金額與取貨方式。`, false);
+      setStatus(`已收到你的預購（含運費共 ${total} 元）！我們會寄信到 ${email} 確認訂單和付款方式，收到款項後再安排製作與寄送。`, false);
       return;
     }
     let data = {};

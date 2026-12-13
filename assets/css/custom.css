@@ -646,7 +646,7 @@ section.prose.w-full {
     border-radius: 12px;
     overflow: hidden;
 }
-.prose .shop-label { padding: 12px 16px 10px; border-bottom: 2px solid #d9c9a6; }
+.prose .shop-label { padding: 12px 16px 10px; border-bottom: 2px solid #d9c9a6; flex-grow: 1; }
 .prose .shop-brand { margin: 0; font-size: 0.75rem; color: #7a6a4f; letter-spacing: 0.1em; }
 .prose .shop-head { display: flex; align-items: baseline; gap: 8px; }
 .prose .shop-name { margin: 0.1rem 0 0.2rem; font-size: 1.35rem; color: #5b4630; letter-spacing: 0.08em; }
@@ -657,7 +657,11 @@ section.prose.w-full {
 .prose .shop-badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .shop-badge { display: inline-block; background: #3f6a3c; color: #f6efe0; font-size: 0.8rem; font-weight: 700; padding: 2px 12px; border-radius: 999px; }
 .shop-badge--soft { background: #e6dcc4; color: #5b4630; }
-.prose img.shop-photo { margin: 0; width: 100%; aspect-ratio: 4 / 3; flex-grow: 1; object-fit: cover; display: block; }
+.prose img.shop-photo { margin: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+.prose .shop-label .shop-ingredients { margin-top: 4px; font-size: 0.8rem; opacity: 0.85; }
+.prose .shop-label .shop-allergens { margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: #8a3b12; }
+.shop-unit { margin-left: 6px; font-size: 0.8rem; letter-spacing: 0; }
 
 /* 下一次擺攤 */
 .shop-upcoming { display: grid; gap: 12px; margin: 1rem 0 1.5rem; }
@@ -694,8 +698,8 @@ section.prose.w-full {
 .preorder-item-name { font-weight: 700; }
 .preorder-item-price { font-size: 0.85rem; opacity: 0.8; }
 .preorder-item input { width: 5.5rem; text-align: center; }
-.prose .preorder-total { margin: 10px 0 0; }
-.preorder-total span { font-size: 0.8rem; opacity: 0.75; margin-left: 4px; }
+.prose .preorder-sub { margin: 10px 0 0; font-size: 0.9rem; opacity: 0.85; }
+.prose .preorder-total { margin: 2px 0 0; }
 .preorder-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; }
 .preorder-fields label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 0.95rem; }
 .preorder-wide { grid-column: 1 / -1; }
