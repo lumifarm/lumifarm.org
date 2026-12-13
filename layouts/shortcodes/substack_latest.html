@@ -1,43 +1,30 @@
-{{ $count := .Get "count" | default 3 }}
-{{ $resource := resources.GetRemote "https://lumifarm.substack.com/feed" }}
-{{ if $resource }}
-  {{ $feed := $resource | transform.Unmarshal }}
-  {{ $items := first $count $feed.channel.item }}
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-    {{ range $items }}
-    <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
-      <div class="natural-card" style="border-radius: 16px; overflow: hidden; height: 100%; box-sizing: border-box;">
-
-        {{ $image := "" }}
-        {{ with .enclosure }}{{ $image = index . "-url" }}{{ end }}
-        {{ if $image }}
-        <img src="{{ $image }}" alt="{{ .title | htmlUnescape }}" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--color-bark-light);">
-        {{ end }}
-
-        <div style="padding: 1.5rem;">
-          <div style="color: var(--color-leaf); font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem;">
-            📅 {{ (.pubDate | time.AsTime).Format "2006 年 01 月 02 日" }}
-          </div>
-          <h3 style="font-size: 1.25rem; margin-top: 0; margin-bottom: 0.8rem; font-weight: bold; line-height: 1.4; color: var(--color-soil);">{{ .title | htmlUnescape }}</h3>
-          <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.85; margin-bottom: 0; color: var(--color-soil);">
-            {{ .description | htmlUnescape | truncate 80 }}
-          </p>
-        </div>
-      </div>
-    </a>
-    {{ end }}
-  </div>
-
-  <div style="text-align: center; margin-bottom: 3rem;">
-    <a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer" style="display: inline-block; border: 1px solid var(--color-bark-light); color: var(--color-soil); padding: 10px 28px; border-radius: 99px; text-decoration: none; font-size: 1rem; transition: all 0.3s;" onmouseover="this.style.backgroundColor='rgba(138,99,57,0.08)';" onmouseout="this.style.backgroundColor='transparent';">
-      閱讀更多電子報 ➔
-    </a>
-  </div>
-{{ else }}
-  <div style="text-align: center; margin-bottom: 3rem;">
-    <p style="opacity: 0.8; margin-bottom: 1rem;">精華內容都在我們的 Substack 電子報！</p>
-    <a href="https://lumifarm.substack.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: linear-gradient(135deg, #379654, var(--color-leaf-dark)); color: #fffdf7; padding: 10px 28px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1rem;">
-      💌 前往閱讀並訂閱
-    </a>
-  </div>
-{{ end }}
+{{- /* 光農電子報最新文章：建置時先寫進 HTML（不執行 JavaScript 的 AI 爬蟲也讀得到），
+       訪客打開頁面時再由 assets/js/newsletter.js 向 /api/newsletter 拿最新的。
+       兩邊的卡片 HTML 要保持一致。 */ -}}
+{{- $count := .Get "count" | default 3 -}}
+{{- $items := slice -}}
+{{- with resources.GetRemote "https://lumifarm.substack.com/feed" -}}
+  {{- $items = first $count (. | transform.Unmarshal).channel.item -}}
+{{- end -}}
+<div id="newsletter-list" class="lf-news">
+{{- range $items -}}
+  {{- $image := "" -}}
+  {{- with .enclosure }}{{ $image = index . "-url" }}{{ end -}}
+  {{- /* 台灣時間＝UTC＋8 */ -}}
+  {{- $tw := (time.AsTime .pubDate).UTC.Add (time.ParseDuration "8h") -}}
+  <a class="lf-news-card natural-card" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+    {{- with $image }}<img src="{{ replace . "f_auto," "w_800,c_limit,f_auto," }}" alt="" decoding="async" class="nozoom">{{ end -}}
+    <div class="lf-news-body">
+      <div class="lf-news-date">📅 {{ $tw.Format "2006 年 01 月 02 日" }}</div>
+      <h3>{{ .title | htmlUnescape }}</h3>
+      {{- with .description }}<p>{{ . | htmlUnescape | truncate 80 }}</p>{{ end -}}
+    </div>
+  </a>
+{{- else -}}
+  <p>精華內容都在我們的 Substack 電子報！</p>
+{{- end -}}
+</div>
+<p class="lf-news-more"><a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer">閱讀更多電子報 →</a></p>
+{{- with resources.Get "js/newsletter.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

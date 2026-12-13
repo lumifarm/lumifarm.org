@@ -21,6 +21,18 @@ cascade:
   </div>
 {{< /home_hero >}}
 
+<section id="newsletter" class="intent-section">
+  <div class="intent-eyebrow">📢 光農電子報</div>
+  <h2>田野紀錄與農法轉譯</h2>
+  <p class="intent-lead">我們最深入的觀察、田野紀錄與國際農法轉譯，都寫在 Substack 電子報裡。免費訂閱，第一時間收到新活動消息。</p>
+
+{{< substack_latest >}}
+
+  <div id="subscribe" class="lf-subscribe natural-card">
+    <iframe src="https://lumifarm.substack.com/embed" title="訂閱光農電子報" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
+  </div>
+</section>
+
 <nav class="intent-nav" aria-label="你想怎麼參與">
   <a href="#join">🤝 我想參加活動</a>
   <a href="#about">🌾 認識光農</a>
@@ -246,17 +258,5 @@ cascade:
       </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="newsletter" class="intent-section">
-  <div class="intent-eyebrow">📢 光農電子報</div>
-  <h2>田野紀錄與農法轉譯</h2>
-  <p class="intent-lead">我們最深入的觀察、田野紀錄與國際農法轉譯，都寫在 Substack 電子報裡。免費訂閱，第一時間收到新活動消息。</p>
-
-{{< substack_latest >}}
-
-  <div id="subscribe" class="lf-subscribe natural-card">
-    <iframe src="https://lumifarm.substack.com/embed" title="訂閱光農電子報" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
   </div>
 </section>

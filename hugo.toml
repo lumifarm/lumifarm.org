@@ -157,3 +157,6 @@ theme = 'blowfish'
   [security.http]
     methods = ['GET', 'POST']
     urls = ['^https://lumifarm\.substack\.com/.*', '^https://firestore\.googleapis\.com/v1/projects/lumifarm-event-checkin/']
+# 建置時向外抓的資料（電子報 RSS、報名系統活動）只暫存 10 分鐘；Hugo 預設是永久，會一直拿到舊內容
+[caches.getresource]
+  maxAge = "10m"

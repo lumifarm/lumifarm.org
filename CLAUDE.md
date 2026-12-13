@@ -52,6 +52,8 @@
 - 自然色系變數（`--color-soil`、`--color-leaf` 等）與 `.natural-card` 定義在 `assets/css/custom.css`。
 - Tailwind 的 `.prose` 會自己設定文字顏色，要改文字色得直接選到 `.prose`。
 - 圖片不想被點擊放大時加 `nozoom` class。
+- 首頁的光農電子報在建置時抓 Substack RSS（`layouts/shortcodes/substack_latest.html`），瀏覽器端再用 `assets/js/newsletter.js` 經 `functions/api/newsletter.js` 更新一次（Substack 不允許瀏覽器跨站讀取）。兩邊的卡片 HTML 要一致。
+- 首頁的成果數字、參加者回饋、本季作物、合作夥伴與媒體報導都在 `data/highlights.yaml`。
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
 
 - 頁尾最下方的「光農網站列」（官網・活動報名・食農新日常遊戲・光農電子報・隱私權與個資保護・聯絡我們）在 `layouts/partials/extend-footer.html`。報名系統（`index.html`）和遊戲（`shared/suite.js`）各有一份相同的，改連結時三邊一起改。官網自己的頁面放在 `hugo.toml` 的 `menu.footer`，不要和網站列重複。
