@@ -31,7 +31,7 @@ products:
   - id: satay-sauce
     channel: frozen
     name: 南洋沙嗲醬
-    price: 50
+    price: 100
     unit: 100g
     desc: 花生、椰漿、南瓜，加上新鮮薑黃與香茅
     ingredients: 辣椒、椰漿、橄欖油、花生醬、檸檬葉、香蘭葉、香茅、新鮮薑黃、檸檬汁、鹽、糖、南瓜
@@ -85,6 +85,7 @@ products:
 shipping:
   method: 全家冷凍店到店
   fee: 99
+  note: 依實際運費為主
 payment:
   - 轉帳
   - LINE Pay

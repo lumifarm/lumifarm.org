@@ -3,7 +3,7 @@
        寄到 info@lumifarm.org，要通過 Cloudflare Turnstile 防機器人驗證。不存進任何資料庫。
        程式在 assets/js/preorder.js。 */ -}}
 {{- $shop := site.Data.shop -}}
-<form id="preorder-form" class="natural-card preorder" data-shipping="{{ $shop.shipping.fee }}" data-method="{{ $shop.shipping.method }}" novalidate>
+<form id="preorder-form" class="natural-card preorder" data-shipping="{{ $shop.shipping.fee }}" data-method="{{ $shop.shipping.method }}" data-shipping-note="{{ $shop.shipping.note }}" novalidate>
   <fieldset class="preorder-items">
     <legend>想預購的品項與數量</legend>
     {{- range where (where $shop.products "available" true) "channel" "frozen" }}
@@ -15,7 +15,7 @@
       <input id="qty-{{ .id }}" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" aria-label="{{ .name }}數量">
     </div>
     {{- end }}
-    <p class="preorder-sub">商品 <span id="preorder-goods">0</span> 元＋{{ $shop.shipping.method }}運費 {{ $shop.shipping.fee }} 元</p>
+    <p class="preorder-sub">商品 <span id="preorder-goods">0</span> 元＋{{ $shop.shipping.method }}運費 {{ $shop.shipping.fee }} 元{{ with $shop.shipping.note }}（{{ . }}）{{ end }}</p>
     <p class="preorder-total">合計：<strong id="preorder-total">0</strong> 元</p>
   </fieldset>
 

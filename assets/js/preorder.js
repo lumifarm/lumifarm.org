@@ -29,6 +29,7 @@
   const totalEl = $("preorder-total");
   const shippingFee = Number(form.dataset.shipping) || 0;
   const shippingMethod = form.dataset.method;
+  const shippingNote = form.dataset.shippingNote;
   const statusEl = $("preorder-status");
   const submitBtn = $("preorder-submit");
 
@@ -138,7 +139,7 @@
       "【預購品項】",
       ...list.map((x) => `${x.name} × ${x.qty}（${x.amount} 元）`),
       `商品小計：${goods} 元`,
-      `運費：${shippingFee} 元（${shippingMethod}）`,
+      `運費：${shippingFee} 元（${shippingMethod}${shippingNote ? `，${shippingNote}` : ""}）`,
       `合計：${total} 元`,
       "",
       `取件人姓名：${name}`,
