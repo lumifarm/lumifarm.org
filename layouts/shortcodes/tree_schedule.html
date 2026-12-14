@@ -1,0 +1,50 @@
+{{- /* 樹木溝通日程，資料在 data/tree_talk.yaml。
+       tree_schedule "schedule"：整年總覽與日程表
+       tree_schedule "info" "<系列 id>"：單一系列的日期、時間、地點 */ -}}
+{{- $d := site.Data.tree_talk -}}
+{{- if eq (.Get 0) "schedule" -}}
+{{- $months := slice "2026-12" "2027-01" "2027-02" "2027-03" "2027-04" "2027-05" "2027-06" "2027-07" "2027-08" "2027-09" "2027-10" "2027-11" "2027-12" "2028-01" -}}
+<div class="ws-year natural-card" aria-hidden="true">
+  <div class="ws-year-row ws-year-head">
+    <span class="ws-year-name"></span>
+    {{- range $months }}<span>{{ int (strings.TrimPrefix "0" (substr . 5 2)) }}</span>{{ end }}
+  </div>
+  {{- range $s := $d.series }}
+  <div class="ws-year-row" style="--ws: {{ $s.color | safeCSS }}">
+    <span class="ws-year-name">{{ $s.name }}</span>
+    {{- range $m := $months }}
+      {{- $on := false }}{{ $open := false -}}
+      {{- range where $d.sessions "series" $s.id }}
+        {{- $em := substr .date 0 7 -}}
+        {{- if eq $em $m }}{{ $on = true }}{{ end -}}
+        {{- if eq (.signup | default "") $m }}{{ $open = true }}{{ end -}}
+      {{- end }}<span>{{ if $on }}<i class="ws-dot"></i>{{ else if $open }}<i class="ws-dot ws-dot-open"></i>{{ end }}</span>
+    {{- end }}
+  </div>
+  {{- end }}
+  <p class="ws-year-key"><i class="ws-dot"></i> 活動月份　<i class="ws-dot ws-dot-open"></i> 開放報名</p>
+</div>
+<ul class="ws-list">
+  {{- $year := "" -}}
+  {{- range $d.sessions -}}
+    {{- $x := . -}}
+    {{- $s := index (where $d.series "id" .series) 0 -}}
+    {{- $y := substr .date 0 4 -}}
+    {{- if ne $y $year }}{{ $year = $y }}
+  <li class="ws-list-year">{{ $y }} 年</li>
+    {{- end }}
+  <li class="ws-item" style="--ws: {{ $s.color | safeCSS }}">
+    <span class="ws-date"><time datetime="{{ .date }}">{{ (time.AsTime .date).Format "1/2" }}</time></span>
+    <span class="ws-what"><strong>{{ $s.name }}</strong>
+      <small>{{ with .note }}{{ . }}{{ end }}{{ with .signup }}預計 {{ int (strings.TrimPrefix "0" (substr . 5 2)) }} 月開放報名{{ end }}</small></span>
+  </li>
+  {{- end }}
+</ul>
+{{- else -}}
+{{- $s := index (where $d.series "id" (.Get 1)) 0 -}}
+<dl class="ws-info natural-card" style="--ws: {{ $s.color | safeCSS }}">
+  <dt>暫訂日期</dt><dd>{{ range $i, $x := where $d.sessions "series" $s.id }}{{ if $i }}、{{ end }}{{ $t := time.AsTime .date }}{{ if ne ($t.Format "2006") "2027" }}{{ $t.Format "2006" }} 年 {{ end }}{{ $t.Format "1/2" }}{{ end }}</dd>
+  <dt>時間</dt><dd>{{ $s.length }}</dd>
+  <dt>地點</dt><dd>{{ $s.place }}</dd>
+</dl>
+{{- end -}}

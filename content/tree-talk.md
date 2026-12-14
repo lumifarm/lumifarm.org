@@ -1,8 +1,9 @@
 ---
 title: "樹木溝通"
-description: "光農合作社群的樹木溝通課程，由如芸老師帶領：一日工作坊、半日戶外練習與線上講座。這裡有課程介紹、辦過的活動，也歡迎社區、學校與團體邀約演講或工作坊。"
+description: "如芸老師帶領的樹木溝通系列：2027 年暫訂日程、香草盆栽手作「觸碰花草，感受天堂」、樹木溝通實踐營、「把靈魂種在土地上」與線上分享會，以及「家絡」的想法、辦過的活動和邀約方式。"
 type: "page"
 showDate: false
+showPagination: false
 images:
   - images/tree-talk/banner.jpg
 faq:
@@ -15,7 +16,9 @@ faq:
   - q: 樹木溝通有治療效果嗎？
     a: 這是自然體驗課程，不是醫療，也不宣稱有治療效果。身體或心理不舒服時，請先找專業的醫療人員。
   - q: 接下來什麼時候有課？
-    a: 新的場次會公布在[活動報名系統](https://checkin.lumifarm.org/)，也會寫在[光農電子報](https://lumifarm.substack.com/)。目前沒有適合的場次時，可以先訂閱電子報。
+    a: 2027 年的暫訂日程列在這一頁的[日程表](/tree-talk/#schedule)。每一場確定之後，會在[活動報名系統](https://checkin.lumifarm.org/)開放報名，也會寫在[光農電子報](https://lumifarm.substack.com/)。
+  - q: 四個系列要照順序參加嗎？
+    a: 不用，每一場都可以單獨參加。第一次接觸的話，建議從「觸碰花草，感受天堂」或線上分享會開始。如果 1 月做了自己的盆栽，7 月可以帶著它來「把靈魂種在土地上」，學習怎麼把它種進土地裡。
   - q: 可以邀請如芸老師來演講或帶工作坊嗎？
     a: 可以，歡迎社區、學校、公司與各種團體邀約。請寄信到 [info@lumifarm.org](mailto:info@lumifarm.org)，寫下希望的日期、對象、人數、地點和活動形式，費用依內容與地點另外討論。
 ---
@@ -24,16 +27,116 @@ faq:
 
 每天經過的那棵樹，你有停下來好好認識過嗎？
 
-樹木溝通的課程，帶你走到樹的身邊，安靜下來，用觀察、觸摸和聆聽認識一棵樹，也聽聽自己的感受。課程由**如芸老師**設計與帶領，從 2026 年 5 月起，在桃園、台中和線上陸續舉辦。
+樹木溝通的課程，帶你走到樹的身邊，安靜下來，用觀察、觸摸和聆聽認識一棵樹，也聽聽自己的感受。課程由**如芸老師**設計與帶領，從 2026 年 5 月起，在桃園、台中和線上陸續舉辦。這是獨立的課程系列，和光農平常的農事與食農教育活動分開規劃。
+
+2027 年，我們想從一盆花草開始，走到樹的身邊，再把植物種進土地裡，陪著大家一步一步回到永續而純淨的生活。
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 1.75rem 0 2.25rem 0;">
-  <a href="#invite" style="display: inline-block; background: var(--color-leaf); color: #fffdf7; padding: 11px 28px; border-radius: 99px; text-decoration: none; font-weight: bold;">🎤 邀約演講或工作坊</a>
-  <a href="https://checkin.lumifarm.org/#/events" target="_blank" rel="noopener" style="display: inline-block; border: 2px solid var(--color-leaf); color: var(--color-leaf); padding: 9px 26px; border-radius: 99px; text-decoration: none; font-weight: bold;">📅 看近期活動</a>
+  <a href="#schedule" style="display: inline-block; background: var(--color-leaf); color: #fffdf7; padding: 11px 28px; border-radius: 99px; text-decoration: none; font-weight: bold;">📅 看 2027 年日程</a>
+  <a href="#invite" style="display: inline-block; border: 2px solid var(--color-leaf); color: var(--color-leaf); padding: 9px 26px; border-radius: 99px; text-decoration: none; font-weight: bold;">🎤 邀約演講或工作坊</a>
 </div>
 
 ---
 
-## 🌳 現在可以做的 {#programs}
+## 📅 2027 年日程（暫訂） {#schedule}
+
+{{< tree_schedule "schedule" >}}
+
+以上日期都是暫訂，時間、地點和費用還在討論，以開放報名時的活動頁為準。報名都在[活動報名系統](https://checkin.lumifarm.org/)。
+
+---
+
+## 🌼 2027 年的四個系列 {#series}
+
+### 🌿 觸碰花草，感受天堂 {#flower}
+
+用最平易近人的方式，接近樹木溝通。如芸老師會介紹每一種香草植物的個性，讓你選一株和自己有共鳴的，親手做成一盆屬於自己的盆栽，帶回家每天相處。
+
+> 您是否曾經在閒暇時觀望田野？目光自動搜尋著綠意？<br>
+> 是否曾為家裡妝點植物，企圖讓眼睛與心靈放鬆？
+>
+> 這個工作坊會讓您親自帶回一份給自己的，與自然連結的邀請。<br>
+> 它是您的小小土地，與真實的您相連。
+>
+> 再忙碌，也要送給自己最好的，犒賞充實的自己。
+
+{{< tree_schedule "info" "flower" >}}
+
+參加過的朋友可以加入線上群組。從 2027 年 1 月 25 日起，每週一篇植物介紹和料理推薦，歡迎把自己做的料理拍照分享。
+
+### 🌳 樹木溝通實踐營 {#tree}
+
+用一整天的時間，更完整地練習樹木溝通：學著理解自然、理解自己，也找到自己的天賦可以怎麼發揮。
+
+> 靜謐的森林傳出濕冷的氣息，您聽見森林的低語聲嗎？
+>
+> 這次不為別人，不為自然，只為使自己發光。<br>
+> 森林會托舉所有人，直到每個人都使用自己的天賦，為未來帶來光芒。
+>
+> 來吧，在這裡您會明白，天堂如何自腳下創造出來。
+
+{{< tree_schedule "info" "tree" >}}
+
+### 🌱 把靈魂種在土地上 {#land}
+
+趨合農法實作工作坊。年初做好的盆栽，過了半年，可以選擇讓它真正住進土地裡。這一天會學習怎麼使用工具，用[趨合農法](/posts/what-is-syntropic-farming/)為自己建造一片花園。要不要種下去，由你自己決定。
+
+> 在茫茫人海中，您疲倦了嗎？似是沒有落腳處。<br>
+> 在公園看樹，您厭煩了嗎？沒有屬於自己的歸處。
+>
+> 每個人都值得擁有一片，以自己靈魂鑄造的花園。
+>
+> 邀請您一齊聆聽，如何使用工具，為自己建造花園，<br>
+> 一齊把靈魂種在土地上。
+
+{{< tree_schedule "info" "land" >}}
+
+### 💻 線上分享會 {#online}
+
+分享工作坊的進度和成果，也說明接下來的計畫。想創造生態村或自然共好聚落的朋友，歡迎一起來討論，讓我們在線上的空間，擦出創造的火花。
+
+{{< tree_schedule "info" "online" >}}
+
+### 🍪 每月點心製作 {#snack}
+
+每個月依照當令時節的香草，一起做點心。日期和方式討論好之後再公布。
+
+---
+
+## 🏡 我們想走向的生活：家絡 {#jialuo}
+
+這些工作坊的背後，是我們一起討論出來的一個想法，叫做「家絡」。
+
+> 一個以土地為財庫，與地球一起營運的，讓他者與自己幸福的文明。
+
+- **土地是共同的財庫。** 大家照顧土地，土地也供應大家生活所需，所以只做不污染、不破壞土地的事。
+- **做讓他者也快樂的事。** 讓環境變得更好、人變得更和善、生命安居、孩子放心學習。
+- **各自發揮所長。** 有人牽線，有人提供資源，有人執行和管理。缺少什麼，就一起補足。
+- **彼此串連。** 每個家絡有自己的約定和資源，也和其他家絡互相幫忙，像一張網絡。
+
+家絡會用趨合農法一步一步建造，工作坊就是我們的起點。
+
+---
+
+## 🍃 辦過的活動 {#past}
+
+<div class="natural-card" style="padding: 1.25rem 1.75rem; border-radius: 16px;">
+
+**2026 年**
+
+- **10/17　樹木溝通戶外練習「樹之歌宴」**：台中舊社公園（[活動頁](https://checkin.lumifarm.org/#/event?id=GDxUspsjKCXWw8jC7YBn)）
+- **9/13　《復甦有靈的森林》一日工作坊**：中壢壢景町（[活動介紹](/events/2026-09-13-光農合作社群9月13日-日-復甦有靈的森林樹木溝通工作坊/)）
+- **7/23　樹木溝通線上講座**：線上
+- **6/6　《復甦有靈的森林》一日工作坊**：中壢壢景町
+- **5/2　電影沙龍暨樹木溝通工作坊**：友人提供場地，同步線上（[活動介紹](/events/2026-05-02-復甦有靈的森林5-2-電影沙龍-暨-樹木溝通工作坊/)）
+
+</div>
+
+**參加者的回饋：** 5/2 場次的整體滿意度平均 4.8 分（滿分 5 分，11 份問卷）；9/13 場次的 8 份問卷中，有 7 位願意再參加。
+
+---
+
+## 🌳 可以邀約的形式 {#programs}
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 1.5rem 0 2rem 0;">
 
@@ -77,24 +180,6 @@ faq:
   </div>
 
 </div>
-
----
-
-## 🍃 辦過的活動 {#past}
-
-<div class="natural-card" style="padding: 1.25rem 1.75rem; border-radius: 16px;">
-
-**2026 年**
-
-- **10/17　樹木溝通戶外練習「樹之歌宴」**：台中舊社公園（[活動頁](https://checkin.lumifarm.org/#/event?id=GDxUspsjKCXWw8jC7YBn)）
-- **9/13　《復甦有靈的森林》一日工作坊**：中壢壢景町（[活動介紹](/events/2026-09-13-光農合作社群9月13日-日-復甦有靈的森林樹木溝通工作坊/)）
-- **7/23　樹木溝通線上講座**：線上
-- **6/6　《復甦有靈的森林》一日工作坊**：中壢壢景町
-- **5/2　電影沙龍暨樹木溝通工作坊**：友人提供場地，同步線上（[活動介紹](/events/2026-05-02-復甦有靈的森林5-2-電影沙龍-暨-樹木溝通工作坊/)）
-
-</div>
-
-**參加者的回饋：** 5/2 場次的整體滿意度平均 4.8 分（滿分 5 分，11 份問卷）；9/13 場次的 8 份問卷中，有 7 位願意再參加。
 
 ---
 

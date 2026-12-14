@@ -36,11 +36,11 @@ cascade:
 <nav class="intent-nav" aria-label="你想怎麼參與">
   <a href="#join">🤝 我想參加活動</a>
   <a href="#about">🌾 認識光農</a>
-  <a href="/tree-talk/">🌳 樹木溝通</a>
   <a href="#shop">🌿 買樸爪手作</a>
   <a href="#learn">🌱 我想學趨合農法</a>
   <a href="#partner">🏡 我想合作邀約</a>
   <a href="#support">💚 我想支持光農</a>
+  <a href="/tree-talk/">🌳 樹木溝通</a>
   <a class="intent-nav-tool" href="https://log.lumifarm.org/" title="給已加入名單的管理者與志工使用">📒 工作日誌（志工登入）</a>
 </nav>
 
@@ -58,14 +58,6 @@ cascade:
         <h3>當志工，固定來田裡</h3>
         <p>每月一次農務共食日，在樸爪農園一起整地、照顧食物森林，再來場一人一菜的田邊野餐。</p>
         <span class="intent-card-link">看志工招募 →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="/tree-talk/">
-      <img src="/images/tree-talk/banner.jpg" alt="復甦有靈的森林：樹木溝通工作坊主視覺" loading="lazy" class="nozoom">
-      <div class="intent-card-body">
-        <h3>樹木溝通</h3>
-        <p>跟著如芸老師走到樹的身邊，安靜下來認識一棵樹。有一日工作坊、半日戶外練習，也接受團體邀約。</p>
-        <span class="intent-card-link">看課程與邀約方式 →</span>
       </div>
     </a>
     <a class="intent-card natural-card" href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer">
@@ -206,7 +198,7 @@ cascade:
       <div class="intent-card-icon">🎤</div>
       <div class="intent-card-body">
         <h3>演講與工作坊邀約</h3>
-        <p>趨合農法、食物森林、樹木溝通、合作經濟與食農教育，可依場地與對象調整內容。</p>
+        <p>趨合農法、食物森林、合作經濟與食農教育，可依場地與對象調整內容。</p>
         <span class="intent-card-link">寄信邀約 →</span>
       </div>
     </a>

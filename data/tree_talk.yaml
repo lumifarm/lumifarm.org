@@ -1,0 +1,42 @@
+# 樹木溝通 2027 年日程（暫訂）：/tree-talk/ 的總覽圖、日程表與各系列資訊都從這裡產生（layouts/shortcodes/tree_schedule.html）。
+#   date：活動日期。  signup：預計開放報名的月份（YYYY-MM）。
+#   費用先不公開；地點和場地方談定之後才寫名稱。
+
+series:
+  - id: flower
+    name: 觸碰花草，感受天堂
+    color: "#d9692b"
+    length: 約 2 小時（上午或下午）
+    place: 室內場地，地點確認後公布
+  - id: online
+    name: 線上分享會
+    color: "#3f9c83"
+    length: 晚上 19:00–21:00
+    place: 線上
+  - id: tree
+    name: 樹木溝通實踐營
+    color: "#d8b100"
+    length: 一整天
+    place: 中壢，室內場地加上附近的公園，地點確認後公布
+  - id: land
+    name: 把靈魂種在土地上
+    color: "#4a9cc0"
+    length: 約 6 小時（早上到下午 3 點）
+    place: 以樸爪農園為主，確認後公布
+
+sessions:
+  - { series: online, date: "2026-12-30", note: 2027 年工作坊說明會 }
+  - { series: flower, date: "2027-01-24", signup: "2026-12" }
+  - { series: online, date: "2027-03-19", signup: "2027-03" }
+  - { series: flower, date: "2027-03-20", signup: "2027-02" }
+  - { series: tree, date: "2027-04-11", signup: "2027-03" }
+  - { series: flower, date: "2027-07-24", signup: "2027-06" }
+  - { series: land, date: "2027-07-25", signup: "2027-06" }
+  - { series: online, date: "2027-07-26", signup: "2027-07" }
+  - { series: tree, date: "2027-08-21", signup: "2027-07" }
+  - { series: land, date: "2027-09-19", signup: "2027-08" }
+  - { series: flower, date: "2027-09-25", signup: "2027-08" }
+  - { series: online, date: "2027-10-01", signup: "2027-09" }
+  - { series: tree, date: "2027-10-23", signup: "2027-09" }
+  - { series: flower, date: "2027-12-18", signup: "2027-11" }
+  - { series: land, date: "2028-01-23", signup: "2027-12" }

@@ -991,3 +991,60 @@ article > section.prose > .min-w-0 {
 .prose .lf-media a, .prose .lf-media-title { font-weight: 700; color: var(--color-leaf); text-decoration: none; }
 .prose .lf-media a:hover { text-decoration: underline; }
 .prose .lf-media-note { font-size: 0.88rem; opacity: 0.85; }
+
+/* 樹木溝通日程（layouts/shortcodes/tree_schedule.html） */
+.ws-dot {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--ws, var(--color-bark));
+    border: 2px solid var(--ws, var(--color-bark));
+    vertical-align: middle;
+}
+.ws-dot-open { background: transparent; }
+.ws-year { padding: 1.1rem 1.25rem; border-radius: 16px; margin: 1.5rem 0; }
+.ws-year-row {
+    display: grid;
+    grid-template-columns: 9.5rem repeat(14, minmax(0, 1fr));
+    align-items: center;
+    text-align: center;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--color-bark-light);
+    line-height: 1.2;
+}
+.ws-year-head { border-top: 0; font-size: 0.85rem; font-weight: 700; }
+.ws-year-name { text-align: left; font-size: 0.9rem; font-weight: 700; }
+.prose .ws-year-key { margin: 0.6rem 0 0 0; font-size: 0.85rem; }
+.prose .ws-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem 0; }
+.prose .ws-list li { margin: 0; padding: 0; }
+.prose .ws-list .ws-list-year { font-weight: 700; color: var(--color-leaf); padding: 1rem 0 0.4rem 0; }
+.prose .ws-list .ws-item {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 0.75rem;
+    padding: 0.6rem 0 0.6rem 0.9rem;
+    border-left: 5px solid var(--ws);
+    margin-bottom: 0.5rem;
+}
+.prose .ws-list ~ blockquote { border-left-color: var(--color-leaf); font-style: normal; }
+.ws-date { font-weight: 700; white-space: nowrap; }
+.ws-what small { display: block; font-size: 0.88rem; opacity: 0.85; }
+.prose .ws-info {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0.5rem 0.75rem;
+    margin: 1.25rem 0 2rem 0;
+    padding: 1.1rem 1.4rem;
+    border-radius: 12px;
+    border-left: 5px solid var(--ws);
+}
+.prose .ws-info dt, .prose .ws-info dd { margin: 0; padding: 0; color: var(--color-soil); }
+.prose .ws-info dt { font-weight: 700; }
+@media (max-width: 640px) {
+    .ws-year { padding: 0.9rem 0.8rem; }
+    .ws-year-row { grid-template-columns: repeat(14, minmax(0, 1fr)); row-gap: 0.35rem; }
+    .ws-year-name { grid-column: 1 / -1; }
+    .ws-year-head .ws-year-name { display: none; }
+    .ws-year-head { font-size: 0.75rem; }
+}

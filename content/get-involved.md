@@ -22,12 +22,6 @@ showDate: false
   </div>
 
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">
-    <h3 style="margin-top: 0; color: var(--color-leaf);">🌳 樹木溝通</h3>
-    <p>跟著如芸老師認識一棵樹。有一日工作坊、半日戶外練習和講座，社區、學校與團體也可以邀約。</p>
-    <p style="margin-bottom: 0;"><a href="/tree-talk/"><strong>課程介紹與邀約 →</strong></a></p>
-  </div>
-
-  <div class="natural-card" style="padding: 24px; border-radius: 16px;">
     <h3 style="margin-top: 0; color: var(--color-leaf);">📬 訂閱電子報</h3>
     <p>田野紀錄、合作經濟與趨合農法文章，還有新活動的第一手消息。</p>
     <p style="margin-bottom: 0;"><a href="https://lumifarm.substack.com/"><strong>訂閱光農電子報 →</strong></a></p>

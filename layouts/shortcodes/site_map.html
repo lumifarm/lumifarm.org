@@ -33,7 +33,6 @@
     <ul>
       {{ template "lf-sitemap-item" (dict "path" "/get-involved") }}
       {{ template "lf-sitemap-ext" (dict "url" "https://checkin.lumifarm.org/" "label" "活動報名系統" "note" "所有工作坊、農務體驗與共學活動的報名入口") }}
-      {{ template "lf-sitemap-item" (dict "path" "/tree-talk" "note" "課程介紹、辦過的活動，以及演講與工作坊邀約") }}
       {{ template "lf-sitemap-item" (dict "path" "/volunteer") }}
       {{ template "lf-sitemap-item" (dict "path" "/events" "label" "活動月曆" "note" "過去舉辦過的活動紀錄") }}
     </ul>
@@ -63,6 +62,20 @@
       <li class="sitemap-sub"><a href="{{ .RelPermalink }}#preorder-form">預購表單</a></li>
       <li class="sitemap-sub"><a href="{{ .RelPermalink }}#shop-stall">擺攤限定品項</a></li>
       <li class="sitemap-sub"><a href="{{ .RelPermalink }}#shop-markets">參加過的市集</a></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="sitemap-group natural-card">
+    <h2>🌳 樹木溝通</h2>
+    <ul>
+      {{ template "lf-sitemap-item" (dict "path" "/tree-talk" "label" "樹木溝通" "note" "如芸老師帶領的獨立課程系列") }}
+      {{- with site.GetPage "/tree-talk" }}
+      <li class="sitemap-sub"><a href="{{ .RelPermalink }}#schedule">2027 年日程（暫訂）</a></li>
+      <li class="sitemap-sub"><a href="{{ .RelPermalink }}#series">四個系列</a></li>
+      <li class="sitemap-sub"><a href="{{ .RelPermalink }}#jialuo">家絡</a></li>
+      <li class="sitemap-sub"><a href="{{ .RelPermalink }}#past">辦過的活動</a></li>
+      <li class="sitemap-sub"><a href="{{ .RelPermalink }}#invite">邀約演講或工作坊</a></li>
       {{- end }}
     </ul>
   </section>
