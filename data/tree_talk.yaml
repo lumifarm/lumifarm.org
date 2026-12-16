@@ -8,24 +8,30 @@ series:
     color: "#d9692b"
     length: 約 2 小時（上午或下午）
     place: 室內場地，地點確認後公布
+    size: 13 至 15 人
   - id: online
     name: 線上分享會
     color: "#3f9c83"
     length: 晚上 19:00–21:00
-    place: 線上
+    place: 線上（Google Meet）
+    size: 上限 100 人
+    teacher: 林奕衡、如芸老師
   - id: tree
-    name: 樹木溝通實踐營
+    name: 樹靈傳承人工作坊
     color: "#d8b100"
     length: 一整天
     place: 中壢，室內場地加上附近的公園，地點確認後公布
+    size: 20 至 25 人
   - id: land
     name: 把靈魂種在土地上
     color: "#4a9cc0"
-    length: 約 6 小時（早上到下午 3 點）
-    place: 以樸爪農園為主，確認後公布
+    length: 約 6 小時（早上到下午 3 點），前 2 小時講解、後 4 小時實作
+    place: 樸爪農園，或群組夥伴提供的土地
+    size: 10 人
+    teacher: 林奕衡（趨合農法）、如芸老師（靈魂與土地的連結）
 
 sessions:
-  - { series: online, date: "2026-12-30", note: 2027 年工作坊說明會 }
+  - { series: online, date: "2026-12-30", note: 2027 年度說明會 }
   - { series: flower, date: "2027-01-24", signup: "2026-12" }
   - { series: online, date: "2027-03-19", signup: "2027-03" }
   - { series: flower, date: "2027-03-20", signup: "2027-02" }

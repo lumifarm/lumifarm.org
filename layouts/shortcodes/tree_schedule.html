@@ -46,5 +46,11 @@
   <dt>暫訂日期</dt><dd>{{ range $i, $x := where $d.sessions "series" $s.id }}{{ if $i }}、{{ end }}{{ $t := time.AsTime .date }}{{ if ne ($t.Format "2006") "2027" }}{{ $t.Format "2006" }} 年 {{ end }}{{ $t.Format "1/2" }}{{ end }}</dd>
   <dt>時間</dt><dd>{{ $s.length }}</dd>
   <dt>地點</dt><dd>{{ $s.place }}</dd>
+  {{- with $s.size }}
+  <dt>人數</dt><dd>{{ . }}</dd>
+  {{- end }}
+  {{- with $s.teacher }}
+  <dt>帶領</dt><dd>{{ . }}</dd>
+  {{- end }}
 </dl>
 {{- end -}}
