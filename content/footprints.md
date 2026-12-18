@@ -30,7 +30,7 @@ showDate: false
 - 「光農行動：中壢三民里跨世代綠色處方箋」獲信義房屋社區一家幸福獎
 - 文化部社造築夢培養皿「光農數位先遣隊」獲獎
 - 自己開發並上線[活動報名系統](https://checkin.lumifarm.org/)（線上報名、QR Code 報到）與食農教育遊戲[「食農新日常」](/game/)
-- 12 月：「光農食聯網」入選慈濟慈善事業基金會第十屆青年公益實踐計畫（[入選紀錄](https://lumifarm.substack.com/p/573)、[蕃新聞決審報導](https://n.yam.com/Article/20261202525439)）
+- 12 月：「光農食聯網」入選慈濟慈善事業基金會第十屆青年公益實踐計畫（[入選紀錄](https://lumifarm.substack.com/p/573)、[慈善新聞網入選報導](https://www.tcnews.com.tw/news/item/31477.html)、[蕃新聞決審報導](https://n.yam.com/Article/20261202525439)）
 
 </div>
 
