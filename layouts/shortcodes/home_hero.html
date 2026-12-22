@@ -1,23 +1,25 @@
-{{- /* 首頁首屏：樸爪農園全景照在上（不被任何東西遮住，只在底部放一個地點小標籤），
-       {{< home_hero >}}…{{< /home_hero >}} 包住的說明卡片接在照片下方的米白底上。
-       照片由 Hugo 壓縮：桌機 1280px、手機 800px；用 JPEG 不用 WebP，避免 Cloudflare 的
+{{- /* 首頁首屏：樸爪農園全景照滿版在上（不被任何東西遮住，只在底部放一個地點小標籤），
+       {{< home_hero >}}…{{< /home_hero >}} 包住的主張、說明與按鈕放在照片下方的深綠色帶。
+       照片由 Hugo 壓縮：桌機 1500px（原圖寬度）、手機 800px；用 JPEG 不用 WebP，避免 Cloudflare 的
        Hugo 0.141 不是 extended 版時編碼失敗。 */ -}}
 <div class="lf-hero">
   <div class="lf-hero-figure">
   {{- with site.Params.homepage.homepageImage }}
     {{- with resources.Get . }}
-      {{- $large := .Resize "1280x q65" }}
+      {{- $large := .Resize "1500x q68" }}
       {{- $small := .Resize "800x q72" }}
   <img
     class="lf-hero-photo nozoom"
     src="{{ $large.RelPermalink }}"
-    srcset="{{ $small.RelPermalink }} 800w, {{ $large.RelPermalink }} 1280w"
-    sizes="(max-width: 1200px) 100vw, 1200px"
+    srcset="{{ $small.RelPermalink }} 800w, {{ $large.RelPermalink }} 1500w"
+    sizes="100vw"
     alt="樸爪農園：光農合作社群在桃園市中壢區的實踐基地"
     fetchpriority="high">
     {{- end }}
   {{- end }}
     <div class="lf-hero-place">📍 樸爪農園・桃園市中壢區</div>
   </div>
+  <div class="lf-hero-panel">
   {{ .Inner }}
+  </div>
 </div>

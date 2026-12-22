@@ -54,8 +54,16 @@
   {{- with $h.media }}
   <div class="lf-trust-block">
     <h3>📰 媒體報導</h3>
+    {{- /* 只列最新 3 則，其餘收進「看更多報導」 */}}
+    {{- $total := len . }}
     <ul class="lf-media">
-      {{- range . }}
+      {{- range $i, $m := . }}
+      {{- if eq $i 3 }}
+    </ul>
+    <details class="lf-media-more">
+      <summary>看更多報導（{{ sub $total 3 }} 則）</summary>
+      <ul class="lf-media">
+      {{- end }}
       <li>
         <span class="lf-media-meta">{{ with .date }}{{ . }}・{{ end }}{{ .outlet }}</span>
         {{- if .url }}
@@ -67,6 +75,9 @@
       </li>
       {{- end }}
     </ul>
+    {{- if gt $total 3 }}
+    </details>
+    {{- end }}
   </div>
   {{- end }}
 </div>

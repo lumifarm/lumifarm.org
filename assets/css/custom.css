@@ -68,21 +68,15 @@ body {
     background: transparent !important;
 }
 
-/* 首屏：樸爪農園全景照在上、說明卡片在下（layouts/shortcodes/home_hero.html）。
+/* 首屏：樸爪農園全景照滿版在上、主張與按鈕在下方深綠色帶（layouts/shortcodes/home_hero.html）。
    照片不放任何會遮住農場的東西，只在底部中間放一個地點小標籤。 */
-.lf-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0.5rem auto 3rem auto;
-}
+.lf-hero { margin: 0.5rem 0 0 0; }
 .lf-hero-figure {
     position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: clamp(300px, max(50vh, 32vw), 640px);   /* 32vw 以上才放得下帳篷頂到農園牌子 */
     overflow: hidden;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(63, 50, 38, 0.22);
 }
 .prose .lf-hero-photo {
     position: absolute;
@@ -91,58 +85,62 @@ body {
     height: 100%;
     margin: 0;
     object-fit: cover;
-    object-position: 30% 65%;
+    object-position: 30% 67%;
 }
 .lf-hero-panel {
-    position: relative;
-    z-index: 1;
-    max-width: 760px;
-    margin-top: 1.75rem;
-    background: #fffdf7;
-    border: 1px solid rgba(226, 210, 179, 0.8);
-    border-radius: 24px;
-    padding: 1.75rem 2rem;
-    box-shadow: 0 6px 20px rgba(63, 50, 38, 0.12);
+    display: grid;
+    gap: 1.5rem 3.5rem;
+    margin-top: -1px;
+    padding: 2.5rem 0 3rem;
+    text-align: left;
+    background: var(--color-leaf-dark);
+    box-shadow: 0 0 0 100vmax var(--color-leaf-dark);
+    clip-path: inset(0 -100vmax);
+}
+@media (min-width: 900px) {
+    .lf-hero-panel { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+.prose .lf-hero-brand {
+    margin: 0 0 0.75rem 0;
+    padding: 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    color: #f7cf8a;
 }
 .prose .lf-hero-tagline {
     font-family: "Noto Serif TC", serif;
-    font-size: 1.7rem;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem);
     font-weight: 700;
-    line-height: 1.5;
-    color: var(--color-leaf-dark);
-    margin: 0 0 1rem 0;
+    line-height: 1.4;
+    color: #fffdf7;
+    margin: 0;
 }
 .prose .lf-hero-summary {
-    font-size: 1.08rem;
-    line-height: 1.9;
-    margin: 0 0 1.5rem 0;
-    text-align: left;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    margin: 0 0 0.9rem 0;
+    color: #f3ecd9;
 }
+.prose .lf-hero-summary strong { color: #fffdf7; }
 .lf-hero-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.9rem;
+    margin-top: 1.4rem;
 }
 .prose .lf-hero-actions a {
     display: inline-block;
-    padding: 12px 30px;
+    padding: 11px 26px;
     border-radius: 9999px;
+    border: 2px solid #fffdf7;
     font-weight: 700;
     text-decoration: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease;
 }
-.prose .lf-hero-actions a:hover { transform: translateY(-2px); }
-.prose .lf-hero-actions .lf-btn-primary {
-    background: linear-gradient(135deg, #379654, var(--color-leaf-dark));
-    color: #fffdf7;
-    box-shadow: 0 2px 8px rgba(47, 107, 62, 0.35);
-}
-.prose .lf-hero-actions .lf-btn-secondary {
-    border: 2px solid var(--color-bark);
-    color: var(--color-soil);
-    background: rgba(255, 253, 247, 0.7);
-}
+.prose .lf-hero-actions .lf-btn-primary { background: #fffdf7; color: var(--color-leaf-dark); }
+.prose .lf-hero-actions .lf-btn-primary:hover { background: #f7e3b8; }
+.prose .lf-hero-actions .lf-btn-secondary { background: transparent; color: #fffdf7; }
+.prose .lf-hero-actions .lf-btn-secondary:hover { background: rgba(255, 253, 247, 0.14); }
 .lf-hero-place {
     position: absolute;
     left: 50%;
@@ -158,12 +156,52 @@ body {
     box-shadow: 0 2px 8px rgba(63, 50, 38, 0.15);
 }
 @media (max-width: 640px) {
-    .lf-hero-figure { aspect-ratio: 4 / 3; border-radius: 20px; }
-    .lf-hero-panel { padding: 1.25rem 1.1rem; margin-top: 1.25rem; }
-    .prose .lf-hero-tagline { font-size: 1.35rem; }
+    .lf-hero-figure { height: auto; aspect-ratio: 4 / 3; }
+    .lf-hero-panel { padding: 1.75rem 0 2rem; }
     /* 手機上照片左下角是樸爪農園的牌子，標籤靠右避開 */
     .lf-hero-place { bottom: 0.75rem; left: auto; right: 0.75rem; transform: none; font-size: 0.8rem; }
 }
+
+/* ==========================================
+   首頁色塊分段：每個 .lf-band 是一條滿版色塊。
+   內容欄被主題限制寬度，所以色塊用 box-shadow 往左右延伸，再用 clip-path 切掉上下
+   ========================================== */
+html:has(.lf-home) {
+    background-image: none !important;
+    overflow-x: hidden;   /* 滿版照片用 100vw，會多出捲軸的寬度 */
+}
+.lf-band {
+    --band: var(--color-cream);
+    padding: 4.5rem 0;
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+}
+.lf-band--paper { --band: #efe3c8; }
+.lf-band--sun { --band: #f6d99b; }
+.lf-band--leaf { --band: var(--color-leaf-dark); }
+.lf-band .intent-section { margin-bottom: 0; }
+.lf-band .intent-nav { margin: 3rem auto 0 auto; }
+.lf-band .events-all:last-child { margin-bottom: 0; }
+.lf-band--sun .intent-eyebrow { color: var(--color-leaf-dark); }
+/* 深綠色塊上的字改成米白、連結改成暖黃；白底卡片（成果數字）維持深色字 */
+.prose .lf-band--leaf .intent-section h2,
+.prose .lf-band--leaf .lf-about-text strong { color: #fffdf7; }
+.prose .lf-band--leaf .intent-lead,
+.prose .lf-band--leaf .lf-about-text p,
+.prose .lf-band--leaf .lf-about-text li,
+.prose .lf-band--leaf .lf-stats-note { color: #f3ecd9; opacity: 1; }
+.lf-band--leaf .intent-eyebrow,
+.prose .lf-band--leaf .lf-about-links a { color: #f7cf8a; }
+.lf-band--leaf .lf-hero-actions { justify-content: center; }
+@media (max-width: 640px) {
+    .lf-band { padding: 3rem 0; }
+}
+
+/* 媒體報導只列最新 3 則，其餘收合 */
+.lf-media-more { margin-top: 0.5rem; }
+.lf-media-more summary { cursor: pointer; font-weight: 700; color: var(--color-leaf); padding: 0.5rem 0; }
+.lf-media-more .lf-media { margin-top: 0.75rem; }
 
 button[id^="appearance-switcher"], .theme-toggle {
     display: none !important; /* 固定亮色主題，不需要切換鈕 */
@@ -1047,4 +1085,28 @@ article > section.prose > .min-w-0 {
     .ws-year-name { grid-column: 1 / -1; }
     .ws-year-head .ws-year-name { display: none; }
     .ws-year-head { font-size: 0.75rem; }
+}
+
+/* 首頁在手機上：有圖或圖示的卡片改成左圖右文，縮短整頁長度（和電子報卡片同一種排法）。
+   放在檔案最後，才蓋得過上面各區塊的預設排版。 */
+@media (max-width: 640px) {
+    .lf-band .intent-grid, .lf-band .lf-season, .lf-band .lf-quotes { gap: 0.8rem; }
+    .prose .lf-band .intent-card,
+    .prose .lf-band .lf-season-card { flex-direction: row; display: flex; }
+    .prose .lf-band .intent-card > img,
+    .prose .lf-band .lf-season-card > img {
+        flex: 0 0 34%;
+        width: 34%;
+        height: auto;
+        aspect-ratio: auto;
+        min-height: 100%;
+        object-fit: cover;
+        border-bottom: 0;
+    }
+    .lf-band .intent-card-icon { flex: 0 0 3.4rem; padding: 1rem 0 0 1rem; font-size: 1.6rem; }
+    .lf-band .intent-card-body, .lf-band .lf-season-body { flex: 1; min-width: 0; padding: 0.9rem 1rem; }
+    .lf-band .lf-stats { grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1.75rem; }
+    .lf-band .shop-board { padding: 12px; margin-top: 1rem; }
+    .lf-band .shop-grid { gap: 12px; }
+    .prose .lf-band img.shop-photo { aspect-ratio: 16 / 9; }
 }

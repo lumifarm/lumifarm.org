@@ -53,6 +53,7 @@
 - 自然色系變數（`--color-soil`、`--color-leaf` 等）與 `.natural-card` 定義在 `assets/css/custom.css`。
 - Tailwind 的 `.prose` 會自己設定文字顏色，要改文字色得直接選到 `.prose`。
 - 圖片不想被點擊放大時加 `nozoom` class。
+- 首頁由滿版色塊分段：每段包在 `.lf-band`（米白），變化有 `--leaf` 深綠、`--sun` 暖黃、`--paper` 淺木色，相鄰兩段不要同色。首屏農場照上只放地點標籤，不疊文字。首頁用的活動照放 `static/images/home/`，寬 800px 以內的 JPEG。
 - 首頁的光農電子報在建置時抓 Substack RSS（`layouts/shortcodes/substack_latest.html`），瀏覽器端再用 `assets/js/newsletter.js` 經 `functions/api/newsletter.js` 更新一次（Substack 不允許瀏覽器跨站讀取）。兩邊的卡片 HTML 要一致。
 - 首頁的成果數字、參加者回饋、本季作物、合作夥伴與媒體報導都在 `data/highlights.yaml`。
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。

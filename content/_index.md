@@ -6,43 +6,24 @@ cascade:
   showAuthor: false
 ---
 
+<!-- 首頁由整條色塊分段（lf-band）：米白為底，深綠 --leaf、暖黃 --sun、淺木色 --paper 輪流。樣式在 custom.css 的「首頁色塊分段」 -->
+
 {{< home_hero >}}
-  <div class="lf-hero-panel">
-    <p class="lf-hero-tagline">在桃園中壢，和你一起把土地種成食物森林</p>
-    <p class="lf-hero-summary">
-      🌱 <strong>我們是誰：</strong>光農合作社群，是 2024 年由青農林奕衡在桃園中壢發起，一群關心土地與食物未來的青農、志工與消費者組成的行動社群。<br>
-      🤝 <strong>我們在做什麼：</strong>在中壢的樸爪農園實踐趨合農法，用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。<br>
-      👉 <strong>你可以怎麼開始：</strong>從一場近期活動報名開始，實際走進田間認識我們。
-    </p>
-    <div class="lf-hero-actions">
-      <a class="lf-btn-primary" href="#join">查看近期活動並報名</a>
-      <a class="lf-btn-secondary" href="/about/">認識光農合作社群</a>
+    <div class="lf-hero-main">
+      <h1 class="lf-hero-brand">光農合作社群</h1>
+      <p class="lf-hero-tagline">在桃園中壢，<br>和你一起把土地<br>種成食物森林</p>
     </div>
-  </div>
+    <div class="lf-hero-side">
+      <p class="lf-hero-summary"><strong>我們是誰：</strong>光農合作社群，是 2024 年由青農林奕衡在桃園中壢發起，一群關心土地與食物未來的青農、志工與消費者組成的行動社群。</p>
+      <p class="lf-hero-summary"><strong>我們在做什麼：</strong>在中壢的樸爪農園實踐趨合農法，用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。</p>
+      <div class="lf-hero-actions">
+        <a class="lf-btn-primary" href="#join">查看近期活動並報名</a>
+        <a class="lf-btn-secondary" href="/about/">認識光農合作社群</a>
+      </div>
+    </div>
 {{< /home_hero >}}
 
-<section id="newsletter" class="intent-section">
-  <div class="intent-eyebrow">📢 光農電子報</div>
-  <h2>田野紀錄與農法轉譯</h2>
-  <p class="intent-lead">我們最深入的觀察、田野紀錄與國際農法轉譯，都寫在 Substack 電子報裡。免費訂閱，第一時間收到新活動消息。</p>
-
-{{< substack_latest >}}
-
-  <div id="subscribe" class="lf-subscribe natural-card">
-    <iframe src="https://lumifarm.substack.com/embed" title="訂閱光農電子報" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
-  </div>
-</section>
-
-<nav class="intent-nav" aria-label="你想怎麼參與">
-  <a href="#join">🤝 我想參加活動</a>
-  <a href="#about">🌾 認識光農</a>
-  <a href="#shop">🌿 買樸爪手作</a>
-  <a href="#learn">🌱 我想學趨合農法</a>
-  <a href="#partner">🏡 我想合作邀約</a>
-  <a href="#support">💚 我想支持光農</a>
-  <a href="/tree-talk/">🌳 樹木溝通</a>
-  <a class="intent-nav-tool" href="https://log.lumifarm.org/" title="給已加入名單的管理者與志工使用">📒 工作日誌（志工登入）</a>
-</nav>
+<div class="lf-band">
 
 <section id="join" class="intent-section">
   <div class="intent-eyebrow">🤝 我想參加活動</div>
@@ -53,7 +34,7 @@ cascade:
 
   <div class="intent-grid">
     <a class="intent-card natural-card" href="/volunteer/">
-      <img src="/images/volunteer-recruitment.webp" alt="光農志工在樸爪農園田間" loading="lazy" class="nozoom">
+      <img src="/images/home/volunteer-recruitment.jpg" alt="光農志工在樸爪農園田間" loading="lazy" class="nozoom">
       <div class="intent-card-body">
         <h3>當志工，固定來田裡</h3>
         <p>每月一次農務共食日，在樸爪農園一起整地、照顧食物森林，再來場一人一菜的田邊野餐。</p>
@@ -71,14 +52,20 @@ cascade:
   </div>
 </section>
 
-<section id="voices" class="intent-section">
-  <div class="intent-eyebrow">💬 參加過的人怎麼說</div>
-  <h2>來自田間與課堂的回饋</h2>
-  <p class="intent-lead">每場活動結束後，我們都會請參加者填寫回饋問卷。這些是他們寫下的話（匿名）。</p>
+<nav class="intent-nav" aria-label="你想怎麼參與">
+  <a href="#join">🤝 我想參加活動</a>
+  <a href="#about">🌾 認識光農</a>
+  <a href="#shop">🌿 買樸爪手作</a>
+  <a href="#learn">🌱 我想學趨合農法</a>
+  <a href="#partner">🏡 我想合作邀約</a>
+  <a href="#support">💚 我想支持光農</a>
+  <a href="/tree-talk/">🌳 樹木溝通</a>
+  <a class="intent-nav-tool" href="https://log.lumifarm.org/" title="給已加入名單的管理者與志工使用">📒 工作日誌（志工登入）</a>
+</nav>
 
-{{< highlights "quotes" >}}
+</div>
 
-</section>
+<div class="lf-band lf-band--leaf">
 
 <section id="about" class="intent-section">
   <div class="intent-eyebrow">🌾 認識光農</div>
@@ -102,6 +89,10 @@ cascade:
 
 </section>
 
+</div>
+
+<div class="lf-band">
+
 <section id="founder" class="intent-section">
   <div class="intent-eyebrow">🧑‍🌾 認識創辦人</div>
   <h2>林奕衡：從市民農園走進食物森林的中壢青農</h2>
@@ -121,15 +112,84 @@ cascade:
   </div>
 </section>
 
-<div style="max-width: 1000px; margin: 2rem auto 3rem auto; border-radius: 24px; overflow: hidden; position: relative; background: linear-gradient(120deg, var(--color-leaf-dark) 0%, var(--color-leaf) 55%, var(--color-sun) 130%); box-shadow: 0 8px 24px rgba(31, 77, 43, 0.25); padding: 2.5rem 2rem; text-align: center;">
-  <div style="font-size: 0.9rem; font-weight: bold; letter-spacing: 0.1em; color: #fffdf7; opacity: 0.85; margin-bottom: 0.75rem;">🎮 用一款小遊戲，認識光農合作社群</div>
-  <h2 style="color: #fffdf7; font-size: 1.8rem; margin: 0 0 1rem 0; padding-bottom: 0;">食農新日常：用遊戲認識農業經濟民主</h2>
-  <p style="color: #fffdf7; opacity: 0.95; font-size: 1.05rem; line-height: 1.8; max-width: 640px; margin: 0 auto 1.5rem auto;">還不知道光農合作社群在做什麼？不用先讀完落落長的介紹，玩玩看這款遊戲就懂了。完全不了解合作社也能玩！扮演生產者＋消費者合作社的發起人，在「結識夥伴 → 共同採購 → 共同銷售 → 共同信貸整合」四個階段中做抉擇，體會合作社怎麼經營、民主治理怎麼落實，又通常怎麼失敗。這正是我們最在意的「農業經濟民主」。玩過了，再挑戰進階關卡「轉型之路」！</p>
-  <a href="https://game.lumifarm.org/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #fffdf7; color: var(--color-leaf-dark); padding: 12px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 1.05rem; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 14px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-    立即開始遊戲 →
-  </a>
-  <p style="margin: 1rem 0 0 0;"><a href="/game/" style="color: #fffdf7; text-decoration: underline;">遊戲介紹與課堂使用方式</a></p>
 </div>
+
+<div class="lf-band lf-band--sun">
+
+<section id="learn" class="intent-section">
+  <div class="intent-eyebrow">🌱 我想學趨合農法</div>
+  <h2>從這裡開始認識趨合農法</h2>
+  <p class="intent-lead">趨合農法（Syntropic Farming）模仿森林的自然演替，讓收穫與土地復育同時發生。這些是我們整理的入門資源，也記錄了我們在中壢的實踐。</p>
+  <div class="intent-grid">
+    <a class="intent-card natural-card" href="/posts/what-is-syntropic-farming/">
+      <img src="/images/home/lesson.jpg" alt="光農合作社群的食農課程現場" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>什麼是趨合農法？</h3>
+        <p>核心概念、「趨合」一詞的由來，以及光農在桃園中壢樸爪農園的實踐。</p>
+        <span class="intent-card-link">閱讀入門文章 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="/posts/tao-principles-ernst-gotsch/">
+      <img src="/images/home/work.jpg" alt="在樸爪農園的田間實作" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>生命理解的十五項原則</h3>
+        <p>趨合農法創始人 Ernst Götsch 的原文，經原作者授權的中文全文翻譯。</p>
+        <span class="intent-card-link">讀十五項原則 →</span>
+      </div>
+    </a>
+    <a class="intent-card natural-card" href="#newsletter">
+      <img src="/images/home/party.jpg" alt="光農農務共食日的田邊野餐" loading="lazy" class="nozoom">
+      <div class="intent-card-body">
+        <h3>光農電子報</h3>
+        <p>田野紀錄、國際農法轉譯與合作經濟觀察，最完整的內容都在電子報裡。</p>
+        <span class="intent-card-link">看最新電子報 →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+</div>
+
+<div class="lf-band">
+
+<section id="season" class="intent-section">
+  <div class="intent-eyebrow">🌱 田裡現在長什麼</div>
+  <h2>這個季節的樸爪農園</h2>
+
+{{< highlights "season" >}}
+
+</section>
+
+</div>
+
+<div class="lf-band lf-band--paper">
+
+<section id="voices" class="intent-section">
+  <div class="intent-eyebrow">💬 參加過的人怎麼說</div>
+  <h2>來自田間與課堂的回饋</h2>
+  <p class="intent-lead">每場活動結束後，我們都會請參加者填寫回饋問卷。這些是他們寫下的話（匿名）。</p>
+
+{{< highlights "quotes" >}}
+
+</section>
+
+</div>
+
+<div class="lf-band lf-band--leaf">
+
+<section id="game" class="intent-section">
+  <div class="intent-eyebrow">🎮 用一款小遊戲，認識光農合作社群</div>
+  <h2>食農新日常：用遊戲認識農業經濟民主</h2>
+  <p class="intent-lead">還不知道光農合作社群在做什麼？不用先讀完落落長的介紹，玩玩看這款遊戲就懂了。完全不了解合作社也能玩！扮演生產者＋消費者合作社的發起人，在「結識夥伴 → 共同採購 → 共同銷售 → 共同信貸整合」四個階段中做抉擇，體會合作社怎麼經營、民主治理怎麼落實，又通常怎麼失敗。這正是我們最在意的「農業經濟民主」。玩過了，再挑戰進階關卡「轉型之路」！</p>
+  <div class="lf-hero-actions">
+    <a class="lf-btn-primary" href="https://game.lumifarm.org/" target="_blank" rel="noopener noreferrer">立即開始遊戲 →</a>
+    <a class="lf-btn-secondary" href="/game/">遊戲介紹與課堂使用方式</a>
+  </div>
+</section>
+
+</div>
+
+<div class="lf-band">
 
 <section id="shop" class="intent-section">
   <div class="intent-eyebrow">🌿 買樸爪農園的手作</div>
@@ -141,45 +201,25 @@ cascade:
   <p class="lf-section-more"><a href="/shop/">看全部品項與預購表單 →</a></p>
 </section>
 
-<section id="season" class="intent-section">
-  <div class="intent-eyebrow">🌱 田裡現在長什麼</div>
-  <h2>這個季節的樸爪農園</h2>
+</div>
 
-{{< highlights "season" >}}
+<div class="lf-band lf-band--sun">
 
-</section>
+<section id="newsletter" class="intent-section">
+  <div class="intent-eyebrow">📢 光農電子報</div>
+  <h2>田野紀錄與農法轉譯</h2>
+  <p class="intent-lead">我們最深入的觀察、田野紀錄與國際農法轉譯，都寫在 Substack 電子報裡。免費訂閱，第一時間收到新活動消息。</p>
 
-<section id="learn" class="intent-section">
-  <div class="intent-eyebrow">🌱 我想學趨合農法</div>
-  <h2>從這裡開始認識趨合農法</h2>
-  <p class="intent-lead">趨合農法（Syntropic Farming）模仿森林的自然演替，讓收穫與土地復育同時發生。這些是我們整理的入門資源，也記錄了我們在中壢的實踐。</p>
-  <div class="intent-grid">
-    <a class="intent-card natural-card" href="/posts/what-is-syntropic-farming/">
-      <img src="/images/lesson.webp" alt="光農合作社群的食農課程現場" loading="lazy" class="nozoom">
-      <div class="intent-card-body">
-        <h3>什麼是趨合農法？</h3>
-        <p>核心概念、「趨合」一詞的由來，以及光農在桃園中壢樸爪農園的實踐。</p>
-        <span class="intent-card-link">閱讀入門文章 →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="/posts/tao-principles-ernst-gotsch/">
-      <img src="/images/work.webp" alt="在樸爪農園的田間實作" loading="lazy" class="nozoom">
-      <div class="intent-card-body">
-        <h3>生命理解的十五項原則</h3>
-        <p>趨合農法創始人 Ernst Götsch 的原文，經原作者授權的中文全文翻譯。</p>
-        <span class="intent-card-link">讀十五項原則 →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="#newsletter">
-      <img src="/images/party.webp" alt="光農農務共食日的田邊野餐" loading="lazy" class="nozoom">
-      <div class="intent-card-body">
-        <h3>光農電子報</h3>
-        <p>田野紀錄、國際農法轉譯與合作經濟觀察，最完整的內容都在電子報裡。</p>
-        <span class="intent-card-link">看最新電子報 →</span>
-      </div>
-    </a>
+{{< substack_latest >}}
+
+  <div id="subscribe" class="lf-subscribe natural-card">
+    <iframe src="https://lumifarm.substack.com/embed" title="訂閱光農電子報" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
   </div>
 </section>
+
+</div>
+
+<div class="lf-band">
 
 <section id="partner" class="intent-section">
   <div class="intent-eyebrow">🏡 我想合作邀約</div>
@@ -216,6 +256,10 @@ cascade:
 
 
 </section>
+
+</div>
+
+<div class="lf-band lf-band--paper">
 
 <section id="support" class="intent-section">
   <div class="intent-eyebrow">💚 我想支持光農</div>
@@ -261,3 +305,5 @@ cascade:
     </div>
   </div>
 </section>
+
+</div>
