@@ -12,3 +12,6 @@
     <li><a href="mailto:info@lumifarm.org">{{ i18n "lf.network_contact" }}</a></li>
   </ul>
 </nav>
+{{- /* 手機固定在底部的報名按鈕：往下滑過第一個畫面才出現（assets/js/site-prefs.js）。
+       有預購表單的頁面不顯示，免得擋住填表。樣式在 custom.css 的 .lf-cta-bar。 */}}
+<a class="lf-cta-bar" href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer">{{ i18n "lf.cta_bar" }}</a>

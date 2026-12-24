@@ -1,11 +1,25 @@
 {{- /* 光農小舖的商品卡片：資料在 data/shop.yaml 的 products。
        {{< shop_products >}} 列出網路預購（冷凍寄送）的商品；{{< shop_products channel="stall" >}} 列出擺攤限定。
-       首頁用 {{< shop_products brief="true" >}}，不列材料，過敏原仍會顯示。
+       首頁用 {{< shop_products brief="true" >}}：小圖、品名、價格、一句說明與過敏原，每項直接連到小舖頁的品項。
        樣式仿樸爪農園市集價目卡（米色標籤、點點引線、右邊價格），定義在 assets/css/custom.css 的 .shop-*。 */ -}}
 {{- $shop := site.Data.shop -}}
 {{- $channel := .Get "channel" | default "frozen" -}}
 {{- $brief := eq (.Get "brief") "true" -}}
 {{- $items := where (where $shop.products "available" true) "channel" $channel -}}
+{{- if $brief }}
+<div class="shop-mini">
+  {{- range $items }}
+  <a class="shop-mini-card natural-card" href="{{ "/shop/" | relURL }}#{{ .id }}">
+    <img class="nozoom" src="{{ printf "/%s" .image }}" alt="{{ .name }}" loading="lazy">
+    <span class="shop-mini-body">
+      <span class="shop-mini-name">{{ .name }}{{ with .unit }}<small> {{ . }}</small>{{ end }}<b>{{ .price }} 元</b></span>
+      <span class="shop-mini-desc">{{ .desc }}</span>
+      {{- with .allergens }}<span class="shop-mini-allergens">過敏原：{{ . }}</span>{{ end }}
+    </span>
+  </a>
+  {{- end }}
+</div>
+{{- else }}
 <div class="shop-board" id="{{ if eq $channel "stall" }}shop-stall{{ else }}shop-products{{ end }}">
   <div class="shop-grid">
     {{- range $items }}
@@ -18,7 +32,7 @@
           <p class="shop-price">{{ .price }}<small>元</small></p>
         </div>
         <p class="shop-desc">{{ .desc }}</p>
-        {{- if not $brief }}{{ with .ingredients }}<p class="shop-desc shop-ingredients">材料：{{ . }}</p>{{ end }}{{ end }}
+        {{- with .ingredients }}<p class="shop-desc shop-ingredients">材料：{{ . }}</p>{{ end }}
         {{- with .allergens }}<p class="shop-desc shop-allergens">過敏原：{{ . }}</p>{{ end }}
         <p class="shop-badges">
           {{- with .tier }}<span class="shop-badge">{{ .qty }} 個以上每個 {{ .price }} 元</span>{{ end }}
@@ -32,3 +46,4 @@
     {{- end }}
   </div>
 </div>
+{{- end }}
