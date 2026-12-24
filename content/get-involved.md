@@ -42,7 +42,7 @@ showDate: false
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">
     <h3 style="margin-top: 0; color: var(--color-leaf);">🤝 合作與邀約</h3>
     <p>合作開課、社區或學校的食農教育、演講與採訪邀約，都歡迎來信討論。</p>
-    <p style="margin-bottom: 0;"><a href="mailto:info@lumifarm.org"><strong>寫信給我們 →</strong></a></p>
+    <p style="margin-bottom: 0;"><a href="/partner/"><strong>看合作方式 →</strong></a></p>
   </div>
 
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">

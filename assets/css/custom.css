@@ -75,7 +75,7 @@ body {
     position: relative;
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    height: clamp(300px, max(50vh, 32vw), 640px);   /* 32vw 以上才放得下帳篷頂到農園牌子 */
+    height: clamp(220px, min(44vh, 27vw), 520px);   /* 留空間給主張和報名按鈕，第一個畫面就看得到 */
     overflow: hidden;
 }
 .prose .lf-hero-photo {
@@ -91,7 +91,7 @@ body {
     display: grid;
     gap: 1.5rem 3.5rem;
     margin-top: -1px;
-    padding: 2.5rem 0 3rem;
+    padding: 1.6rem 0 1.9rem;
     text-align: left;
     background: var(--color-leaf-dark);
     box-shadow: 0 0 0 100vmax var(--color-leaf-dark);
@@ -156,8 +156,8 @@ body {
     box-shadow: 0 2px 8px rgba(63, 50, 38, 0.15);
 }
 @media (max-width: 640px) {
-    .lf-hero-figure { height: auto; aspect-ratio: 4 / 3; }
-    .lf-hero-panel { padding: 1.75rem 0 2rem; }
+    .lf-hero-figure { height: auto; aspect-ratio: 2 / 1; }
+    .lf-hero-panel { padding: 1.1rem 0 1.5rem; gap: 1rem; }
     /* 手機上照片左下角是樸爪農園的牌子，標籤靠右避開 */
     .lf-hero-place { bottom: 0.75rem; left: auto; right: 0.75rem; transform: none; font-size: 0.8rem; }
 }
@@ -181,7 +181,6 @@ html:has(.lf-home) {
 .lf-band--sun { --band: #f6d99b; }
 .lf-band--leaf { --band: var(--color-leaf-dark); }
 .lf-band .intent-section { margin-bottom: 0; }
-.lf-band .intent-nav { margin: 3rem auto 0 auto; }
 .lf-band .events-all:last-child { margin-bottom: 0; }
 .lf-band--sun .intent-eyebrow { color: var(--color-leaf-dark); }
 /* 深綠色塊上的字改成米白、連結改成暖黃；白底卡片（成果數字）維持深色字 */
@@ -508,35 +507,6 @@ header nav ul li a {
    首頁：依參與方式分區（參與／學習／合作／支持）
    這些區塊在 .prose 裡面，連結底線與圖片邊距要自己蓋掉
    ========================================== */
-.intent-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin: 0 auto 4rem auto;
-}
-.prose .intent-nav a {
-    display: inline-block;
-    padding: 0.6rem 1.4rem;
-    border-radius: 9999px;
-    background: var(--color-card);
-    border: 1px solid var(--color-bark-light);
-    color: var(--color-soil);
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 2px 8px rgba(138, 99, 57, 0.12);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-/* 首頁快捷列裡給管理者與志工用的工作日誌入口，用葉綠色邊框和其他參與方式區分 */
-.prose .intent-nav a.intent-nav-tool {
-    border-color: var(--color-leaf);
-    color: var(--color-leaf);
-}
-.prose .intent-nav a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(238, 162, 58, 0.35);
-}
-
 /* 首頁內容欄預設是 Tailwind prose 的約 65 字寬，三張卡片會排成 2+1。
    section.prose.w-full 只出現在主題的首頁模板（home/background、hero、profile），放寬只影響首頁 */
 section.prose.w-full {
@@ -1027,39 +997,12 @@ article > section.prose > .min-w-0 {
     scroll-margin-top: 1.5rem;
 }
 
-/* 首頁「認識創辦人」：文字在左、照片在右（手機上照片在上） */
-.lf-founder {
-    display: grid;
-    gap: 1.75rem;
-    align-items: center;
-    text-align: left;
-}
-@media (min-width: 768px) {
-    .lf-founder { grid-template-columns: 3fr 2fr; }
-}
-.prose .lf-founder img {
-    margin: 0;
-    width: 100%;
-    max-height: 460px;
-    object-fit: cover;
-    object-position: 50% 30%;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(63, 50, 38, 0.22);
-}
-@media (max-width: 767px) {
-    .prose .lf-founder img { order: -1; max-height: 380px; }
-}
-.prose .lf-founder-text p { margin: 0 0 0.9rem 0; line-height: 1.85; }
-.prose .lf-founder-tags { list-style: none; padding: 0; margin: 0 0 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.prose .lf-founder-tags li {
-    margin: 0;
-    padding: 0.25rem 0.85rem;
-    font-size: 0.85rem;
-    border-radius: 9999px;
-    background: var(--color-card);
-    border: 1px solid var(--color-bark-light);
-}
-.prose .lf-founder-tags li::before { display: none; }
+/* 首頁「認識光農」裡的創辦人簡介：小圓照＋一句話 */
+.lf-founder-brief { display: flex; align-items: center; gap: 1.25rem; margin: 1.75rem auto 0; max-width: 46rem; text-align: left; }
+.prose .lf-founder-brief img { flex: 0 0 5.5rem; width: 5.5rem; height: 5.5rem; margin: 0; object-fit: cover; object-position: 50% 20%; border-radius: 9999px; border: 3px solid #f7cf8a; }
+.prose .lf-band--leaf .lf-founder-brief p { margin: 0; color: #f3ecd9; line-height: 1.75; }
+.prose .lf-band--leaf .lf-founder-brief strong { color: #fffdf7; }
+.prose .lf-band--leaf .lf-founder-brief a { color: #f7cf8a; font-weight: 700; }
 /* 關於我們頁的創辦人照片：寬螢幕靠右浮動，手機滿版 */
 .prose img.lf-founder-about { margin: 0 0 1rem 0; width: 100%; border-radius: 12px; }
 @media (min-width: 640px) {
@@ -1254,4 +1197,51 @@ article > section.prose > .min-w-0 {
     .lf-band .shop-board { padding: 12px; margin-top: 1rem; }
     .lf-band .shop-grid { gap: 12px; }
     .prose .lf-band img.shop-photo { aspect-ratio: 16 / 9; }
+}
+
+/* 首屏的「下一場活動」（layouts/shortcodes/next_event.html） */
+.prose .lf-next { display: block; padding: 0.7rem 1.1rem; border-radius: 12px; border-left: 5px solid #eea23a; background: rgba(255, 253, 247, 0.12); color: #fffdf7; text-decoration: none; }
+.prose .lf-next[hidden] { display: none; }
+.prose .lf-next:hover { background: rgba(255, 253, 247, 0.2); }
+.lf-next-when { display: block; font-size: 0.95rem; font-weight: 700; color: #f7cf8a; }
+.lf-next-title { display: block; font-size: 1.1rem; font-weight: 700; line-height: 1.5; }
+.lf-hero-side .lf-hero-actions { margin: 0.9rem 0; }
+.prose .lf-hero-side .lf-hero-summary { margin: 0; line-height: 1.7; }
+
+/* 首頁分流：六種訪客各一張卡片，每張只放一到三個去處 */
+.lf-band--tight { padding: 2.5rem 0; }
+.lf-paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; text-align: left; }
+.lf-path { padding: 1.1rem 1.3rem; border-radius: 16px; display: flex; flex-direction: column; }
+.prose .lf-path h3 { margin: 0 0 0.3rem; padding: 0; font-size: 1.2rem; color: var(--color-leaf); }
+.prose .lf-path p { margin: 0; font-size: 1rem; line-height: 1.6; }
+.prose .lf-path .lf-path-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: auto; padding-top: 0.4rem; }
+.prose .lf-path-links a { padding: 0.35rem 0; color: var(--color-leaf-dark); font-weight: 700; }
+.prose .lf-paths-extra { margin: 1.1rem 0 0; }
+.prose .lf-paths-extra a { color: var(--color-leaf-dark); font-weight: 700; }
+.prose a.lf-btn-leaf { display: inline-block; padding: 0.7rem 1.7rem; border-radius: 9999px; background: var(--color-leaf-dark); color: #fffdf7; font-weight: 700; text-decoration: none; }
+.prose a.lf-btn-leaf:hover { background: var(--color-leaf); }
+.prose .lf-quotes + .lf-section-more { margin-top: 1.25rem; }
+/* 合作頁內容欄較窄，卡片排兩欄 */
+.lf-paths--two { grid-template-columns: 1fr 1fr; }
+.lf-paths--two .lf-path:last-child { grid-column: 1 / -1; }
+/* 近期活動下方的志工與報名說明：左圖右文，不佔高度 */
+@media (min-width: 641px) {
+    .prose .lf-row-cards .intent-card { flex-direction: row; }
+    .prose .lf-row-cards .intent-card img { flex: 0 0 36%; width: 36%; height: auto; aspect-ratio: auto; object-fit: cover; border-bottom: 0; }
+}
+/* 頁尾連結不在字中間斷行 */
+footer nav ul { flex-wrap: wrap; row-gap: 0.4rem; }
+footer nav li, footer nav a { white-space: nowrap; }
+.prose .lf-follow { margin: 1.5rem 0 0; }
+.lf-band { padding: 3.25rem 0; }
+.lf-band.lf-band--tight { padding: 2.25rem 0; }
+@media (max-width: 900px) { .lf-paths { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+    .lf-paths, .lf-paths--two { grid-template-columns: 1fr; gap: 0.7rem; }
+    .lf-path { padding: 0.8rem 1.1rem; }
+    .prose .lf-hero-tagline { font-size: 1.7rem; }
+    .prose .lf-hero-brand { margin-bottom: 0.3rem; font-size: 1rem; }
+    .prose .lf-hero-actions a { padding: 10px 20px; }
+    .lf-band { padding: 2.25rem 0; }
+    .lf-founder-brief { align-items: flex-start; gap: 1rem; }
 }

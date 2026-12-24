@@ -1,0 +1,13 @@
+{{- /* 首屏的「下一場活動」：建置時寫進 HTML，打開頁面後由 assets/js/upcoming-events.js 更新。
+       沒有未來活動時整塊隱藏。兩邊的 HTML 要保持一致。 */ -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $weekday := dict "Sun" "日" "Mon" "一" "Tue" "二" "Wed" "三" "Thu" "四" "Fri" "五" "Sat" "六" -}}
+{{- $events := partialCached "upcoming-data.html" . -}}
+<a id="lf-next-event" class="lf-next" target="_blank" rel="noopener noreferrer"
+{{- with index $events 0 }}
+  {{- $tw := (time.AsTime .fields.date.timestampValue).Add (time.ParseDuration "8h") }} href="https://checkin.lumifarm.org/#/event?id={{ path.Base .name }}">
+  <span class="lf-next-when">{{ i18n "lf.next_event" }}{{ if $isEn }}{{ $tw.Format "Mon, Jan 2, 15:04" }}{{ else }}{{ $tw.Format "1/2" }}（{{ index $weekday ($tw.Format "Mon") }}）{{ $tw.Format "15:04" }}{{ end }}</span>
+  <span class="lf-next-title">{{ .fields.title.stringValue }} →</span>
+{{- else }} hidden>
+{{- end }}
+</a>

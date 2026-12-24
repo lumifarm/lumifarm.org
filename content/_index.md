@@ -14,14 +14,55 @@ cascade:
       <p class="lf-hero-tagline">在桃園中壢，<br>和你一起把土地<br>種成食物森林</p>
     </div>
     <div class="lf-hero-side">
-      <p class="lf-hero-summary"><strong>我們是誰：</strong>光農合作社群，是 2024 年由青農林奕衡在桃園中壢發起，一群關心土地與食物未來的青農、志工與消費者組成的行動社群。</p>
-      <p class="lf-hero-summary"><strong>我們在做什麼：</strong>在中壢的樸爪農園實踐趨合農法，用工作坊、農務體驗與共食活動，把永續農法變成人人都能參與的日常。</p>
+      {{< next_event >}}
       <div class="lf-hero-actions">
-        <a class="lf-btn-primary" href="#join">查看近期活動並報名</a>
-        <a class="lf-btn-secondary" href="/about/">認識光農合作社群</a>
+        <a class="lf-btn-primary" href="#join">報名近期活動</a>
+        <a class="lf-btn-secondary" href="#paths">我想找別的</a>
       </div>
+      <p class="lf-hero-summary">我們是青農、志工與消費者組成的食農行動社群，用工作坊、農務體驗與共食活動，讓永續農法變成人人都能參與的日常。</p>
     </div>
 {{< /home_hero >}}
+
+<div class="lf-band lf-band--paper lf-band--tight">
+
+<section id="paths" class="intent-section">
+  <h2>你今天為了什麼而來？</h2>
+  <div class="lf-paths">
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🌾</span> 第一次認識光農</h3>
+    <p>想先知道我們是誰、在做什麼。</p>
+    <p class="lf-path-links"><a href="/about/">認識我們 →</a><a href="/game/">玩遊戲認識合作社 →</a><a href="/faq/">常見問題 →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🤝</span> 想參加活動</h3>
+    <p>想下田、上課或一起共食，不需要農業經驗。</p>
+    <p class="lf-path-links"><a href="#join">看近期活動 →</a><a href="/volunteer/">當志工 →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🌱</span> 想學趨合農法</h3>
+    <p>想了解食物森林怎麼種、背後的原則是什麼。</p>
+    <p class="lf-path-links"><a href="/posts/what-is-syntropic-farming/">從入門文章開始 →</a><a href="/posts/tao-principles-ernst-gotsch/">讀十五項原則 →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🏫</span> 學校、社區或企業</h3>
+    <p>想合作開課、邀請演講，或規劃農務體驗。</p>
+    <p class="lf-path-links"><a href="/partner/">看合作方式 →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🌿</span> 想買農園手作</h3>
+    <p>想吃用農園芭蕉、香蘭、香茅做的點心和醬料。</p>
+    <p class="lf-path-links"><a href="/shop/">逛光農小舖 →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">💚</span> 想支持光農</h3>
+    <p>想幫忙維護農園，或讓更多人參加得起活動。</p>
+    <p class="lf-path-links"><a href="/support/">看支持方式 →</a></p>
+  </div>
+  </div>
+  <p class="lf-paths-extra">另有獨立的課程系列：<a href="/tree-talk/">🌳 樹木溝通 →</a></p>
+</section>
+
+</div>
 
 <div class="lf-band">
 
@@ -32,7 +73,7 @@ cascade:
 
 {{< upcoming_events >}}
 
-  <div class="intent-grid">
+  <div class="intent-grid lf-row-cards">
     <a class="intent-card natural-card" href="/volunteer/">
       <img src="/images/home/volunteer-recruitment.jpg" alt="光農志工在樸爪農園田間" loading="lazy" class="nozoom">
       <div class="intent-card-body">
@@ -52,17 +93,6 @@ cascade:
   </div>
 </section>
 
-<nav class="intent-nav" aria-label="你想怎麼參與">
-  <a href="#join">🤝 我想參加活動</a>
-  <a href="#about">🌾 認識光農</a>
-  <a href="#shop">🌿 買樸爪手作</a>
-  <a href="#learn">🌱 我想學趨合農法</a>
-  <a href="#partner">🏡 我想合作邀約</a>
-  <a href="#support">💚 我想支持光農</a>
-  <a href="/tree-talk/">🌳 樹木溝通</a>
-  <a class="intent-nav-tool" href="https://log.lumifarm.org/" title="給已加入名單的管理者與志工使用">📒 工作日誌（志工登入）</a>
-</nav>
-
 </div>
 
 <div class="lf-band lf-band--leaf">
@@ -75,8 +105,6 @@ cascade:
     <div class="lf-about-text">
       <p>光農合作社群 2024 年 3 月在桃園市中壢區成立，是由青農、志工與消費者組成的食農行動社群。我們在<strong>樸爪農園</strong>用<strong>趨合農法</strong>經營食物森林：模仿森林的自然演替，讓收成和土地復育同時發生。</p>
       <ul>
-        <li>🌳 <strong>在田裡：</strong>每月一次農務共食日，大家一起整地、照顧食物森林，再來一場一人一菜的田邊野餐。</li>
-        <li>📚 <strong>在課堂：</strong>辦工作坊、電影沙龍與線上分享會；經原作者授權，翻譯趨合農法創始人 Ernst Götsch 的〈生命理解的十五項原則〉免費公開。</li>
         <li>🌍 <strong>帶回國際經驗：</strong>2025 年訪談 Agenda Götsch、Slow Food 等十餘個國際農業與食物組織。</li>
         <li>🏆 <strong>獲得肯定：</strong>2026 年獲信義房屋社區一家幸福獎，「光農數位先遣隊」獲文化部社造築夢培養皿獎項，「光農食聯網」入選慈濟慈善事業基金會第十屆青年公益實踐計畫。</li>
       </ul>
@@ -84,32 +112,14 @@ cascade:
     </div>
   </div>
 
+  <div id="founder" class="lf-founder-brief">
+    <img src="/images/founder-lin-yiheng.jpg" alt="光農合作社群創辦人林奕衡，捧著一籃自種的洛神花與蔬菜" width="800" height="818" loading="lazy" decoding="async" class="nozoom">
+    <p><strong>創辦人林奕衡</strong>在都市長大、沒有農地可以回去，從承租 80 坪的市民農園開始，一路走到經營食物森林。<a href="/about/#founder">看他的故事 →</a></p>
+  </div>
+
 {{< highlights "stats" >}}
 
 
-</section>
-
-</div>
-
-<div class="lf-band">
-
-<section id="founder" class="intent-section">
-  <div class="intent-eyebrow">🧑‍🌾 認識創辦人</div>
-  <h2>林奕衡：從市民農園走進食物森林的中壢青農</h2>
-  <div class="lf-founder">
-    <div class="lf-founder-text">
-      <p>在都市長大、沒有故鄉農地可以回去。為了弄懂食安與農地開發的問題，他到各地有機農場打工換宿；回來後從承租 80 坪的市民農園自耕自食開始，後來以樸門永續設計與趨合農法經營<strong>樸爪農園</strong>。</p>
-      <p>2024 年 3 月，他發起光農合作社群，希望讓小農不只是農作物的供應者，而是維繫人與人情感的樞紐。</p>
-      <ul class="lf-founder-tags">
-        <li>中原大學生物科技學系</li>
-        <li>樸門永續設計認證（PDC）</li>
-        <li>桃園市青農聯誼會中壢區分會分會長</li>
-        <li>主婦聯盟消費合作社中壢區主委</li>
-      </ul>
-      <p class="lf-about-links"><a href="/about/#founder">看創辦人完整介紹 →</a></p>
-    </div>
-    <img src="/images/founder-lin-yiheng.jpg" alt="光農合作社群創辦人林奕衡，捧著一籃自種的洛神花與蔬菜" width="800" height="818" loading="lazy" decoding="async" class="nozoom">
-  </div>
 </section>
 
 </div>
@@ -150,18 +160,6 @@ cascade:
 
 </div>
 
-<div class="lf-band">
-
-<section id="season" class="intent-section">
-  <div class="intent-eyebrow">🌱 田裡現在長什麼</div>
-  <h2>這個季節的樸爪農園</h2>
-
-{{< highlights "season" >}}
-
-</section>
-
-</div>
-
 <div class="lf-band lf-band--paper">
 
 <section id="voices" class="intent-section">
@@ -169,7 +167,9 @@ cascade:
   <h2>來自田間與課堂的回饋</h2>
   <p class="intent-lead">每場活動結束後，我們都會請參加者填寫回饋問卷。這些是他們寫下的話（匿名）。</p>
 
-{{< highlights "quotes" >}}
+{{< highlights "quotes" 2 >}}
+
+  <p class="lf-section-more"><a href="/about/#voices">看更多回饋 →</a></p>
 
 </section>
 
@@ -180,7 +180,7 @@ cascade:
 <section id="game" class="intent-section">
   <div class="intent-eyebrow">🎮 用一款小遊戲，認識光農合作社群</div>
   <h2>食農新日常：用遊戲認識農業經濟民主</h2>
-  <p class="intent-lead">還不知道光農合作社群在做什麼？不用先讀完落落長的介紹，玩玩看這款遊戲就懂了。完全不了解合作社也能玩！扮演生產者＋消費者合作社的發起人，在「結識夥伴 → 共同採購 → 共同銷售 → 共同信貸整合」四個階段中做抉擇，體會合作社怎麼經營、民主治理怎麼落實，又通常怎麼失敗。這正是我們最在意的「農業經濟民主」。玩過了，再挑戰進階關卡「轉型之路」！</p>
+  <p class="intent-lead">扮演合作社的發起人，從結識夥伴、共同採購，一路做到共同銷售與共同信貸，體會合作社怎麼經營，又通常怎麼失敗。完全不了解合作社也能玩。</p>
   <div class="lf-hero-actions">
     <a class="lf-btn-primary" href="https://game.lumifarm.org/" target="_blank" rel="noopener noreferrer">立即開始遊戲 →</a>
     <a class="lf-btn-secondary" href="/game/">遊戲介紹與課堂使用方式</a>
@@ -224,36 +224,8 @@ cascade:
 <section id="partner" class="intent-section">
   <div class="intent-eyebrow">🏡 我想合作邀約</div>
   <h2>一起讓食農走進更多地方</h2>
-  <p class="intent-lead">我們正在建立讓都市居民與在地青農互相信任的「社區食聯網」，歡迎各種形式的合作。來信請簡單說明需求，我們會盡快回覆。</p>
-  <div class="intent-grid">
-    <a class="intent-card natural-card" href="mailto:info@lumifarm.org?subject=合作洽詢：社區與團體">
-      <div class="intent-card-icon">🏘️</div>
-      <div class="intent-card-body">
-        <h3>社區與團體合作</h3>
-        <p>社區關懷據點、學校、合作社與企業團體，一起規劃食農課程、共購或農務體驗。</p>
-        <span class="intent-card-link">寄信洽詢 →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="mailto:info@lumifarm.org?subject=邀約：演講或工作坊">
-      <div class="intent-card-icon">🎤</div>
-      <div class="intent-card-body">
-        <h3>演講與工作坊邀約</h3>
-        <p>趨合農法、食物森林、合作經濟與食農教育，可依場地與對象調整內容。</p>
-        <span class="intent-card-link">寄信邀約 →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="mailto:info@lumifarm.org?subject=媒體採訪">
-      <div class="intent-card-icon">📰</div>
-      <div class="intent-card-body">
-        <h3>媒體採訪</h3>
-        <p>想了解光農合作社群與創辦人林奕衡，可以先看<span style="white-space: nowrap;">「關於我們」與「常見問題」</span>。</p>
-        <span class="intent-card-link">寄信聯繫 →</span>
-      </div>
-    </a>
-  </div>
-
-{{< highlights "partners" >}}
-
+  <p class="intent-lead">我們正在建立讓都市居民與在地青農互相信任的「社區食聯網」，歡迎學校、社區、企業團體與媒體找我們合作。</p>
+  <p class="lf-section-more"><a class="lf-btn-leaf" href="/partner/">看合作方式、夥伴與媒體報導 →</a></p>
 
 </section>
 
@@ -265,29 +237,9 @@ cascade:
   <div class="intent-eyebrow">💚 我想支持光農</div>
   <h2>讓永續在土地紮根</h2>
   <p class="intent-lead">每一份支持都會投入樸爪農園的維護、知識轉譯，以及降低大家參與活動的門檻。</p>
-  <div class="intent-grid">
-    <a class="intent-card natural-card" href="/support/">
-      <div class="intent-card-icon">💚</div>
-      <div class="intent-card-body">
-        <h3>贊助光農</h3>
-        <p>LINE Pay 小額支持或銀行轉帳，也可以看看資金用途說明。</p>
-        <span class="intent-card-link">看支持方式 →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="/shop/">
-      <div class="intent-card-icon">🌿</div>
-      <div class="intent-card-body">
-        <h3>預購樸爪手作</h3>
-        <p>買一份米芭蕉布朗尼或南洋沙嗲醬，也是在支持樸爪農園的食物森林。</p>
-        <span class="intent-card-link">逛光農小舖 →</span>
-      </div>
-    </a>
-    <div class="intent-card natural-card">
-      <div class="intent-card-icon">📣</div>
-      <div class="intent-card-body">
-        <h3>追蹤與分享</h3>
-        <p>追蹤我們的社群，把光農分享給可能有興趣的朋友。</p>
-        <div style="display: flex; gap: 1.25rem; align-items: center; margin-top: 0.75rem;">
+  <p class="lf-section-more"><a class="lf-btn-leaf" href="/support/">看支持方式 →</a></p>
+  <p class="lf-follow">也歡迎追蹤我們，把光農分享給朋友</p>
+  <div style="display: flex; gap: 1.25rem; align-items: center; justify-content: center; margin-top: 1.5rem;">
       <a href="https://lumifarm.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack 電子報" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
       </a>
@@ -301,9 +253,6 @@ cascade:
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.501 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.377.55 9.377.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
       </a>
       </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 </div>

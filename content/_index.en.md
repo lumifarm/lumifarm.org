@@ -14,14 +14,55 @@ cascade:
       <p class="lf-hero-tagline">Growing land into food forests, together, in Zhongli, Taiwan</p>
     </div>
     <div class="lf-hero-side">
-      <p class="lf-hero-summary"><strong>Who we are:</strong> A community of young farmers, volunteers and consumers who care about the future of land and food, started in 2024 by young farmer Lin Yi-Heng in Zhongli, Taoyuan.</p>
-      <p class="lf-hero-summary"><strong>What we do:</strong> We practice syntropic farming at Puzhua Farm in Zhongli, and use workshops, farm days and shared meals to make sustainable farming part of everyday life for anyone.</p>
+      {{< next_event >}}
       <div class="lf-hero-actions">
         <a class="lf-btn-primary" href="#join">See upcoming events</a>
-        <a class="lf-btn-secondary" href="/en/about/">About us</a>
+        <a class="lf-btn-secondary" href="#paths">Find your way in</a>
       </div>
+      <p class="lf-hero-summary">We are a community of young farmers, volunteers and consumers. Our workshops, farm days and shared meals make sustainable farming part of everyday life for anyone.</p>
     </div>
 {{< /home_hero >}}
+
+<div class="lf-band lf-band--paper lf-band--tight">
+
+<section id="paths" class="intent-section">
+  <h2>What Brings You Here?</h2>
+  <div class="lf-paths">
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🌾</span> New here</h3>
+    <p>Find out who we are and what we do.</p>
+    <p class="lf-path-links"><a href="/en/about/">About us →</a><a href="/en/game/">Our game →</a><a href="/en/faq/">FAQ →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🤝</span> Joining an event</h3>
+    <p>Work in the field, learn or share a meal. No experience needed.</p>
+    <p class="lf-path-links"><a href="#join">Upcoming events →</a><a href="/volunteer/">Volunteer (in Chinese) →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🌱</span> Learning syntropic farming</h3>
+    <p>See how a food forest grows and the principles behind it.</p>
+    <p class="lf-path-links"><a href="#learn">Where to start →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🏫</span> Schools, communities and companies</h3>
+    <p>Plan a class, a talk or a farm day with us.</p>
+    <p class="lf-path-links"><a href="#partner">Work with us →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">🌿</span> Shopping</h3>
+    <p>Sweets and sauces made with what we grow.</p>
+    <p class="lf-path-links"><a href="/shop/">Visit the shop (in Chinese) →</a></p>
+  </div>
+  <div class="lf-path natural-card">
+    <h3><span aria-hidden="true">💚</span> Supporting us</h3>
+    <p>Help care for the farm and keep events affordable.</p>
+    <p class="lf-path-links"><a href="/en/support/">Ways to support →</a></p>
+  </div>
+  </div>
+  <p class="lf-paths-extra">A separate course series: <a href="/tree-talk/">🌳 Tree communication (in Chinese) →</a></p>
+</section>
+
+</div>
 
 <div class="lf-band">
 
@@ -32,7 +73,7 @@ cascade:
 
 {{< upcoming_events >}}
 
-  <div class="intent-grid">
+  <div class="intent-grid lf-row-cards">
     <a class="intent-card natural-card" href="/volunteer/">
       <img src="/images/home/volunteer-recruitment.jpg" alt="Volunteers in the field at Puzhua Farm" loading="lazy" class="nozoom">
       <div class="intent-card-body">
@@ -52,16 +93,6 @@ cascade:
   </div>
 </section>
 
-<nav class="intent-nav" aria-label="How would you like to take part?">
-  <a href="#join">🤝 Join an event</a>
-  <a href="#about">🌾 About us</a>
-  <a href="#shop">🌿 Shop</a>
-  <a href="#learn">🌱 Learn syntropic farming</a>
-  <a href="#partner">🏡 Work with us</a>
-  <a href="#support">💚 Support us</a>
-  <a href="/tree-talk/">🌳 Tree communication (in Chinese)</a>
-</nav>
-
 </div>
 
 <div class="lf-band lf-band--leaf">
@@ -74,8 +105,6 @@ cascade:
     <div class="lf-about-text">
       <p>Luminous Farmers' Network was founded in Zhongli District, Taoyuan City, in March 2024. We are a food-and-farming community of young farmers, volunteers and consumers. At <strong>Puzhua Farm</strong> we grow a food forest with <strong>syntropic farming</strong>, which follows the natural succession of a forest so that harvests and land restoration happen together.</p>
       <ul>
-        <li>🌳 <strong>In the field:</strong> Once a month we prepare the ground, look after the food forest and share a potluck picnic beside the field.</li>
-        <li>📚 <strong>In the classroom:</strong> We run workshops, film nights and online talks. With the author's permission, we translated the fifteen principles of Ernst Götsch, the founder of syntropic farming, into Chinese and published them for free.</li>
         <li>🌍 <strong>Learning from abroad:</strong> In 2025 we interviewed more than ten international food and farming organizations, including Agenda Götsch and Slow Food.</li>
         <li>🏆 <strong>Recognition:</strong> In 2026 we won a Happiness Award in Sinyi Realty's community program (信義房屋社區一家), our Luminous Digital Vanguard won an award in the Ministry of Culture's community-building incubator (社造築夢培養皿), and our Luminous Food Network project was selected for the Tzu Chi Charity Foundation's 10th youth public-interest program (青年公益實踐計畫).</li>
       </ul>
@@ -83,31 +112,13 @@ cascade:
     </div>
   </div>
 
+  <div id="founder" class="lf-founder-brief">
+    <img src="/images/founder-lin-yiheng.jpg" alt="Lin Yi-Heng, founder of Luminous Farmers' Network, holding a basket of home-grown roselle and vegetables" width="800" height="818" loading="lazy" decoding="async" class="nozoom">
+    <p><strong>Our founder, Lin Yi-Heng,</strong> grew up in the city with no family farmland. He started with a rented 260-square-meter allotment and now runs a food forest. <a href="/en/about/#founder">Read his story →</a></p>
+  </div>
+
 {{< highlights "stats" >}}
 
-</section>
-
-</div>
-
-<div class="lf-band">
-
-<section id="founder" class="intent-section">
-  <div class="intent-eyebrow">🧑‍🌾 Our founder</div>
-  <h2>Lin Yi-Heng: From a City Allotment to a Food Forest</h2>
-  <div class="lf-founder">
-    <div class="lf-founder-text">
-      <p>He grew up in the city, with no family farmland to return to. To understand food safety and the development of farmland, he worked on organic farms around Taiwan in exchange for room and board. Back home he rented a 260-square-meter allotment to grow his own food, and later began running <strong>Puzhua Farm</strong> with permaculture design and syntropic farming.</p>
-      <p>In March 2024 he started Luminous Farmers' Network, hoping that small farmers can be more than suppliers of crops and can hold communities together.</p>
-      <ul class="lf-founder-tags">
-        <li>BSc in Bioscience Technology, Chung Yuan Christian University</li>
-        <li>Permaculture Design Certificate (PDC)</li>
-        <li>President, Taoyuan Young Farmers Association, Zhongli Chapter</li>
-        <li>Zhongli chair, Homemakers Union Consumers Co-op</li>
-      </ul>
-      <p class="lf-about-links"><a href="/en/about/#founder">Read his full profile →</a></p>
-    </div>
-    <img src="/images/founder-lin-yiheng.jpg" alt="Lin Yi-Heng, founder of Luminous Farmers' Network, holding a basket of home-grown roselle and vegetables" width="800" height="818" loading="lazy" decoding="async" class="nozoom">
-  </div>
 </section>
 
 </div>
@@ -148,18 +159,6 @@ cascade:
 
 </div>
 
-<div class="lf-band">
-
-<section id="season" class="intent-section">
-  <div class="intent-eyebrow">🌱 Growing now</div>
-  <h2>This Season at Puzhua Farm</h2>
-
-{{< highlights "season" >}}
-
-</section>
-
-</div>
-
 <div class="lf-band lf-band--paper">
 
 <section id="voices" class="intent-section">
@@ -167,7 +166,9 @@ cascade:
   <h2>Feedback from the Field and the Classroom</h2>
   <p class="intent-lead">We ask participants to fill in a feedback form after every event. These are their own words, shared anonymously and translated from Chinese.</p>
 
-{{< highlights "quotes" >}}
+{{< highlights "quotes" 2 >}}
+
+  <p class="lf-section-more"><a href="/en/about/#voices">More feedback →</a></p>
 
 </section>
 
@@ -178,7 +179,7 @@ cascade:
 <section id="game" class="intent-section">
   <div class="intent-eyebrow">🎮 Get to know us through a game</div>
   <h2>A New Everyday of Food &amp; Farming</h2>
-  <p class="intent-lead">Not sure what we do? Skip the long introduction and play our game (食農新日常). You don't need to know anything about cooperatives. You start a cooperative of producers and consumers and make choices through four stages: finding partners, buying together, selling together and pooling credit. Along the way you see how a co-op runs, how democratic governance works and how it often fails. This is the economic democracy in farming that we care about most. The game is in Chinese.</p>
+  <p class="intent-lead">Start a cooperative and take it from finding partners and buying together to selling together and pooling credit. See how a co-op runs, and how it often fails. You don't need to know anything about cooperatives. The game is in Chinese.</p>
   <div class="lf-hero-actions">
     <a class="lf-btn-primary" href="https://game.lumifarm.org/" target="_blank" rel="noopener noreferrer">Play the game (in Chinese) →</a>
     <a class="lf-btn-secondary" href="/en/game/">About the game and using it in class</a>
@@ -259,29 +260,9 @@ cascade:
   <div class="intent-eyebrow">💚 Support us</div>
   <h2>Help Sustainability Take Root</h2>
   <p class="intent-lead">Your support goes into caring for Puzhua Farm, translating knowledge and making it easier for people to join our events.</p>
-  <div class="intent-grid">
-    <a class="intent-card natural-card" href="/en/support/">
-      <div class="intent-card-icon">💚</div>
-      <div class="intent-card-body">
-        <h3>Make a contribution</h3>
-        <p>Give through LINE Pay, and see how we use the money.</p>
-        <span class="intent-card-link">Ways to support →</span>
-      </div>
-    </a>
-    <a class="intent-card natural-card" href="/shop/">
-      <div class="intent-card-icon">🌿</div>
-      <div class="intent-card-body">
-        <h3>Order from Puzhua Farm</h3>
-        <p>Every banana brownie or jar of satay sauce helps support the food forest.</p>
-        <span class="intent-card-link">Visit the shop (in Chinese) →</span>
-      </div>
-    </a>
-    <div class="intent-card natural-card">
-      <div class="intent-card-icon">📣</div>
-      <div class="intent-card-body">
-        <h3>Follow and share</h3>
-        <p>Follow us on social media, and share our work with friends who might be interested.</p>
-        <div style="display: flex; gap: 1.25rem; align-items: center; margin-top: 0.75rem;">
+  <p class="lf-section-more"><a class="lf-btn-leaf" href="/en/support/">Ways to support →</a></p>
+  <p class="lf-follow">Follow us, and share our work with friends</p>
+  <div style="display: flex; gap: 1.25rem; align-items: center; justify-content: center; margin-top: 1.5rem;">
       <a href="https://lumifarm.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack newsletter" style="color: var(--color-soil); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
       </a>
@@ -295,10 +276,6 @@ cascade:
       <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.501 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.377.55 9.377.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
       </a>
       </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 </div>
-
