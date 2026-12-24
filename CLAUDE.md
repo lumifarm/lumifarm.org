@@ -43,6 +43,7 @@
 - `content/sitemap.md`：網站地圖頁，由 `layouts/shortcodes/site_map.html` 自動列出頁面。
 - `content/privacy.md`：隱私權與個資保護，官網、報名系統與遊戲共用（報名系統的資料維護、孩童報名、聯絡我們，以及遊戲的意見回饋都連到這頁）。報名系統改變個資的蒐集或使用方式時要一起更新，並修改頁面上的「最後更新」日期。
 - `content/footprints.md`（光農足跡）：里程碑手動維護，活動紀錄由 `layouts/shortcodes/event_list.html` 從 `content/events` 自動列出。依內容規則不寫營收金額。
+- 農場從開墾到現在的照片在 `data/farm_journey.yaml`，由 `layouts/shortcodes/farm_journey.html` 產生：光農足跡放全部，首頁（中英文）只放 `home: true` 的四張。
 - `content/get-involved.md`（參與光農）：所有參與方式的總入口，入口在頁尾與網站地圖。
 - `content/partner.md`（合作與邀約，`/partner/`）：給學校、社區、企業團體與媒體的頁面，首頁分流卡片與參與光農都連到這裡。不寫價格。
 - `content/game.md`（食農新日常遊戲介紹，`/game/`）：主選單「行動指引 → 遊玩遊戲」連到這頁，再連到 game.lumifarm.org。遊戲關卡或功能有變動時一起更新，`faq` front matter 會產生 FAQPage。插圖放在 `static/images/game/`（從遊戲 repo 複製）。

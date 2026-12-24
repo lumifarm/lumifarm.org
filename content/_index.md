@@ -117,6 +117,14 @@ cascade:
     <p><strong>創辦人林奕衡</strong>在都市長大、沒有農地可以回去，從承租 80 坪的市民農園開始，一路走到經營食物森林。<a href="/about/#founder">看他的故事 →</a></p>
   </div>
 
+  <div class="lf-journey-head">
+    <h3>這塊地怎麼變成現在的樣子</h3>
+
+{{< farm_journey brief >}}
+
+<p class="lf-journey-more"><a href="/footprints/#farm-journey">看完整的開墾過程 →</a></p>
+  </div>
+
 {{< highlights "stats" >}}
 
 

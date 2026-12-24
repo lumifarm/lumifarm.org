@@ -1,0 +1,17 @@
+{{- /* 樸爪農園從開墾到現在的照片。資料在 data/farm_journey.yaml。
+       {{< farm_journey >}} 全部；{{< farm_journey brief >}} 首頁精簡版（只有 home: true） */ -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $brief := eq (.Get 0) "brief" -}}
+{{- $items := site.Data.farm_journey -}}
+{{- if $brief }}{{ $items = where $items "home" true }}{{ end -}}
+<ol class="lf-journey{{ if $brief }} lf-journey--brief{{ end }}">
+  {{- range $items }}
+  {{- $title := .title }}{{ if $isEn }}{{ $title = .title_en | default .title }}{{ end }}
+  {{- $size := imageConfig (printf "static/images/farm-journey/%s" .img) }}
+  <li class="lf-journey-step">
+    <img src="/images/farm-journey/{{ .img }}" alt="{{ if $isEn }}{{ $title }}{{ else }}樸爪農園：{{ .text }}{{ end }}" width="{{ $size.Width }}" height="{{ $size.Height }}" loading="lazy" decoding="async"{{ if $brief }} class="nozoom"{{ end }}>
+    <p class="lf-journey-title">{{ $title }}{{ if not $brief }}{{ with .date }} <span>{{ . }}</span>{{ end }}{{ end }}</p>
+    {{- if not $brief }}<p class="lf-journey-text">{{ .text }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ol>

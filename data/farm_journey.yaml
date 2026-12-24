@@ -1,0 +1,44 @@
+# 樸爪農園從開墾到現在的照片，由 layouts/shortcodes/farm_journey.html 產生。照片依時間先後排列。
+# 用法：{{< farm_journey >}} 顯示全部（光農足跡）；{{< farm_journey brief >}} 只顯示 home: true 的（首頁）。
+# date 只寫確定的月份，不確定就不寫。照片放 static/images/farm-journey/，寬 1000px 以內的 JPEG，不留拍攝資訊。
+- img: 01-leaves.jpg
+  home: true
+  title: 鋪上落葉
+  title_en: Covering the soil with leaves
+  text: 一堆堆落葉鋪進田裡，替土壤蓋上第一層被子。
+- img: 02-seedlings.jpg
+  date: 2026 年 3 月
+  title: 樹苗進場
+  text: 一盆盆樹苗排在田邊，等著種下去。
+- img: 03-planting.jpg
+  home: true
+  title: 種下樹苗
+  title_en: Planting the trees
+  text: 挖開黃土、拌進堆肥，把樹苗一棵棵種好。
+- img: 04-tent.jpg
+  title: 搭起帳篷
+  text: 有了可以休息、放工具和共食的地方。
+- img: 05-care.jpg
+  date: 2026 年 5 月
+  title: 照顧樹苗
+  text: 草長得比樹苗快，提著桶子一棵一棵照顧。
+- img: 06-compost.jpg
+  title: 一起裝堆肥
+  text: 夥伴把堆肥鏟進回收的咖啡麻布袋，準備搬進田裡。
+- img: 07-mulch.jpg
+  title: 養土
+  text: 堆肥鋪在樹苗四周，讓土壤慢慢變肥沃。
+- img: 08-green.jpg
+  date: 2026 年 7 月
+  title: 滿田綠意
+  text: 夏天一到，整片田都綠了。
+- img: 09-rows.jpg
+  home: true
+  title: 長出秩序
+  title_en: Rows taking shape
+  text: 割下的草鋪回地面，香蕉和樹苗一排排長起來。
+- img: 10-now.jpg
+  home: true
+  title: 現在的樸爪農園
+  title_en: Puzhua Farm now
+  text: 高高低低的植物住在一起，食物森林有了雛形。

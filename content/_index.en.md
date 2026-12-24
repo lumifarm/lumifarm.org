@@ -117,6 +117,14 @@ cascade:
     <p><strong>Our founder, Lin Yi-Heng,</strong> grew up in the city with no family farmland. He started with a rented 260-square-meter allotment and now runs a food forest. <a href="/en/about/#founder">Read his story →</a></p>
   </div>
 
+  <div class="lf-journey-head">
+    <h3>How This Land Has Changed</h3>
+
+{{< farm_journey brief >}}
+
+<p class="lf-journey-more"><a href="/footprints/#farm-journey">See the full story in photos (in Chinese) →</a></p>
+  </div>
+
 {{< highlights "stats" >}}
 
 </section>
