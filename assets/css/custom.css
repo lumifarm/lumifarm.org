@@ -247,9 +247,8 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
     color: #fffdf7 !important;
 }
 
-/* 導覽列有 7 個項目，1200px 以下塞成一排會每個字斷成兩行，
-   這個寬度改用漢堡選單。 */
-@media (min-width: 768px) and (max-width: 1199px) {
+/* 三組下拉選單加上字體大小切換，1000px 以下放不下，改用漢堡選單。 */
+@media (min-width: 768px) and (max-width: 999px) {
     body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -257,6 +256,103 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
+
+/* 字放大後導覽列更寬，要更早換成漢堡選單，不然站名會被擠掉 */
+@media (min-width: 768px) and (max-width: 1119px) {
+    html[data-font-size="lg"] body > .main-menu .hidden.md\:flex {
+        display: none !important;
+    }
+    html[data-font-size="lg"] body > .main-menu .flex.md\:hidden {
+        display: flex !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 1239px) {
+    html[data-font-size="xl"] body > .main-menu .hidden.md\:flex {
+        display: none !important;
+    }
+    html[data-font-size="xl"] body > .main-menu .flex.md\:hidden {
+        display: flex !important;
+    }
+}
+
+/* 桌機下拉選單 */
+.lf-nav { display: flex; align-items: center; gap: 0.4rem; min-height: 3rem; }
+.lf-nav button { cursor: pointer; }
+.lf-nav-group { position: relative; }
+.lf-nav-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 99px;
+    color: #fffdf7;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.lf-nav-title:hover, .is-open > .lf-nav-title { background: rgba(255, 253, 247, 0.14); }
+.lf-nav-arrow {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.12rem) rotate(45deg);
+}
+/* 上方留 padding 而不是 margin，滑鼠從標題移到選單時才不會中斷 */
+.lf-nav-panel { position: absolute; top: 100%; left: 0; z-index: 1000; padding-top: 0.6rem; display: none; }
+.lf-nav-group.is-open > .lf-nav-panel { display: block; }
+@media (hover: hover) {
+    .lf-nav-group:hover > .lf-nav-panel { display: block; }
+}
+.lf-nav-panel ul {
+    min-width: 10rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-bark-light);
+    border-radius: 14px;
+    background: #fffdf7;
+    box-shadow: 0 10px 28px rgba(31, 77, 43, 0.22);
+}
+body > .main-menu .hidden.md\:flex .lf-nav-panel a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 9px;
+    color: var(--color-soil) !important;
+    font-weight: 500;
+    white-space: nowrap;
+}
+body > .main-menu .hidden.md\:flex .lf-nav-panel a:hover {
+    background: var(--color-leaf);
+    color: #fffdf7 !important;
+}
+.lf-nav :focus-visible, .lf-mnav :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+
+/* 字體大小：整站用 rem，所以只要改根元素 */
+html[data-font-size="lg"] { font-size: 112.5%; }
+html[data-font-size="xl"] { font-size: 125%; }
+.lf-font-size { display: inline-flex; align-items: center; gap: 0.15rem; margin: 0 0.5rem; }
+.lf-font-size button {
+    width: 36px;
+    height: 36px;
+    border-radius: 99px;
+    color: inherit;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+.lf-font-size button:nth-child(1) { font-size: 14px; }
+.lf-font-size button:nth-child(2) { font-size: 18px; }
+.lf-font-size button:nth-child(3) { font-size: 23px; }
+.lf-font-size button[aria-pressed="true"] { background: var(--color-sun); color: var(--color-leaf-dark); }
+.lf-nav .lf-font-size { color: #fffdf7; }
+
+/* 手機全螢幕選單 */
+body > .main-menu [role="dialog"] { background: #faf3e3; }
+.lf-mnav { max-width: 28rem; margin: 0 auto; color: var(--color-soil); }
+.lf-mnav-size { display: flex; align-items: center; justify-content: space-between; padding: 0 0.25rem 1rem; }
+.lf-mnav-size .lf-font-size button { width: 44px; height: 44px; }
+.lf-mnav section { padding: 1rem 0.25rem 0.75rem; border-top: 1px solid var(--color-bark-light); }
+.lf-mnav-title { margin: 0 0 0.35rem; color: var(--color-leaf); font-size: 0.95rem; font-weight: 700; }
+.lf-mnav section ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.lf-mnav section a { display: block; padding: 0.65rem 0; font-size: 1.15rem; font-weight: 600; }
 
 /* ==========================================
    3-1. 導覽列「支持我們」按鈕：陽光橘實心膠囊，跟報名系統的按鈕手感一致

@@ -47,7 +47,7 @@ description: "光農合作社群是 2024 年由林奕衡在桃園市中壢區創
 
 ---
 
-## 創辦人：林奕衡
+## 創辦人：林奕衡 {#founder}
 
 <div class="natural-card" style="padding: 1.75rem; border-radius: 16px; margin-top: 1rem;">
 

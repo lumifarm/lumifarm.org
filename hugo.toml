@@ -55,46 +55,70 @@ theme = 'blowfish'
 # ==========================================
 # 頂部導覽列選單設定
 # ==========================================
+# 三組下拉選單（layouts/partials/header/components/）。parent 要對到上一層的 identifier。
 [menu]
   [[menu.main]]
-    name = "關於我們"
+    name = "關於光農"
+    identifier = "about"
+    weight = 10
+
+  [[menu.main]]
+    name = "認識團體"
+    parent = "about"
     pageRef = "/about"
     weight = 10
 
   [[menu.main]]
+    name = "認識創辦人"
+    parent = "about"
+    url = "/about/#founder"
+    weight = 20
+
+  [[menu.main]]
+    name = "行動指引"
+    identifier = "action"
+    weight = 20
+
+  [[menu.main]]
+    name = "遊玩遊戲"
+    parent = "action"
+    pageRef = "/game"
+    weight = 10
+
+  [[menu.main]]
     name = "活動報名"
+    parent = "action"
     url = "https://checkin.lumifarm.org/"
     weight = 20
 
   [[menu.main]]
-    name = "參與光農"
-    pageRef = "/get-involved"
-    weight = 15
-
-  [[menu.main]]
-    name = "永續知識"
-    pageRef = "/posts"
+    name = "光農小舖"
+    parent = "action"
+    pageRef = "/shop"
     weight = 30
 
   [[menu.main]]
-    name = "食農新日常"
-    pageRef = "/game"
-    weight = 35
+    name = "支持我們"
+    parent = "action"
+    pageRef = "/support"
+    weight = 40
 
   [[menu.main]]
-    name = "光農小舖"
-    pageRef = "/shop"
-    weight = 37
+    name = "額外資料"
+    identifier = "resources"
+    weight = 30
+
+  [[menu.main]]
+    name = "永續知識"
+    parent = "resources"
+    pageRef = "/posts"
+    weight = 10
 
   [[menu.main]]
     name = "常見問題"
+    parent = "resources"
     pageRef = "/faq"
-    weight = 38
-
-  [[menu.main]]
-    name = "支持我們"
-    pageRef = "/support"
-    weight = 40
+    weight = 20
 
 # ==========================================
 # 頁尾選單：每一頁最下方都會出現，網站地圖放第一個（只放官網自己的頁面）

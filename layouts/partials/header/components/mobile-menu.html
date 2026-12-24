@@ -1,0 +1,33 @@
+{{- /* 手機導覽列：覆寫佈景主題。漢堡選單打開後，三組標題底下直接列出項目，不用再點一層。
+       外層的 class 沿用佈景主題，custom.css 靠這個結構決定白字範圍，不要改。 */ -}}
+<div class="flex items-center h-14 gap-4">
+  {{- if .Site.Params.enableSearch | default false }}
+  <button id="search-button-mobile" type="button" aria-label="搜尋" class="flex items-center justify-center bf-icon-color-hover" title="{{ i18n "search.open_button_title" }}">
+    {{ partial "icon.html" "search" }}
+  </button>
+  {{- end }}
+  <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+  <label for="mobile-menu-toggle" class="flex items-center justify-center cursor-pointer bf-icon-color-hover" role="button" tabindex="0" aria-label="開啟選單">
+    {{ partial "icon.html" "bars" }}
+  </label>
+  <div role="dialog" aria-modal="true" aria-label="主選單" style="scrollbar-gutter: stable;"
+    class="fixed inset-0 z-50 invisible overflow-y-auto px-6 py-20 opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100 bg-neutral-50/97 dark:bg-neutral-900/99 bf-scrollbar">
+    <label for="mobile-menu-toggle" role="button" tabindex="0" aria-label="關閉選單"
+      class="fixed end-8 top-5 flex items-center justify-center z-50 h-12 w-12 cursor-pointer select-none rounded-full bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+      {{ partial "icon.html" "xmark" }}
+    </label>
+    <nav class="lf-mnav" aria-label="主選單">
+      <div class="lf-mnav-size"><span>字體大小</span>{{ partial "header/components/font-size.html" . }}</div>
+      {{- range .Site.Menus.main }}
+      <section>
+        <p class="lf-mnav-title">{{ .Name }}</p>
+        <ul>
+          {{- range .Children }}
+          <li><a href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </nav>
+  </div>
+</div>

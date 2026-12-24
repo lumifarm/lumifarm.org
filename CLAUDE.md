@@ -42,10 +42,10 @@
 - `content/sitemap.md`：網站地圖頁，由 `layouts/shortcodes/site_map.html` 自動列出頁面。
 - `content/privacy.md`：隱私權與個資保護，官網、報名系統與遊戲共用（報名系統的資料維護、孩童報名、聯絡我們，以及遊戲的意見回饋都連到這頁）。報名系統改變個資的蒐集或使用方式時要一起更新，並修改頁面上的「最後更新」日期。
 - `content/footprints.md`（光農足跡）：里程碑手動維護，活動紀錄由 `layouts/shortcodes/event_list.html` 從 `content/events` 自動列出。依內容規則不寫營收金額。
-- `content/get-involved.md`（參與光農）：所有參與方式的總入口，在主選單。
-- `content/game.md`（食農新日常遊戲介紹，`/game/`）：主選單的「食農新日常」連到這頁，再連到 game.lumifarm.org。遊戲關卡或功能有變動時一起更新，`faq` front matter 會產生 FAQPage。插圖放在 `static/images/game/`（從遊戲 repo 複製）。
+- `content/get-involved.md`（參與光農）：所有參與方式的總入口，入口在頁尾與網站地圖。
+- `content/game.md`（食農新日常遊戲介紹，`/game/`）：主選單「行動指引 → 遊玩遊戲」連到這頁，再連到 game.lumifarm.org。遊戲關卡或功能有變動時一起更新，`faq` front matter 會產生 FAQPage。插圖放在 `static/images/game/`（從遊戲 repo 複製）。
 - `content/tree-talk.md`（樹木溝通，`/tree-talk/`）：**獨立的課程系列，和光農主軸（趨合農法、食農教育、合作經濟）分開呈現**，不要放進參與光農、常見問題、光農足跡的里程碑或光農的計畫書；首頁的「近期活動」可以出現樹木溝通場次（由報名系統自動帶入）。入口只有首頁導覽按鈕、頁尾、網站地圖和 `llms.txt`。日程、地點在 `data/tree_talk.yaml`，由 `layouts/shortcodes/tree_schedule.html` 產生總覽圖與日程表；費用先不公開，場地談定才寫名稱。辦完新場次就更新「辦過的活動」。定位為自然體驗，不寫療效；回饋只放統計數字；不放有人臉的照片。帶領者稱「引導師」，不稱「老師」。
-- `content/shop.md`（光農小舖，`/shop/`）：樸爪農園手作的預購與市集擺攤紀錄，在主選單。品項（`channel: frozen` 是網路預購、`stall` 是擺攤限定，不能混在同一張表單）、價格、過敏原、運費（只有全家冷凍店到店）、付款選項、下一次擺攤（`upcoming`）、參加過的市集都在 `data/shop.yaml`，改這個檔就好；頁面與 JSON-LD（Product + Offer、擺攤 Event）都從這裡產生。照片放在 `static/images/shop/`，**不放有人臉的照片**。
+- `content/shop.md`（光農小舖，`/shop/`）：樸爪農園手作的預購與市集擺攤紀錄，在主選單「行動指引」。品項（`channel: frozen` 是網路預購、`stall` 是擺攤限定，不能混在同一張表單）、價格、過敏原、運費（只有全家冷凍店到店）、付款選項、下一次擺攤（`upcoming`）、參加過的市集都在 `data/shop.yaml`，改這個檔就好；頁面與 JSON-LD（Product + Offer、擺攤 Event）都從這裡產生。照片放在 `static/images/shop/`，**不放有人臉的照片**。
   - 預購表單（`layouts/shortcodes/preorder_form.html` + `assets/js/preorder.js`）經報名系統 repo 的寄信中繼站（`worker/mailer.js`，kind `preorder`，要通過 Turnstile）寄到信箱，不存資料庫。改表單欄位時記得同步更新 `content/privacy.md`。
 
 ## 樣式
@@ -59,6 +59,8 @@
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
 
 - 頁尾最下方的「光農網站列」（官網・活動報名・食農新日常遊戲・光農電子報・隱私權與個資保護・聯絡我們）在 `layouts/partials/extend-footer.html`。報名系統（`index.html`）和遊戲（`shared/suite.js`）各有一份相同的，改連結時三邊一起改。官網自己的頁面放在 `hugo.toml` 的 `menu.footer`，不要和網站列重複。
+
+- 導覽列分三組下拉選單（關於光農、行動指引、額外資料），項目在 `hugo.toml` 的 `menu.main`，版面覆寫在 `layouts/partials/header/components/`。字體大小切換（標準／大／特大）改 `html` 的字級，所以新樣式的文字一律用 `rem`，不要用 `px`。行為都在 `assets/js/site-prefs.js`。
 
 ## 流量統計
 
