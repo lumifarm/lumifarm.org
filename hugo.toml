@@ -62,67 +62,97 @@ theme = 'blowfish'
 # 三組下拉選單（layouts/partials/header/components/）。parent 要對到上一層的 identifier。
 [menu]
   [[menu.main]]
-    name = "關於光農"
+    name = "認識光農"
     identifier = "about"
-    weight = 10
+    weight = 100
 
   [[menu.main]]
     name = "認識團體"
     parent = "about"
     pageRef = "/about"
-    weight = 10
+    weight = 110
 
   [[menu.main]]
     name = "認識創辦人"
     parent = "about"
     url = "/about/#founder"
-    weight = 20
+    weight = 120
 
   [[menu.main]]
-    name = "行動指引"
+    name = "光農足跡"
+    parent = "about"
+    pageRef = "/footprints"
+    weight = 130
+
+  [[menu.main]]
+    name = "合作與邀約"
+    parent = "about"
+    pageRef = "/partner"
+    weight = 140
+
+  [[menu.main]]
+    name = "一起參與"
     identifier = "action"
-    weight = 20
+    weight = 200
 
   [[menu.main]]
-    name = "遊玩遊戲"
+    name = "參與方式總覽"
     parent = "action"
-    pageRef = "/game"
-    weight = 10
+    pageRef = "/get-involved"
+    weight = 210
 
   [[menu.main]]
     name = "活動報名"
     parent = "action"
     url = "https://checkin.lumifarm.org/"
-    weight = 20
+    weight = 220
+
+  [[menu.main]]
+    name = "志工招募"
+    parent = "action"
+    pageRef = "/volunteer"
+    weight = 230
 
   [[menu.main]]
     name = "光農小舖"
     parent = "action"
     pageRef = "/shop"
-    weight = 30
+    weight = 240
 
   [[menu.main]]
     name = "支持我們"
     parent = "action"
     pageRef = "/support"
-    weight = 40
+    weight = 250
 
   [[menu.main]]
-    name = "額外資料"
+    name = "學習資源"
     identifier = "resources"
-    weight = 30
+    weight = 300
 
   [[menu.main]]
     name = "永續知識"
     parent = "resources"
     pageRef = "/posts"
-    weight = 10
+    weight = 310
+
+  [[menu.main]]
+    name = "光農電子報"
+    parent = "resources"
+    url = "https://lumifarm.substack.com/"
+    weight = 320
+
+  [[menu.main]]
+    name = "遊玩遊戲"
+    parent = "resources"
+    pageRef = "/game"
+    weight = 330
 
   [[menu.main]]
     name = "常見問題"
     parent = "resources"
     pageRef = "/faq"
-    weight = 20
+    weight = 340
 
 # ==========================================
 # 頁尾選單：每一頁最下方都會出現，網站地圖放第一個（只放官網自己的頁面）
@@ -201,65 +231,95 @@ theme = 'blowfish'
   [[languages.en.menus.main]]
     name = "About"
     identifier = "about"
-    weight = 10
+    weight = 100
 
   [[languages.en.menus.main]]
     name = "Our Community"
     parent = "about"
     pageRef = "/about"
-    weight = 20
+    weight = 110
 
   [[languages.en.menus.main]]
     name = "Our Founder"
     parent = "about"
     url = "/en/about/#founder"
-    weight = 30
+    weight = 120
+
+  [[languages.en.menus.main]]
+    name = "Our Timeline (Chinese)"
+    parent = "about"
+    url = "/footprints/"
+    weight = 130
+
+  [[languages.en.menus.main]]
+    name = "Work With Us (Chinese)"
+    parent = "about"
+    url = "/partner/"
+    weight = 140
 
   [[languages.en.menus.main]]
     name = "Get Involved"
     identifier = "action"
-    weight = 40
+    weight = 200
 
   [[languages.en.menus.main]]
-    name = "Play the Game"
+    name = "Ways to Join"
     parent = "action"
-    pageRef = "/game"
-    weight = 50
+    pageRef = "/get-involved"
+    weight = 210
 
   [[languages.en.menus.main]]
     name = "Events (Chinese)"
     parent = "action"
     url = "https://checkin.lumifarm.org/"
-    weight = 60
+    weight = 220
+
+  [[languages.en.menus.main]]
+    name = "Volunteer (Chinese)"
+    parent = "action"
+    url = "/volunteer/"
+    weight = 230
 
   [[languages.en.menus.main]]
     name = "Shop (Chinese)"
     parent = "action"
     url = "/shop/"
-    weight = 70
+    weight = 240
 
   [[languages.en.menus.main]]
     name = "Support Us"
     parent = "action"
     pageRef = "/support"
-    weight = 80
+    weight = 250
 
   [[languages.en.menus.main]]
-    name = "Resources"
+    name = "Learn"
     identifier = "resources"
-    weight = 90
+    weight = 300
 
   [[languages.en.menus.main]]
     name = "Articles (Chinese)"
     parent = "resources"
     url = "/posts/"
-    weight = 100
+    weight = 310
+
+  [[languages.en.menus.main]]
+    name = "Newsletter (Chinese)"
+    parent = "resources"
+    url = "https://lumifarm.substack.com/"
+    weight = 320
+
+  [[languages.en.menus.main]]
+    name = "Play the Game"
+    parent = "resources"
+    pageRef = "/game"
+    weight = 330
 
   [[languages.en.menus.main]]
     name = "FAQ"
     parent = "resources"
     pageRef = "/faq"
-    weight = 110
+    weight = 340
 
   [[languages.en.menus.footer]]
     name = "About Us"
