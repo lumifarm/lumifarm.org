@@ -81,6 +81,20 @@ He grew up in the city, with no family farmland to return to. To understand food
 
 ---
 
+## This Season at Puzhua Farm {#season}
+
+{{< highlights "season" >}}
+
+---
+
+## What People Say {#voices}
+
+We ask participants to fill in a feedback form after every event. These are their own words, shared anonymously and translated from Chinese.
+
+{{< highlights "quotes" >}}
+
+---
+
 ## Contact Us
 
 For classes, partnerships, talks or interviews, get in touch:

@@ -167,6 +167,16 @@ theme = 'blowfish'
     pageRef = "/faq"
     weight = 32
 
+  [[menu.footer]]
+    name = "合作與邀約"
+    pageRef = "/partner"
+    weight = 29
+
+  [[menu.footer]]
+    name = "工作日誌（志工登入）"
+    url = "https://log.lumifarm.org/"
+    weight = 40
+
   # 活動報名、電子報、隱私權、聯絡我們放在頁尾最下方的「光農網站列」
   # （layouts/partials/extend-footer.html，三個網站共用同一排），這裡不重複
 

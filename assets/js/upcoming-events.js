@@ -13,6 +13,7 @@
   // 文字要跟 i18n/zh-TW.yaml、i18n/en.yaml 的 lf 區塊一致
   const T = isEn
     ? {
+        next: "Next event: ",
         free: "Free",
         left: (n) => `${n} spots left`,
         full: "Fully booked",
@@ -24,6 +25,7 @@
         ig: "Follow us on Instagram",
       }
     : {
+        next: "下一場活動・",
         free: "免費",
         left: (n) => `剩 ${n} 個名額`,
         full: "已額滿",
@@ -138,6 +140,24 @@
     return box;
   }
 
+  // 首屏的「下一場活動」，結構要跟 layouts/shortcodes/next_event.html 一致；沒有活動就隱藏
+  function updateNext(doc) {
+    const link = document.getElementById("lf-next-event");
+    if (!link) return;
+    link.hidden = !doc;
+    if (!doc) return;
+    const f = doc.fields;
+    const when = taipeiParts(f.date.timestampValue);
+    const text = isEn
+      ? `${when.weekday}, ${when.month} ${when.day}, ${when.time}`
+      : `${when.month.replace(" 月", "")}/${when.day}（${when.weekday.slice(1)}）${when.time}`;
+    link.href = `${checkin}#/event?id=${encodeURIComponent(doc.name.split("/").pop())}`;
+    link.replaceChildren(
+      el("span", "lf-next-when", T.next + text),
+      el("span", "lf-next-title", `${strField(f, "title")} →`)
+    );
+  }
+
   const query = {
     structuredQuery: {
       from: [{ collectionId: "events" }],
@@ -161,6 +181,7 @@
     .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
     .then((rows) => {
       const docs = rows.filter((r) => r.document).map((r) => r.document);
+      updateNext(docs[0]);
       list.replaceChildren(...(docs.length ? docs.map(eventCard) : [emptyState()]));
     })
     .catch(() => {});

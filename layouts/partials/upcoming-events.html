@@ -3,23 +3,7 @@
        assets/js/upcoming-events.js 重新抓一次，主辦方新增活動不必等官網重新部署。
        兩邊的卡片 HTML 要保持一致。 */ -}}
 {{- $checkin := "https://checkin.lumifarm.org/" -}}
-{{- $url := "https://firestore.googleapis.com/v1/projects/lumifarm-event-checkin/databases/(default)/documents:runQuery" -}}
-{{- $nowUTC := now.UTC.Format "2006-01-02T15:04:05Z" -}}
-{{- $query := dict "structuredQuery" (dict
-      "from" (slice (dict "collectionId" "events"))
-      "where" (dict "fieldFilter" (dict
-          "field" (dict "fieldPath" "date")
-          "op" "GREATER_THAN_OR_EQUAL"
-          "value" (dict "timestampValue" $nowUTC)))
-      "orderBy" (slice (dict "field" (dict "fieldPath" "date") "direction" "ASCENDING"))
-      "limit" 4) -}}
-{{- $opts := dict "method" "post" "body" ($query | jsonify) "headers" (dict "Content-Type" "application/json") -}}
-{{- $events := slice -}}
-{{- with resources.GetRemote $url $opts -}}
-  {{- range (. | transform.Unmarshal) -}}
-    {{- with .document -}}{{- $events = $events | append . -}}{{- end -}}
-  {{- end -}}
-{{- end -}}
+{{- $events := partialCached "upcoming-data.html" . -}}
 {{- $isEn := eq site.Language.Lang "en" -}}
 {{- $weekday := dict "Sun" "日" "Mon" "一" "Tue" "二" "Wed" "三" "Thu" "四" "Fri" "五" "Sat" "六" -}}
 

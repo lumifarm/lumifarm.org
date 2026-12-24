@@ -4,6 +4,8 @@
 {{- $isEn := eq site.Language.Lang "en" -}}
 {{- $h := cond $isEn site.Data.highlights_en site.Data.highlights -}}
 {{- $part := .Get 0 -}}
+{{- /* 第二個參數是只顯示前幾則，目前給 "quotes" 用：{{< highlights "quotes" 2 >}} */ -}}
+{{- $limit := .Get 1 | default 99 | int -}}
 
 {{- if eq $part "stats" }}
 <div class="lf-stats">
@@ -19,7 +21,7 @@
 
 {{- else if eq $part "quotes" }}
 <div class="lf-quotes">
-  {{- range $h.quotes }}
+  {{- range first $limit $h.quotes }}
   <figure class="lf-quote natural-card">
     <blockquote>{{ .text }}</blockquote>
     <figcaption>— {{ .who }}{{ with .date }}{{ cond $isEn ", " "，" }}{{ . }}{{ end }}</figcaption>

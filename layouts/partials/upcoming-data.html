@@ -1,0 +1,20 @@
+{{- /* 向報名系統（Firestore）查詢尚未舉辦的活動，回傳文件清單（最多 4 場，依日期排序）。
+       給 upcoming-events.html（近期活動）和 next_event 短代碼（首屏的下一場活動）共用。 */ -}}
+{{- $url := "https://firestore.googleapis.com/v1/projects/lumifarm-event-checkin/databases/(default)/documents:runQuery" -}}
+{{- $nowUTC := now.UTC.Format "2006-01-02T15:04:05Z" -}}
+{{- $query := dict "structuredQuery" (dict
+      "from" (slice (dict "collectionId" "events"))
+      "where" (dict "fieldFilter" (dict
+          "field" (dict "fieldPath" "date")
+          "op" "GREATER_THAN_OR_EQUAL"
+          "value" (dict "timestampValue" $nowUTC)))
+      "orderBy" (slice (dict "field" (dict "fieldPath" "date") "direction" "ASCENDING"))
+      "limit" 4) -}}
+{{- $opts := dict "method" "post" "body" ($query | jsonify) "headers" (dict "Content-Type" "application/json") -}}
+{{- $events := slice -}}
+{{- with resources.GetRemote $url $opts -}}
+  {{- range (. | transform.Unmarshal) -}}
+    {{- with .document -}}{{- $events = $events | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $events -}}

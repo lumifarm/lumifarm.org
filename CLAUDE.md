@@ -44,6 +44,7 @@
 - `content/privacy.md`：隱私權與個資保護，官網、報名系統與遊戲共用（報名系統的資料維護、孩童報名、聯絡我們，以及遊戲的意見回饋都連到這頁）。報名系統改變個資的蒐集或使用方式時要一起更新，並修改頁面上的「最後更新」日期。
 - `content/footprints.md`（光農足跡）：里程碑手動維護，活動紀錄由 `layouts/shortcodes/event_list.html` 從 `content/events` 自動列出。依內容規則不寫營收金額。
 - `content/get-involved.md`（參與光農）：所有參與方式的總入口，入口在頁尾與網站地圖。
+- `content/partner.md`（合作與邀約，`/partner/`）：給學校、社區、企業團體與媒體的頁面，首頁分流卡片與參與光農都連到這裡。不寫價格。
 - `content/game.md`（食農新日常遊戲介紹，`/game/`）：主選單「行動指引 → 遊玩遊戲」連到這頁，再連到 game.lumifarm.org。遊戲關卡或功能有變動時一起更新，`faq` front matter 會產生 FAQPage。插圖放在 `static/images/game/`（從遊戲 repo 複製）。
 - `content/tree-talk.md`（樹木溝通，`/tree-talk/`）：**獨立的課程系列，和光農主軸（趨合農法、食農教育、合作經濟）分開呈現**，不要放進參與光農、常見問題、光農足跡的里程碑或光農的計畫書；首頁的「近期活動」可以出現樹木溝通場次（由報名系統自動帶入）。入口只有首頁導覽按鈕、頁尾、網站地圖和 `llms.txt`。日程、地點在 `data/tree_talk.yaml`，由 `layouts/shortcodes/tree_schedule.html` 產生總覽圖與日程表；費用先不公開，場地談定才寫名稱。辦完新場次就更新「辦過的活動」。定位為自然體驗，不寫療效；回饋只放統計數字；不放有人臉的照片。帶領者稱「引導師」，不稱「老師」。
 - `content/shop.md`（光農小舖，`/shop/`）：樸爪農園手作的預購與市集擺攤紀錄，在主選單「行動指引」。品項（`channel: frozen` 是網路預購、`stall` 是擺攤限定，不能混在同一張表單）、價格、過敏原、運費（只有全家冷凍店到店）、付款選項、下一次擺攤（`upcoming`）、參加過的市集都在 `data/shop.yaml`，改這個檔就好；頁面與 JSON-LD（Product + Offer、擺攤 Event）都從這裡產生。照片放在 `static/images/shop/`，**不放有人臉的照片**。
@@ -64,6 +65,7 @@
 - 圖片不想被點擊放大時加 `nozoom` class。
 - 首頁由滿版色塊分段：每段包在 `.lf-band`（米白），變化有 `--leaf` 深綠、`--sun` 暖黃、`--paper` 淺木色，相鄰兩段不要同色。首屏農場照上只放地點標籤，不疊文字。首頁用的活動照放 `static/images/home/`，寬 800px 以內的 JPEG。
 - 首頁的光農電子報在建置時抓 Substack RSS（`layouts/shortcodes/substack_latest.html`），瀏覽器端再用 `assets/js/newsletter.js` 經 `functions/api/newsletter.js` 更新一次（Substack 不允許瀏覽器跨站讀取）。兩邊的卡片 HTML 要一致。
+- 首頁首屏下方是**分流卡片**（`#paths`）：依「第一次認識、參加活動、學農法、學校社區企業、買手作、支持」六種訪客分路，每張一到三個連結。首頁只放精華，本季作物、完整回饋與創辦人介紹在「關於我們」。首屏的「下一場活動」（`layouts/shortcodes/next_event.html`）和近期活動共用 `layouts/partials/upcoming-data.html`。
 - 首頁的成果數字、參加者回饋、本季作物、合作夥伴與媒體報導都在 `data/highlights.yaml`。
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
 
