@@ -8,7 +8,32 @@
   const checkin = list.dataset.checkin || "https://checkin.lumifarm.org/";
   const url =
     "https://firestore.googleapis.com/v1/projects/lumifarm-event-checkin/databases/(default)/documents:runQuery";
+  const isEn = document.documentElement.lang === "en";
   const weekday = ["日", "一", "二", "三", "四", "五", "六"];
+  // 文字要跟 i18n/zh-TW.yaml、i18n/en.yaml 的 lf 區塊一致
+  const T = isEn
+    ? {
+        free: "Free",
+        left: (n) => `${n} spots left`,
+        full: "Fully booked",
+        unlimited: "No limit on places",
+        cta: "See details and sign up →",
+        emptyTitle: "No events are open for registration right now",
+        emptyText: "We announce new workshops and farm days in our newsletter and on Instagram first.",
+        news: "Subscribe to the newsletter",
+        ig: "Follow us on Instagram",
+      }
+    : {
+        free: "免費",
+        left: (n) => `剩 ${n} 個名額`,
+        full: "已額滿",
+        unlimited: "名額不限",
+        cta: "查看詳情並報名 →",
+        emptyTitle: "目前沒有開放報名中的活動",
+        emptyText: "新的工作坊與農務體驗會先公告在電子報和 Instagram，訂閱就不會錯過。",
+        news: "訂閱光農電子報",
+        ig: "追蹤 Instagram",
+      };
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -30,7 +55,7 @@
     const parts = {};
     new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Taipei",
-      month: "numeric",
+      month: isEn ? "short" : "numeric",
       day: "numeric",
       weekday: "short",
       hour: "2-digit",
@@ -41,9 +66,9 @@
       .forEach((p) => (parts[p.type] = p.value));
     const dayIndex = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
     return {
-      month: parts.month,
+      month: isEn ? parts.month : `${parts.month} 月`,
       day: parts.day,
-      weekday: weekday[dayIndex],
+      weekday: isEn ? parts.weekday : `週${weekday[dayIndex]}`,
       time: `${parts.hour}:${parts.minute}`,
     };
   }
@@ -65,9 +90,9 @@
 
     const date = el("div", "event-date");
     date.append(
-      el("span", "event-month", `${when.month} 月`),
+      el("span", "event-month", when.month),
       el("span", "event-day", when.day),
-      el("span", "event-weekday", `週${when.weekday}`)
+      el("span", "event-weekday", when.weekday)
     );
 
     const body = el("div", "event-body");
@@ -76,9 +101,9 @@
     const meta = el("div", "event-meta");
     meta.append(el("span", "", `🕒 ${when.time}`));
     if (location) meta.append(el("span", "", `📍 ${location}`));
-    meta.append(el("span", "", `💰 ${price > 0 ? `NT$${price}` : "免費"}`));
+    meta.append(el("span", "", `💰 ${price > 0 ? `NT$${price}` : T.free}`));
     meta.append(
-      el("span", "", `🎟️ ${max > 0 ? (left > 0 ? `剩 ${left} 個名額` : "已額滿") : "名額不限"}`)
+      el("span", "", `🎟️ ${max > 0 ? (left > 0 ? T.left(left) : T.full) : T.unlimited}`)
     );
     body.append(meta);
 
@@ -86,7 +111,7 @@
       const short = summary.length > 80 ? `${summary.slice(0, 80)}…` : summary;
       body.append(el("p", "event-summary", short));
     }
-    body.append(el("span", "event-cta", "查看詳情並報名 →"));
+    body.append(el("span", "event-cta", T.cta));
 
     card.append(date, body);
     return card;
@@ -95,13 +120,13 @@
   function emptyState() {
     const box = el("div", "events-empty natural-card");
     box.append(
-      el("p", "events-empty-title", "目前沒有開放報名中的活動"),
-      el("p", "", "新的工作坊與農務體驗會先公告在電子報和 Instagram，訂閱就不會錯過。")
+      el("p", "events-empty-title", T.emptyTitle),
+      el("p", "", T.emptyText)
     );
     const actions = el("div", "events-empty-actions");
     [
-      ["訂閱光農電子報", "https://lumifarm.substack.com/"],
-      ["追蹤 Instagram", "https://www.instagram.com/luminous.farmers.network"],
+      [T.news, "https://lumifarm.substack.com/"],
+      [T.ig, "https://www.instagram.com/luminous.farmers.network"],
     ].forEach(([label, href]) => {
       const a = el("a", "", label);
       a.href = href;

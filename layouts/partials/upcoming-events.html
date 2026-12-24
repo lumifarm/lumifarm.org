@@ -20,6 +20,7 @@
     {{- with .document -}}{{- $events = $events | append . -}}{{- end -}}
   {{- end -}}
 {{- end -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
 {{- $weekday := dict "Sun" "日" "Mon" "一" "Tue" "二" "Wed" "三" "Thu" "四" "Fri" "五" "Sat" "六" -}}
 
 <div id="upcoming-events-list" class="event-list" data-checkin="{{ $checkin }}">
@@ -35,34 +36,34 @@
   {{- $location := "" -}}{{- with index $f "location" -}}{{- with .stringValue -}}{{- $location = . -}}{{- end -}}{{- end -}}
   <a class="event-item natural-card" href="{{ $checkin }}#/event?id={{ $id }}" target="_blank" rel="noopener noreferrer">
     <div class="event-date">
-      <span class="event-month">{{ $tw.Format "1" }} 月</span>
+      <span class="event-month">{{ i18n "lf.month" (dict "N" ($tw.Format (cond $isEn "Jan" "1"))) }}</span>
       <span class="event-day">{{ $tw.Format "2" }}</span>
-      <span class="event-weekday">週{{ index $weekday ($tw.Format "Mon") }}</span>
+      <span class="event-weekday">{{ if $isEn }}{{ $tw.Format "Mon" }}{{ else }}週{{ index $weekday ($tw.Format "Mon") }}{{ end }}</span>
     </div>
     <div class="event-body">
       <h3 class="event-title">{{ (index $f "title").stringValue }}</h3>
       <div class="event-meta">
         <span>🕒 {{ $tw.Format "15:04" }}</span>
         {{- with $location }}<span>📍 {{ . }}</span>{{ end }}
-        <span>💰 {{ if gt $price 0 }}NT${{ $price }}{{ else }}免費{{ end }}</span>
-        <span>🎟️ {{ if gt $max 0 }}{{ $left := sub $max $count }}{{ if gt $left 0 }}剩 {{ $left }} 個名額{{ else }}已額滿{{ end }}{{ else }}名額不限{{ end }}</span>
+        <span>💰 {{ if gt $price 0 }}NT${{ $price }}{{ else }}{{ i18n "lf.free" }}{{ end }}</span>
+        <span>🎟️ {{ if gt $max 0 }}{{ $left := sub $max $count }}{{ if gt $left 0 }}{{ i18n "lf.seats_left" (dict "N" $left) }}{{ else }}{{ i18n "lf.seats_full" }}{{ end }}{{ else }}{{ i18n "lf.seats_unlimited" }}{{ end }}</span>
       </div>
       {{- with $summary }}<p class="event-summary">{{ replace . "\n" " " | truncate 80 }}</p>{{ end }}
-      <span class="event-cta">查看詳情並報名 →</span>
+      <span class="event-cta">{{ i18n "lf.event_cta" }}</span>
     </div>
   </a>
 {{- else -}}
   <div class="events-empty natural-card">
-    <p class="events-empty-title">目前沒有開放報名中的活動</p>
-    <p>新的工作坊與農務體驗會先公告在電子報和 Instagram，訂閱就不會錯過。</p>
+    <p class="events-empty-title">{{ i18n "lf.events_empty_title" }}</p>
+    <p>{{ i18n "lf.events_empty_text" }}</p>
     <div class="events-empty-actions">
-      <a href="https://lumifarm.substack.com/" target="_blank" rel="noopener noreferrer">訂閱光農電子報</a>
-      <a href="https://www.instagram.com/luminous.farmers.network" target="_blank" rel="noopener noreferrer">追蹤 Instagram</a>
+      <a href="https://lumifarm.substack.com/" target="_blank" rel="noopener noreferrer">{{ i18n "lf.events_empty_news" }}</a>
+      <a href="https://www.instagram.com/luminous.farmers.network" target="_blank" rel="noopener noreferrer">{{ i18n "lf.events_empty_ig" }}</a>
     </div>
   </div>
 {{- end -}}
 </div>
-<p class="events-all"><a href="{{ $checkin }}" target="_blank" rel="noopener noreferrer">到報名系統看全部活動 →</a></p>
+<p class="events-all"><a href="{{ $checkin }}" target="_blank" rel="noopener noreferrer">{{ i18n "lf.events_all" }}</a></p>
 {{- /* 經過 fingerprint：內容一改網址就跟著變，瀏覽器不會沿用舊版快取 */ -}}
 {{- with resources.Get "js/upcoming-events.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>

@@ -15,16 +15,16 @@
   <a class="lf-news-card natural-card" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
     {{- with $image }}<img src="{{ replace . "f_auto," "w_800,c_limit,f_auto," }}" alt="" decoding="async" class="nozoom">{{ end -}}
     <div class="lf-news-body">
-      <div class="lf-news-date">📅 {{ $tw.Format "2006 年 01 月 02 日" }}</div>
+      <div class="lf-news-date">📅 {{ $tw.Format (cond (eq site.Language.Lang "en") "Jan 2, 2006" "2006 年 01 月 02 日") }}</div>
       <h3>{{ .title | htmlUnescape }}</h3>
       {{- with .description }}<p>{{ . | htmlUnescape | truncate 80 }}</p>{{ end -}}
     </div>
   </a>
 {{- else -}}
-  <p>精華內容都在我們的 Substack 電子報！</p>
+  <p>{{ i18n "lf.news_empty" }}</p>
 {{- end -}}
 </div>
-<p class="lf-news-more"><a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer">閱讀更多電子報 →</a></p>
+<p class="lf-news-more"><a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer">{{ i18n "lf.news_more" }}</a></p>
 {{- with resources.Get "js/newsletter.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{- end }}

@@ -247,8 +247,8 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
     color: #fffdf7 !important;
 }
 
-/* 三組下拉選單加上字體大小切換，1000px 以下放不下，改用漢堡選單。 */
-@media (min-width: 768px) and (max-width: 999px) {
+/* 導覽列放不下時改用漢堡選單，不然站名會被擠掉。字放大、英文版（字比較長）要更早換。 */
+@media (min-width: 768px) and (max-width: 1119px) {
     body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -256,9 +256,7 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-
-/* 字放大後導覽列更寬，要更早換成漢堡選單，不然站名會被擠掉 */
-@media (min-width: 768px) and (max-width: 1119px) {
+@media (min-width: 768px) and (max-width: 1249px) {
     html[data-font-size="lg"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -266,11 +264,35 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-@media (min-width: 768px) and (max-width: 1239px) {
+@media (min-width: 768px) and (max-width: 1379px) {
     html[data-font-size="xl"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
     html[data-font-size="xl"] body > .main-menu .flex.md\:hidden {
+        display: flex !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 1219px) {
+    html[lang="en"] body > .main-menu .hidden.md\:flex {
+        display: none !important;
+    }
+    html[lang="en"] body > .main-menu .flex.md\:hidden {
+        display: flex !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 1379px) {
+    html[lang="en"][data-font-size="lg"] body > .main-menu .hidden.md\:flex {
+        display: none !important;
+    }
+    html[lang="en"][data-font-size="lg"] body > .main-menu .flex.md\:hidden {
+        display: flex !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 1519px) {
+    html[lang="en"][data-font-size="xl"] body > .main-menu .hidden.md\:flex {
+        display: none !important;
+    }
+    html[lang="en"][data-font-size="xl"] body > .main-menu .flex.md\:hidden {
         display: flex !important;
     }
 }
@@ -343,6 +365,19 @@ html[data-font-size="xl"] { font-size: 125%; }
 .lf-font-size button:nth-child(3) { font-size: 23px; }
 .lf-font-size button[aria-pressed="true"] { background: var(--color-sun); color: var(--color-leaf-dark); }
 .lf-nav .lf-font-size { color: #fffdf7; }
+
+html[lang="en"] .prose .lf-quote blockquote { quotes: "“" "”" !important; }
+/* 英文版：上面是回饋用英文引號；手機站名較長，排成兩行不截斷 */
+@media (max-width: 767px) {
+    html[lang="en"] body > .main-menu > a { white-space: normal; line-height: 1.3; }
+}
+
+/* 中英文切換 */
+.lf-lang { display: inline-flex; align-items: center; border: 1px solid currentColor; border-radius: 99px; margin-right: 0.5rem; white-space: nowrap; }
+.lf-lang a { padding: 0.25rem 0.7rem; border-radius: 99px; font-size: 0.9rem; font-weight: 600; }
+.lf-nav .lf-lang { color: rgba(255, 253, 247, 0.55); }
+body > .main-menu .lf-lang a[aria-current="true"] { background: var(--color-sun); color: var(--color-leaf-dark) !important; }
+.lf-mnav .lf-lang a { padding: 0.6rem 1.1rem; font-size: 1rem; }
 
 /* 手機全螢幕選單 */
 body > .main-menu [role="dialog"] { background: #faf3e3; }

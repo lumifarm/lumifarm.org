@@ -126,6 +126,6 @@ draft: false
 
 🤝 授權類型：CC BY-NC-ND 4.0（經原作者授權翻譯）  
 
-📘 翻譯與整理：Luminous Farmer's Network 光農合作社群
+📘 翻譯與整理：Luminous Farmers' Network 光農合作社群
 
 ![](https://agendagotsch.com/wp-content/uploads/2019/03/Ernst_TAO_EN_01-semlogo-site.jpg)
