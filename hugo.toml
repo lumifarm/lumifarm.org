@@ -3,6 +3,8 @@ title = "光農合作社群"
 # 中文是預設語言（網址不變），英文在 /en/。英文頁是同一個檔名加 .en.md；還沒翻譯的頁面只有中文。
 defaultContentLanguage = 'zh-tw'
 defaultContentLanguageInSubdir = false
+# 不產生 /zh-tw/ 轉址頁（帶 noindex，Search Console 會回報）；轉址寫在 static/_redirects
+disableDefaultLanguageRedirect = true
 buildFuture = true
 theme = 'blowfish'
 
@@ -19,7 +21,7 @@ theme = 'blowfish'
   defaultSocialImage = "images/hero-field-day.jpg"
   
   # 👇 把它放在這裡！這才是 Blowfish 真正認得的護身符！
-  copyright = "© { year } 光農合作社群 Luminous Farmers' Network。<br>除非另有說明，本網站上的所有原創素材（包含文字、圖片及視覺內容），其智慧財產權均屬光農合作社群所有。<br>部分內容依照創用 CC (Creative Commons) 授權條款分享，並已適當標註原創作者。<br>如需轉載或散佈本站原創內容，請<a href='/about' style='color: #4ade80; text-decoration: underline;'>與我們聯絡</a>。<br><br><a href='/admin' style='color: rgba(255,255,255,0.2); font-size: 0.8rem; text-decoration: none;' onmouseover=\"this.style.color='#4ade80'\" onmouseout=\"this.style.color='rgba(255,255,255,0.2)'\">⚙️ 管理員登入</a>"
+  copyright = "© { year } 光農合作社群 Luminous Farmers' Network。<br>除非另有說明，本網站上的所有原創素材（包含文字、圖片及視覺內容），其智慧財產權均屬光農合作社群所有。<br>部分內容依照創用 CC (Creative Commons) 授權條款分享，並已適當標註原創作者。<br>如需轉載或散佈本站原創內容，請<a href='/about' style='color: #4ade80; text-decoration: underline;'>與我們聯絡</a>。<br><br><a href='/admin/' rel='nofollow' style='color: rgba(255,255,255,0.2); font-size: 0.8rem; text-decoration: none;' onmouseover=\"this.style.color='#4ade80'\" onmouseout=\"this.style.color='rgba(255,255,255,0.2)'\">⚙️ 管理員登入</a>"
 
 # 👇 頁尾區塊只要保持這樣乾淨就好，把 customText 整行刪除！
 [params.footer]
@@ -277,6 +279,10 @@ theme = 'blowfish'
 # ==========================================
 # 核心功能設定 (必須獨立出來，不能縮進到選單內)
 # ==========================================
+# 不產生 /posts/page/1/ 這類帶 noindex 的轉址頁
+[pagination]
+  disableAliases = true
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

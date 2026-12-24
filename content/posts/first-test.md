@@ -1,8 +1,6 @@
 ---
 title: 我們對生命理解的“道”（TAO）
 slug: tao-principles-ernst-gotsch
-aliases:
-  - /posts/first-test/
 author_name: Ernst Götsch
 translator: true
 date: 2026-03-28

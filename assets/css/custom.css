@@ -247,8 +247,23 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
     color: #fffdf7 !important;
 }
 
+/* 桌機的導覽列比內文寬一點，放大的文字才排得下 */
+@media (min-width: 1024px) {
+    body > .main-menu { width: calc(100% + 10rem) !important; margin-inline: -5rem !important; }
+}
+/* 站名放大加粗；窄螢幕排不下時換成兩行，不截斷 */
+body > .main-menu > a { font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
+html[lang="en"] body > .main-menu > a { font-size: 1.2rem; }
+@media (max-width: 767px) {
+    /* 用 vw 設上限，選「特大」字體時站名才不會被切碎 */
+    body > .main-menu { padding: 0.6rem 18px !important; }
+    body > .main-menu .logo { max-width: 56px; max-height: 56px; }
+    body > .main-menu > a { font-size: min(1.25rem, 5.2vw); white-space: normal; }
+    html[lang="en"] body > .main-menu > a { font-size: min(1.1rem, 4.2vw); }
+}
+
 /* 導覽列放不下時改用漢堡選單，不然站名會被擠掉。字放大、英文版（字比較長）要更早換。 */
-@media (min-width: 768px) and (max-width: 1119px) {
+@media (min-width: 768px) and (max-width: 1059px) {
     body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -256,7 +271,7 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-@media (min-width: 768px) and (max-width: 1249px) {
+@media (min-width: 768px) and (max-width: 1159px) {
     html[data-font-size="lg"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -264,7 +279,7 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-@media (min-width: 768px) and (max-width: 1379px) {
+@media (min-width: 768px) and (max-width: 1279px) {
     html[data-font-size="xl"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -272,7 +287,7 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-@media (min-width: 768px) and (max-width: 1219px) {
+@media (min-width: 768px) and (max-width: 1199px) {
     html[lang="en"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -280,7 +295,7 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-@media (min-width: 768px) and (max-width: 1379px) {
+@media (min-width: 768px) and (max-width: 1339px) {
     html[lang="en"][data-font-size="lg"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -288,7 +303,7 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
         display: flex !important;
     }
 }
-@media (min-width: 768px) and (max-width: 1519px) {
+@media (min-width: 768px) and (max-width: 1479px) {
     html[lang="en"][data-font-size="xl"] body > .main-menu .hidden.md\:flex {
         display: none !important;
     }
@@ -305,10 +320,11 @@ body > .main-menu .flex.md\:hidden > div > label[for="mobile-menu-toggle"] {
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.5rem 0.85rem;
+    padding: 0.5rem 0.75rem;
     border-radius: 99px;
     color: #fffdf7;
-    font-weight: 500;
+    font-size: 1.25rem;
+    font-weight: 600;
     white-space: nowrap;
 }
 .lf-nav-title:hover, .is-open > .lf-nav-title { background: rgba(255, 253, 247, 0.14); }
@@ -338,6 +354,7 @@ body > .main-menu .hidden.md\:flex .lf-nav-panel a {
     padding: 0.6rem 0.9rem;
     border-radius: 9px;
     color: var(--color-soil) !important;
+    font-size: 1.2rem;
     font-weight: 500;
     white-space: nowrap;
 }
@@ -367,14 +384,11 @@ html[data-font-size="xl"] { font-size: 125%; }
 .lf-nav .lf-font-size { color: #fffdf7; }
 
 html[lang="en"] .prose .lf-quote blockquote { quotes: "“" "”" !important; }
-/* 英文版：上面是回饋用英文引號；手機站名較長，排成兩行不截斷 */
-@media (max-width: 767px) {
-    html[lang="en"] body > .main-menu > a { white-space: normal; line-height: 1.3; }
-}
+/* 英文版：回饋用英文引號 */
 
 /* 中英文切換 */
 .lf-lang { display: inline-flex; align-items: center; border: 1px solid currentColor; border-radius: 99px; margin-right: 0.5rem; white-space: nowrap; }
-.lf-lang a { padding: 0.25rem 0.7rem; border-radius: 99px; font-size: 0.9rem; font-weight: 600; }
+.lf-lang a { padding: 0.3rem 0.7rem; border-radius: 99px; font-size: 1rem; font-weight: 600; }
 .lf-nav .lf-lang { color: rgba(255, 253, 247, 0.55); }
 body > .main-menu .lf-lang a[aria-current="true"] { background: var(--color-sun); color: var(--color-leaf-dark) !important; }
 .lf-mnav .lf-lang a { padding: 0.6rem 1.1rem; font-size: 1rem; }
