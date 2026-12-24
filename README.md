@@ -1,4 +1,4 @@
-# 🌾 光農合作社群 Luminous Farmer's Network 官方網站
+# 🌾 光農合作社群 Luminous Farmers' Network 官方網站
 
 歡迎來到「光農合作社群」的開源網站庫！這是一個致力於推廣永續農耕、生態共生與在地青農串聯的數位基地。
 

@@ -48,6 +48,14 @@
 - `content/shop.md`（光農小舖，`/shop/`）：樸爪農園手作的預購與市集擺攤紀錄，在主選單「行動指引」。品項（`channel: frozen` 是網路預購、`stall` 是擺攤限定，不能混在同一張表單）、價格、過敏原、運費（只有全家冷凍店到店）、付款選項、下一次擺攤（`upcoming`）、參加過的市集都在 `data/shop.yaml`，改這個檔就好；頁面與 JSON-LD（Product + Offer、擺攤 Event）都從這裡產生。照片放在 `static/images/shop/`，**不放有人臉的照片**。
   - 預購表單（`layouts/shortcodes/preorder_form.html` + `assets/js/preorder.js`）經報名系統 repo 的寄信中繼站（`worker/mailer.js`，kind `preorder`，要通過 Turnstile）寄到信箱，不存資料庫。改表單欄位時記得同步更新 `content/privacy.md`。
 
+## 英文版（/en/）
+
+- 中文是預設語言，網址不變。英文版有 6 頁：首頁、關於我們、參與光農、食農新日常、常見問題、支持我們，檔名是同名加 `.en.md`。**改這 6 頁的中文時，英文要一起改**。其他頁面只有中文，英文頁連過去時註明 in Chinese。
+- 右上角的中英文切換（`layouts/partials/header/components/lang-switch.html`）：有英文版的頁面切到同一頁，沒有的切到英文首頁。
+- 介面文字在 `i18n/zh-TW.yaml` 與 `i18n/en.yaml`；近期活動卡片的文字在 `assets/js/upcoming-events.js` 另有一份，要一致。
+- 資料：`data/highlights_en.yaml` 對應 `highlights.yaml`，`data/org.yaml` 的 `en` 區塊給英文版 JSON-LD 用。英文選單與頁尾在 `hugo.toml` 的 `languages.en`。
+- 固定譯名：光農合作社群 Luminous Farmers' Network（不是 Farmer's）、樸爪農園 Puzhua Farm、林奕衡 Lin Yi-Heng、行動社群 food-and-farming community（不寫 non-profit）、趨合農法 syntropic farming、社區食聯網 community food network、食農新日常 A New Everyday of Food & Farming。沒有官方英文名的單位，英文後面附中文原名。
+
 ## 樣式
 
 - 自然色系變數（`--color-soil`、`--color-leaf` 等）與 `.natural-card` 定義在 `assets/css/custom.css`。

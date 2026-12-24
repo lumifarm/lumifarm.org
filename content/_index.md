@@ -1,5 +1,5 @@
 ---
-title: "光農合作社群 Luminous Farmer's Network"
+title: "光農合作社群 Luminous Farmers' Network"
 description: "光農合作社群是 2024 年由林奕衡在桃園市中壢區創立的食農行動社群，以趨合農法（Syntropic Farming）經營樸爪農園的食物森林，舉辦工作坊、農務體驗與共食活動，歡迎報名參加或聯繫合作。"
 cascade:
   showDate: false
@@ -106,7 +106,7 @@ cascade:
         <li>桃園市青農聯誼會中壢區分會分會長</li>
         <li>主婦聯盟消費合作社中壢區主委</li>
       </ul>
-      <p class="lf-about-links"><a href="/about/#創辦人林奕衡">看創辦人完整介紹 →</a></p>
+      <p class="lf-about-links"><a href="/about/#founder">看創辦人完整介紹 →</a></p>
     </div>
     <img src="/images/founder-lin-yiheng.jpg" alt="光農合作社群創辦人林奕衡，捧著一籃自種的洛神花與蔬菜" width="800" height="818" loading="lazy" decoding="async" class="nozoom">
   </div>

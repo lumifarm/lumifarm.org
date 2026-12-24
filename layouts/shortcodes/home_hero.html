@@ -13,11 +13,11 @@
     src="{{ $large.RelPermalink }}"
     srcset="{{ $small.RelPermalink }} 800w, {{ $large.RelPermalink }} 1500w"
     sizes="100vw"
-    alt="樸爪農園：光農合作社群在桃園市中壢區的實踐基地"
+    alt="{{ i18n "lf.hero_alt" }}"
     fetchpriority="high">
     {{- end }}
   {{- end }}
-    <div class="lf-hero-place">📍 樸爪農園・桃園市中壢區</div>
+    <div class="lf-hero-place">📍 {{ i18n "lf.hero_place" }}</div>
   </div>
   <div class="lf-hero-panel">
   {{ .Inner }}

@@ -13,7 +13,7 @@ showDate: false
 
 ## 一、誰在蒐集你的資料
 
-光農合作社群（Luminous Farmer's Network），桃園市中壢區的食農行動社群。
+光農合作社群（Luminous Farmers' Network），桃園市中壢區的食農行動社群。
 
 有任何個資相關問題，請寫信到 [info@lumifarm.org](mailto:info@lumifarm.org)。
 

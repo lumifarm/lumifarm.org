@@ -1,0 +1,11 @@
+{{- /* 中英文切換：有另一種語言版本的頁面切到同一頁，還沒翻譯的頁面切到英文首頁 */ -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $zh := "/" -}}{{- $en := "/en/" -}}
+{{- if $isEn }}{{ $en = .RelPermalink }}{{ else }}{{ $zh = .RelPermalink }}{{ end -}}
+{{- range .Translations -}}
+  {{- if eq .Language.Lang "en" }}{{ $en = .RelPermalink }}{{ else }}{{ $zh = .RelPermalink }}{{ end -}}
+{{- end -}}
+<div class="lf-lang" role="group" aria-label="{{ i18n "lf.language" }}">
+  <a href="{{ $zh }}" lang="zh-Hant-TW" hreflang="zh-TW"{{ if not $isEn }} aria-current="true"{{ end }}>中文</a>
+  <a href="{{ $en }}" lang="en" hreflang="en" aria-label="English"{{ if $isEn }} aria-current="true"{{ end }}>EN</a>
+</div>

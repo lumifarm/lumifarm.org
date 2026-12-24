@@ -1,0 +1,84 @@
+# 首頁英文版的成果數字、回饋、本季作物、夥伴與報導。
+# 改 highlights.yaml 時這裡要一起改，數字與連結必須一致。
+stats_note: As of December 2026
+stats:
+  - value: "10+"
+    label: workshops, talks and info sessions
+    note: "2026"
+  - value: "170+"
+    label: registrations
+    note: "2026"
+  - value: "4.6"
+    label: average event rating
+    note: out of 5
+  - value: "10+"
+    label: international food and farming organizations interviewed
+    note: "2025"
+
+quotes:
+  - text: I learned that the soil likes to be dressed in flowers, grasses and trees. It doesn't like being bare.
+    who: Syntropic farming workshop participant
+    date: August 2026
+    consent: true
+  - text: The explanations and hands-on practice gave me a much more detailed understanding of planting in layers and how to design it. I can work on my own land with more freedom and fewer worries.
+    who: Syntropic farming workshop participant
+    date: August 2026
+    consent: true
+  - text: It moved me to learn that people are quietly being this kind to the land and to society, and putting the common good into practice.
+    who: Online talk participant
+    date: July 2026
+  - text: Now I know there are organizations and people in other parts of Taiwan working on this. If I slowly move toward this path, I don't have to worry so much about drifting on my own.
+    who: Cooperative farm talk participant
+    date: December 2026
+
+season:
+  title: Winter 2026
+  items:
+    - name: Pandan leaves
+      icon: 🌿
+      image: images/season/pandan.jpg
+      text: A warm, mellow scent a little like taro. We use it in our satay sauce, and it is the star of the pandan coconut cake and pandan pudding we sell only at markets.
+    - name: Lemongrass
+      icon: 🌾
+      image: images/season/lemongrass.jpg
+      text: Fresh and lemony. It goes into our satay sauce and, together with pandan, into the pandan lemongrass tea we sell only at markets.
+
+partners:
+  - TINA Kitchen, Lijingding (TINA廚房壢景町)
+  - Homemakers Union Consumers Co-op, Zhongli (主婦聯盟合作社中壢站)
+  - Taoyuan Young Farmers Association, Zhongli Chapter (桃園市青農聯誼會中壢區分會)
+
+# 報導標題保留中文原文，說明用英文
+media:
+  - date: December 2026
+    outlet: Taiwan Shin Sheng Daily News, via Yahoo News
+    title: 青年公益行動力爆發 慈濟青年計畫邁入十週年 14組團隊接棒創新
+    note: Teams selected for the Tzu Chi Foundation's 10th youth public-interest program. We joined the incubation group for our work on mutual support between city residents and young farmers.
+    url: https://tw.news.yahoo.com/%E9%9D%92%E5%B9%B4%E5%85%AC%E7%9B%8A%E8%A1%8C%E5%8B%95%E5%8A%9B%E7%88%86%E7%99%BC-%E6%85%88%E6%BF%9F%E9%9D%92%E5%B9%B4%E8%A8%88%E7%95%AB%E9%82%81%E5%85%A5%E5%8D%81%E9%80%B1%E5%B9%B4-14%E7%B5%84%E5%9C%98%E9%9A%8A%E6%8E%A5%E6%A3%92%E5%89%B5%E6%96%B0-090820801.html
+  - date: December 2026
+    outlet: 慈善新聞網 (Tzu Chi news site)
+    title: 青年行動成就一件好事 慈濟賦能開啟萬千可能
+    note: Announcement of the selected teams, listing us in the incubation group.
+    url: https://www.tcnews.com.tw/news/item/31477.html
+  - date: December 2026
+    outlet: Yam News (蕃新聞)
+    title: 第十屆青年公益實踐計畫 29組入圍團隊決審
+    note: We reached the final review and were later selected.
+    url: https://n.yam.com/Article/20261202525439
+  - outlet: Taoyuan City Government
+    title: 中壢區慶祝農民節表彰優秀青農 王明鉅：力挺農業 市府挹注經費支持
+    note: Zhongli District's Farmers' Day awards for outstanding young farmers.
+    url: https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1605869
+  - date: January 2025
+    outlet: Liberty Times (自由時報)
+    title: 中華民國農會中壢辦事處慶祝農民節 3優秀青農分享心得
+    note: Lin Yi-Heng was honored as an outstanding young farmer at Zhongli's Farmers' Day event.
+    url: https://news.ltn.com.tw/news/life/breakingnews/4931069
+  - date: January 2025
+    outlet: 北健活力頻道 (video)
+    title: 中壢區歡慶農民節 攜手青農發揚特色草莓
+    note: How outstanding young farmer Lin Yi-Heng got into farming.
+    url: https://www.youtube.com/watch?v=5YVUyYcJutY
+  - date: "2025"
+    outlet: National Education Radio (國立教育廣播電臺)
+    title: Interview on 「幸福聯合國」

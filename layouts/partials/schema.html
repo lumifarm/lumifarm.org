@@ -2,10 +2,14 @@
        這裡改從 data/org.yaml 產生組織、創辦人與 FAQ 的結構化資料。 */ -}}
 {{- /* 用 site.Data 而不是 hugo.Data：Cloudflare Pages 用 Hugo 0.141 建置，hugo.Data 要 0.156 才有 */ -}}
 {{- $d := site.Data.org -}}
-{{- $home := site.Home.Permalink -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- /* 英文版用 org.yaml 的 en 區塊蓋過中文；@id 兩種語言相同，表示是同一個組織 */ -}}
+{{- if $isEn }}{{ $d = merge $d $d.en }}{{ end -}}
+{{- $home := absURL "/" -}}
+{{- $aboutPath := cond $isEn "/en/about/" "/about/" -}}
 {{- $orgID := printf "%s#organization" $home -}}
 {{- $founderID := printf "%s#founder" $home -}}
-{{- $place := printf "%s%s" $d.area.region $d.area.locality -}}
+{{- $place := cond $isEn (printf "%s, %s" $d.area.locality $d.area.region) (printf "%s%s" $d.area.region $d.area.locality) -}}
 
 {{- $memberOf := slice -}}
 {{- range $d.founder.memberOf -}}
@@ -23,7 +27,7 @@
   "knowsAbout" $d.founder.knowsAbout
   "memberOf" $memberOf
   "worksFor" (dict "@id" $orgID)
-  "url" (absURL "/about/")
+  "url" (absURL $aboutPath)
 -}}
 {{- with $d.founder.image }}{{ $founder = merge $founder (dict "image" (absURL .)) }}{{ end -}}
 
@@ -49,14 +53,14 @@
 {{- if .IsHome -}}
   {{- $graph = $graph | append (dict
       "@type" "WebSite"
-      "@id" (printf "%s#website" $home)
+      "@id" (printf "%s#website" .Permalink)
       "name" site.Title
-      "url" $home
+      "url" .Permalink
       "inLanguage" site.LanguageCode
       "description" .Description
       "publisher" (dict "@id" $orgID)) -}}
   {{- $graph = $graph | append $org $founder -}}
-{{- else if eq .RelPermalink "/about/" -}}
+{{- else if eq .RelPermalink $aboutPath -}}
   {{- $graph = $graph | append (dict
       "@type" "AboutPage"
       "name" .Title

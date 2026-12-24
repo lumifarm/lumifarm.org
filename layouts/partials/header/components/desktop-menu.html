@@ -1,6 +1,6 @@
 {{- /* 桌機導覽列：覆寫佈景主題。hugo.toml 的 menu.main 分三組，每組是一個下拉選單。
        滑鼠移過去或點一下都會展開，Esc 關閉（assets/js/site-prefs.js）。 */ -}}
-<nav class="lf-nav" aria-label="主選單">
+<nav class="lf-nav" aria-label="{{ i18n "lf.main_menu" }}">
   {{- range $i, $g := .Site.Menus.main }}
   <div class="lf-nav-group">
     <button type="button" class="lf-nav-title" aria-expanded="false" aria-controls="lf-nav-{{ $i }}">
@@ -15,8 +15,9 @@
   </div>
   {{- end }}
   {{ partial "header/components/font-size.html" . }}
+  {{ partial "header/components/lang-switch.html" . }}
   {{- if .Site.Params.enableSearch | default false }}
-  <button id="search-button" type="button" aria-label="搜尋" title="{{ i18n "search.open_button_title" }}" class="text-base bf-icon-color-hover">
+  <button id="search-button" type="button" aria-label="{{ i18n "lf.search" }}" title="{{ i18n "search.open_button_title" }}" class="text-base bf-icon-color-hover">
     {{ partial "icon.html" "search" }}
   </button>
   {{- end }}

@@ -1,6 +1,8 @@
 {{- /* 首頁的成果數字、參加者回饋、這個季節的樸爪農園、合作夥伴與報導。資料在 data/highlights.yaml。
        用法：{{< highlights "stats" >}}、"quotes"、"season"、"partners"（合作夥伴＋媒體報導） */ -}}
-{{- $h := site.Data.highlights -}}
+{{- /* 英文版用 data/highlights_en.yaml */ -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $h := cond $isEn site.Data.highlights_en site.Data.highlights -}}
 {{- $part := .Get 0 -}}
 
 {{- if eq $part "stats" }}
@@ -20,7 +22,7 @@
   {{- range $h.quotes }}
   <figure class="lf-quote natural-card">
     <blockquote>{{ .text }}</blockquote>
-    <figcaption>— {{ .who }}{{ with .date }}，{{ . }}{{ end }}</figcaption>
+    <figcaption>— {{ .who }}{{ with .date }}{{ cond $isEn ", " "，" }}{{ . }}{{ end }}</figcaption>
   </figure>
   {{- end }}
 </div>
@@ -31,7 +33,7 @@
 <div class="lf-season">
   {{- range $item := .items }}
   <div class="lf-season-card natural-card">
-    {{- with $item.image }}<img src="{{ printf "/%s" . }}" alt="樸爪農園的{{ $item.name }}" loading="lazy" class="nozoom">{{ end }}
+    {{- with $item.image }}<img src="{{ printf "/%s" . }}" alt="{{ i18n "lf.season_alt" (dict "N" $item.name) }}" loading="lazy" class="nozoom">{{ end }}
     <div class="lf-season-body">
       <h3>{{ .icon }} {{ .name }}</h3>
       <p>{{ .text }}</p>
@@ -45,7 +47,7 @@
 <div class="lf-trust">
   {{- with $h.partners }}
   <div class="lf-trust-block">
-    <h3>🤝 合作過的夥伴</h3>
+    <h3>🤝 {{ i18n "lf.partners" }}</h3>
     <ul class="lf-partners">
       {{- range . }}<li>{{ . }}</li>{{ end }}
     </ul>
@@ -53,7 +55,7 @@
   {{- end }}
   {{- with $h.media }}
   <div class="lf-trust-block">
-    <h3>📰 媒體報導</h3>
+    <h3>📰 {{ i18n "lf.media" }}</h3>
     {{- /* 只列最新 3 則，其餘收進「看更多報導」 */}}
     {{- $total := len . }}
     <ul class="lf-media">
@@ -61,11 +63,11 @@
       {{- if eq $i 3 }}
     </ul>
     <details class="lf-media-more">
-      <summary>看更多報導（{{ sub $total 3 }} 則）</summary>
+      <summary>{{ i18n "lf.media_more" (dict "N" (sub $total 3)) }}</summary>
       <ul class="lf-media">
       {{- end }}
       <li>
-        <span class="lf-media-meta">{{ with .date }}{{ . }}・{{ end }}{{ .outlet }}</span>
+        <span class="lf-media-meta">{{ with .date }}{{ . }}{{ cond $isEn " · " "・" }}{{ end }}{{ .outlet }}</span>
         {{- if .url }}
         <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} ↗</a>
         {{- else }}

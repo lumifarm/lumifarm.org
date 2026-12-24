@@ -1,0 +1,9 @@
+{{- /* 告訴搜尋引擎這一頁有中英文兩個版本 */ -}}
+{{- if .IsTranslated -}}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
+{{- if ne .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end -}}

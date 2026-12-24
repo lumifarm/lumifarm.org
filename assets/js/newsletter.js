@@ -12,7 +12,13 @@
     return node;
   }
 
+  const isEn = document.documentElement.lang === "en";
+
   function dateText(iso) {
+    if (isEn) {
+      const d = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric", month: "short", day: "numeric" });
+      return `📅 ${d.format(new Date(iso))}`;
+    }
     const p = {};
     new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Taipei",

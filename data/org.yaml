@@ -1,6 +1,6 @@
 name: 光農合作社群
 alternateName:
-  - Luminous Farmer's Network
+  - Luminous Farmers' Network
   - 光農
 description: 2024 年 3 月由林奕衡在桃園市中壢區創立的食農行動社群，以趨合農法（Syntropic Farming）經營樸爪農園的食物森林，透過工作坊、農務體驗與共食活動，連結在地青農、社區關懷據點與都市居民。
 foundingDate: "2024-03"
@@ -42,3 +42,36 @@ practiceSite:
   name: 樸爪農園
   locality: 中壢區
   region: 桃園市
+
+# 英文版（/en/）的結構化資料：只寫要蓋過中文的欄位，其餘沿用上面
+en:
+  name: Luminous Farmers' Network
+  alternateName:
+    - 光農合作社群
+  description: A food-and-farming community founded by Lin Yi-Heng in Zhongli District, Taoyuan City, Taiwan, in March 2024. It grows a food forest at Puzhua Farm using syntropic farming, and connects local young farmers, community care centers and city residents through workshops, farm days and shared meals.
+  area:
+    locality: Zhongli District
+    region: Taoyuan City
+    country: TW
+  knowsAbout:
+    - Syntropic farming
+    - Food forests
+    - Permaculture
+    - Cooperative economy
+    - Food and farming education
+  founder:
+    name: Lin Yi-Heng
+    alternateName:
+      - 林奕衡
+      - YH Lin
+    jobTitle: Founder of Luminous Farmers' Network
+    description: A young farmer in Zhongli who runs Puzhua Farm with permaculture design and syntropic farming. Founded Luminous Farmers' Network in March 2024.
+    alumniOf: Chung Yuan Christian University, Department of Bioscience Technology
+    knowsAbout:
+      - Syntropic farming
+      - Permaculture
+      - Food forest design
+      - Composting
+    memberOf:
+      - Homemakers Union Consumers Co-op (主婦聯盟消費合作社)
+      - Taoyuan Young Farmers Association, Zhongli Chapter (桃園市青農聯誼會中壢區分會)

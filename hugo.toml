@@ -1,6 +1,8 @@
 baseURL = 'https://www.lumifarm.org/'
-languageCode = 'zh-TW'
 title = "光農合作社群"
+# 中文是預設語言（網址不變），英文在 /en/。英文頁是同一個檔名加 .en.md；還沒翻譯的頁面只有中文。
+defaultContentLanguage = 'zh-tw'
+defaultContentLanguageInSubdir = false
 buildFuture = true
 theme = 'blowfish'
 
@@ -17,7 +19,7 @@ theme = 'blowfish'
   defaultSocialImage = "images/hero-field-day.jpg"
   
   # 👇 把它放在這裡！這才是 Blowfish 真正認得的護身符！
-  copyright = "© { year } 光農合作社群 Luminous Farmer's Network。<br>除非另有說明，本網站上的所有原創素材（包含文字、圖片及視覺內容），其智慧財產權均屬光農合作社群所有。<br>部分內容依照創用 CC (Creative Commons) 授權條款分享，並已適當標註原創作者。<br>如需轉載或散佈本站原創內容，請<a href='/about' style='color: #4ade80; text-decoration: underline;'>與我們聯絡</a>。<br><br><a href='/admin' style='color: rgba(255,255,255,0.2); font-size: 0.8rem; text-decoration: none;' onmouseover=\"this.style.color='#4ade80'\" onmouseout=\"this.style.color='rgba(255,255,255,0.2)'\">⚙️ 管理員登入</a>"
+  copyright = "© { year } 光農合作社群 Luminous Farmers' Network。<br>除非另有說明，本網站上的所有原創素材（包含文字、圖片及視覺內容），其智慧財產權均屬光農合作社群所有。<br>部分內容依照創用 CC (Creative Commons) 授權條款分享，並已適當標註原創作者。<br>如需轉載或散佈本站原創內容，請<a href='/about' style='color: #4ade80; text-decoration: underline;'>與我們聯絡</a>。<br><br><a href='/admin' style='color: rgba(255,255,255,0.2); font-size: 0.8rem; text-decoration: none;' onmouseover=\"this.style.color='#4ade80'\" onmouseout=\"this.style.color='rgba(255,255,255,0.2)'\">⚙️ 管理員登入</a>"
 
 # 👇 頁尾區塊只要保持這樣乾淨就好，把 customText 整行刪除！
 [params.footer]
@@ -165,6 +167,112 @@ theme = 'blowfish'
 
   # 活動報名、電子報、隱私權、聯絡我們放在頁尾最下方的「光農網站列」
   # （layouts/partials/extend-footer.html，三個網站共用同一排），這裡不重複
+
+# ==========================================
+# 語言：上面的 menu 是中文版，英文版的選單與頁尾寫在 languages.en 底下
+# ==========================================
+[languages]
+  [languages.zh-tw]
+    languageCode = "zh-TW"
+    languageName = "中文"
+    weight = 1
+
+  [languages.en]
+    languageCode = "en"
+    languageName = "English"
+    title = "Luminous Farmers' Network"
+    weight = 2
+
+    [languages.en.params]
+      copyright = "© { year } Luminous Farmers' Network (光農合作社群).<br>Unless otherwise noted, all original text, images and visual content on this site belong to Luminous Farmers' Network.<br>Some content is shared under Creative Commons licenses, with credit to the original authors.<br>To republish our original content, please <a href='mailto:info@lumifarm.org' style='color: #4ade80; text-decoration: underline;'>contact us</a>."
+
+  [[languages.en.menus.main]]
+    name = "About"
+    identifier = "about"
+    weight = 10
+
+  [[languages.en.menus.main]]
+    name = "Our Community"
+    parent = "about"
+    pageRef = "/about"
+    weight = 20
+
+  [[languages.en.menus.main]]
+    name = "Our Founder"
+    parent = "about"
+    url = "/en/about/#founder"
+    weight = 30
+
+  [[languages.en.menus.main]]
+    name = "Get Involved"
+    identifier = "action"
+    weight = 40
+
+  [[languages.en.menus.main]]
+    name = "Play the Game"
+    parent = "action"
+    pageRef = "/game"
+    weight = 50
+
+  [[languages.en.menus.main]]
+    name = "Events (Chinese)"
+    parent = "action"
+    url = "https://checkin.lumifarm.org/"
+    weight = 60
+
+  [[languages.en.menus.main]]
+    name = "Shop (Chinese)"
+    parent = "action"
+    url = "/shop/"
+    weight = 70
+
+  [[languages.en.menus.main]]
+    name = "Support Us"
+    parent = "action"
+    pageRef = "/support"
+    weight = 80
+
+  [[languages.en.menus.main]]
+    name = "Resources"
+    identifier = "resources"
+    weight = 90
+
+  [[languages.en.menus.main]]
+    name = "Articles (Chinese)"
+    parent = "resources"
+    url = "/posts/"
+    weight = 100
+
+  [[languages.en.menus.main]]
+    name = "FAQ"
+    parent = "resources"
+    pageRef = "/faq"
+    weight = 110
+
+  [[languages.en.menus.footer]]
+    name = "About Us"
+    pageRef = "/about"
+    weight = 10
+
+  [[languages.en.menus.footer]]
+    name = "Get Involved"
+    pageRef = "/get-involved"
+    weight = 20
+
+  [[languages.en.menus.footer]]
+    name = "The Game"
+    pageRef = "/game"
+    weight = 30
+
+  [[languages.en.menus.footer]]
+    name = "FAQ"
+    pageRef = "/faq"
+    weight = 40
+
+  [[languages.en.menus.footer]]
+    name = "Support Us"
+    pageRef = "/support"
+    weight = 50
 
 # ==========================================
 # 核心功能設定 (必須獨立出來，不能縮進到選單內)
