@@ -1,5 +1,5 @@
 # 樹木溝通 2027 年日程（暫訂）：/tree-talk/ 的總覽圖、日程表與各系列資訊都從這裡產生（layouts/shortcodes/tree_schedule.html）。
-#   date：活動日期。  signup：預計開放報名的月份（YYYY-MM）。
+#   date：活動日期。  signup：預計開放報名的月份（YYYY-MM）。  link：開放報名後的活動頁網址，會顯示「立即報名」。
 #   費用先不公開；地點和場地方談定之後才寫名稱。
 
 series:
@@ -15,7 +15,7 @@ series:
     length: 晚上 19:00–21:00
     place: 線上（Google Meet）
     size: 上限 100 人
-    teacher: 林奕衡、如芸老師
+    teacher: 林奕衡、引導師如芸
   - id: tree
     name: 樹靈傳承人工作坊
     color: "#d8b100"
@@ -28,10 +28,10 @@ series:
     length: 約 6 小時（早上到下午 3 點），前 2 小時講解、後 4 小時實作
     place: 樸爪農園，或群組夥伴提供的土地
     size: 10 人
-    teacher: 林奕衡（趨合農法）、如芸老師（靈魂與土地的連結）
+    teacher: 林奕衡（趨合農法）、引導師如芸（靈魂與土地的連結）
 
 sessions:
-  - { series: online, date: "2026-12-30", note: 2027 年度說明會 }
+  - { series: online, date: "2026-12-30", note: 2027 年度說明會, link: "https://checkin.lumifarm.org/#/event?id=MX2zJhJJnrwwV31VelXz" }
   - { series: flower, date: "2027-02-13", signup: "2027-01" }
   - { series: online, date: "2027-03-19", signup: "2027-03" }
   - { series: flower, date: "2027-03-20", signup: "2027-02" }
