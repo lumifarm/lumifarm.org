@@ -7,3 +7,6 @@
 /posts/2026-04-05-test /posts/what-is-syntropic-farming/ 301
 /zh-tw/ / 301
 /zh-tw / 301
+/posts/page/1/ /posts/ 301
+/tags/:tag/page/1/ /tags/:tag/ 301
+/categories/:name/page/1/ /categories/:name/ 301
