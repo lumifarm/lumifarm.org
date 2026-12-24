@@ -36,7 +36,7 @@
   <li class="ws-item" style="--ws: {{ $s.color | safeCSS }}">
     <span class="ws-date"><time datetime="{{ .date }}">{{ (time.AsTime .date).Format "1/2" }}</time></span>
     <span class="ws-what"><strong>{{ $s.name }}</strong>
-      <small>{{ with .note }}{{ . }}{{ end }}{{ with .signup }}預計 {{ int (strings.TrimPrefix "0" (substr . 5 2)) }} 月開放報名{{ end }}</small></span>
+      <small>{{ with .note }}{{ . }}{{ end }}{{ with (cond (isset . "link") "" .signup) }}預計 {{ int (strings.TrimPrefix "0" (substr . 5 2)) }} 月開放報名{{ end }}{{ with .link }}　<a href="{{ . }}" target="_blank" rel="noopener">立即報名 →</a>{{ end }}</small></span>
   </li>
   {{- end }}
 </ul>
