@@ -1,0 +1,4 @@
+{{- /* 先套用訪客選過的字體大小，再畫出頁面，避免字先小後大跳一下 */ -}}
+<script>try{var s=localStorage.getItem("lf-font-size");if(s==="lg"||s==="xl")document.documentElement.dataset.fontSize=s}catch(e){}</script>
+{{- $js := resources.Get "js/site-prefs.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
