@@ -32,17 +32,16 @@ series:
 
 sessions:
   - { series: online, date: "2026-12-30", note: 2027 年度說明會 }
-  - { series: flower, date: "2027-01-24", signup: "2026-12" }
+  - { series: flower, date: "2027-02-13", signup: "2027-01" }
   - { series: online, date: "2027-03-19", signup: "2027-03" }
   - { series: flower, date: "2027-03-20", signup: "2027-02" }
   - { series: tree, date: "2027-04-11", signup: "2027-03" }
+  - { series: tree, date: "2027-06-12", signup: "2027-05" }
   - { series: flower, date: "2027-07-24", signup: "2027-06" }
   - { series: land, date: "2027-07-25", signup: "2027-06" }
   - { series: online, date: "2027-07-26", signup: "2027-07" }
-  - { series: tree, date: "2027-08-21", signup: "2027-07" }
   - { series: land, date: "2027-09-19", signup: "2027-08" }
   - { series: flower, date: "2027-09-25", signup: "2027-08" }
   - { series: online, date: "2027-10-01", signup: "2027-09" }
   - { series: tree, date: "2027-10-23", signup: "2027-09" }
   - { series: flower, date: "2027-12-18", signup: "2027-11" }
-  - { series: land, date: "2028-01-23", signup: "2027-12" }

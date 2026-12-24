@@ -1044,7 +1044,7 @@ article > section.prose > .min-w-0 {
 .ws-year { padding: 1.1rem 1.25rem; border-radius: 16px; margin: 1.5rem 0; }
 .ws-year-row {
     display: grid;
-    grid-template-columns: 9.5rem repeat(14, minmax(0, 1fr));
+    grid-template-columns: 9.5rem repeat(13, minmax(0, 1fr));
     align-items: center;
     text-align: center;
     padding: 0.45rem 0;
@@ -1081,7 +1081,7 @@ article > section.prose > .min-w-0 {
 .prose .ws-info dt { font-weight: 700; }
 @media (max-width: 640px) {
     .ws-year { padding: 0.9rem 0.8rem; }
-    .ws-year-row { grid-template-columns: repeat(14, minmax(0, 1fr)); row-gap: 0.35rem; }
+    .ws-year-row { grid-template-columns: repeat(13, minmax(0, 1fr)); row-gap: 0.35rem; }
     .ws-year-name { grid-column: 1 / -1; }
     .ws-year-head .ws-year-name { display: none; }
     .ws-year-head { font-size: 0.75rem; }
