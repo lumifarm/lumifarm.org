@@ -75,7 +75,7 @@ body {
     position: relative;
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    height: clamp(220px, min(44vh, 27vw), 520px);   /* 留空間給主張和報名按鈕，第一個畫面就看得到 */
+    height: clamp(300px, max(50vh, 32vw), 640px);   /* 32vw 以上才放得下帳篷頂到農園牌子 */
     overflow: hidden;
 }
 .prose .lf-hero-photo {
@@ -156,7 +156,7 @@ body {
     box-shadow: 0 2px 8px rgba(63, 50, 38, 0.15);
 }
 @media (max-width: 640px) {
-    .lf-hero-figure { height: auto; aspect-ratio: 2 / 1; }
+    .lf-hero-figure { height: auto; aspect-ratio: 4 / 3; }
     .lf-hero-panel { padding: 1.1rem 0 1.5rem; gap: 1rem; }
     /* 手機上照片左下角是樸爪農園的牌子，標籤靠右避開 */
     .lf-hero-place { bottom: 0.75rem; left: auto; right: 0.75rem; transform: none; font-size: 0.8rem; }
@@ -1261,3 +1261,20 @@ footer nav li, footer nav a { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .lf-cta-bar { transition: none; } }
 @media print { .lf-cta-bar { display: none !important; } }
+
+/* 農場從開墾到現在的照片（layouts/shortcodes/farm_journey.html）。--brief 是首頁精簡版 */
+.prose .lf-journey { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; text-align: left; }
+.prose .lf-journey-step { margin: 0; padding: 0; min-width: 0; }
+.prose .lf-journey-step img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: 0; border-radius: 12px; }
+.prose .lf-journey-title { margin: 0.6rem 0 0; font-weight: 700; line-height: 1.5; color: var(--color-leaf); }
+.lf-journey-title span { display: inline-block; font-size: 0.85rem; font-weight: 400; color: var(--color-soil); }
+.prose .lf-journey-text { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.7; }
+.lf-journey-head { margin-top: 2.5rem; }
+.prose .lf-journey-head h3 { margin: 0; text-align: center; color: #fffdf7; }
+.prose .lf-band--leaf .lf-journey-title { color: #fffdf7; }
+.prose .lf-journey--brief { margin-top: 1rem; gap: 1rem; }
+.prose .lf-journey-more { margin: 1rem 0 0; text-align: center; }
+.prose .lf-band--leaf .lf-journey-more a { color: #f7cf8a; font-weight: 700; }
+@media (min-width: 768px) {
+    .prose .lf-journey--brief { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
