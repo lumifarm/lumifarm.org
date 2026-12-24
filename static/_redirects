@@ -1,0 +1,12 @@
+# 舊網址轉到新網址（Cloudflare Pages 的 301 轉址）。
+# 文章改網址時寫在這裡，不要用 front matter 的 aliases：Hugo 產生的轉址頁帶 noindex，
+# Google Search Console 會回報「遭到 noindex 標記排除」。
+/posts/first-test/ /posts/tao-principles-ernst-gotsch/ 301
+/posts/first-test /posts/tao-principles-ernst-gotsch/ 301
+/posts/2026-04-05-test/ /posts/what-is-syntropic-farming/ 301
+/posts/2026-04-05-test /posts/what-is-syntropic-farming/ 301
+/zh-tw/ / 301
+/zh-tw / 301
+/posts/page/1/ /posts/ 301
+/tags/:tag/page/1/ /tags/:tag/ 301
+/categories/:name/page/1/ /categories/:name/ 301
