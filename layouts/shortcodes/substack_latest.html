@@ -24,7 +24,6 @@
   <p>{{ i18n "lf.news_empty" }}</p>
 {{- end -}}
 </div>
-<p class="lf-news-more"><a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer">{{ i18n "lf.news_more" }}</a></p>
 {{- with resources.Get "js/newsletter.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{- end }}

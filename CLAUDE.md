@@ -66,6 +66,7 @@
 - 首頁由滿版色塊分段：每段包在 `.lf-band`（米白），變化有 `--leaf` 深綠、`--sun` 暖黃、`--paper` 淺木色，相鄰兩段不要同色。首屏農場照上只放地點標籤，不疊文字。首頁用的活動照放 `static/images/home/`，寬 800px 以內的 JPEG。
 - 首頁的光農電子報在建置時抓 Substack RSS（`layouts/shortcodes/substack_latest.html`），瀏覽器端再用 `assets/js/newsletter.js` 經 `functions/api/newsletter.js` 更新一次（Substack 不允許瀏覽器跨站讀取）。兩邊的卡片 HTML 要一致。
 - 首頁首屏下方是**分流卡片**（`#paths`）：依「第一次認識、參加活動、學農法、學校社區企業、買手作、支持」六種訪客分路，每張一到三個連結。首頁只放精華，本季作物、完整回饋與創辦人介紹在「關於我們」。首屏的「下一場活動」（`layouts/shortcodes/next_event.html`）和近期活動共用 `layouts/partials/upcoming-data.html`。
+- 手機底部固定的「活動報名」按鈕在 `layouts/partials/extend-footer.html`，往下滑才出現；有預購表單的頁面不顯示。首頁的小舖用精簡卡片（`shop_products brief`），電子報只放標題與訂閱按鈕。
 - 首頁的成果數字、參加者回饋、本季作物、合作夥伴與媒體報導都在 `data/highlights.yaml`。
 - 首頁的近期活動在建置時從報名系統的 Firestore 抓取（`layouts/partials/upcoming-events.html`），瀏覽器端再用 `assets/js/upcoming-events.js` 更新一次。
 

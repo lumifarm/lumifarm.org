@@ -204,13 +204,11 @@ cascade:
 <section id="newsletter" class="intent-section">
   <div class="intent-eyebrow">📢 Newsletter</div>
   <h2>Field Notes and Farming Knowledge</h2>
-  <p class="intent-lead">Our most in-depth observations, field notes and translations are in our Substack newsletter, written in Chinese. Subscribe for free to hear about new events first.</p>
+  <p class="intent-lead">Our most in-depth observations and translations, in Chinese. New events are announced here first.</p>
 
 {{< substack_latest >}}
 
-  <div id="subscribe" class="lf-subscribe natural-card">
-    <iframe src="https://lumifarm.substack.com/embed" title="Subscribe to our newsletter" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
-  </div>
+  <p id="subscribe" class="lf-section-more lf-news-actions"><a class="lf-btn-leaf" href="https://lumifarm.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe for free →</a><a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer">Past issues →</a></p>
 </section>
 
 </div>

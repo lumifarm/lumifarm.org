@@ -194,11 +194,11 @@ cascade:
 <section id="shop" class="intent-section">
   <div class="intent-eyebrow">🌿 買樸爪農園的手作</div>
   <h2>光農小舖</h2>
-  <p class="intent-lead">樸爪農園用自己種的芭蕉、香蘭、香茅做的手作點心和醬料，採預購，用全家冷凍店到店寄送；擺攤限定的品項，到市集才買得到。</p>
+  <p class="intent-lead">用農園的芭蕉、香蘭、香茅手作，預購後用全家冷凍店到店寄送。</p>
 
 {{< shop_products brief="true" >}}
 
-  <p class="lf-section-more"><a href="/shop/">看全部品項與預購表單 →</a></p>
+  <p class="lf-section-more"><a class="lf-btn-leaf" href="/shop/">看全部品項與預購 →</a></p>
 </section>
 
 </div>
@@ -208,13 +208,11 @@ cascade:
 <section id="newsletter" class="intent-section">
   <div class="intent-eyebrow">📢 光農電子報</div>
   <h2>田野紀錄與農法轉譯</h2>
-  <p class="intent-lead">我們最深入的觀察、田野紀錄與國際農法轉譯，都寫在 Substack 電子報裡。免費訂閱，第一時間收到新活動消息。</p>
+  <p class="intent-lead">最深入的觀察與國際農法轉譯都在這裡，也會最先公布新活動。</p>
 
 {{< substack_latest >}}
 
-  <div id="subscribe" class="lf-subscribe natural-card">
-    <iframe src="https://lumifarm.substack.com/embed" title="訂閱光農電子報" width="100%" height="320" loading="lazy" style="border: none; background: transparent;" frameborder="0" scrolling="no"></iframe>
-  </div>
+  <p id="subscribe" class="lf-section-more lf-news-actions"><a class="lf-btn-leaf" href="https://lumifarm.substack.com/subscribe" target="_blank" rel="noopener noreferrer">免費訂閱電子報 →</a><a href="https://lumifarm.substack.com/archive" target="_blank" rel="noopener noreferrer">看過去的文章 →</a></p>
 </section>
 
 </div>

@@ -67,4 +67,13 @@
       if (e.key === "Escape") toggle.checked = false;
     });
   }
+
+  // ---- 手機底部的固定報名按鈕：第一個畫面已經有報名按鈕，往下滑才出現 ----
+  const bar = document.querySelector(".lf-cta-bar");
+  if (bar) {
+    const update = () => bar.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.7);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
 })();

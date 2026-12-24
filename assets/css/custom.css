@@ -915,12 +915,12 @@ article > section.prose > .min-w-0 {
 }
 .prose .lf-news-card img {
     width: 100%;
-    height: 190px;
+    height: 130px;
     margin: 0;
     border-radius: 0;
     object-fit: cover;
 }
-.lf-news-body { padding: 1.25rem 1.4rem 1.4rem; }
+.lf-news-body { padding: 0.9rem 1.1rem 1.1rem; }
 .lf-news-date {
     margin-bottom: 0.5rem;
     color: var(--color-leaf);
@@ -934,30 +934,21 @@ article > section.prose > .min-w-0 {
     font-weight: 700;
     line-height: 1.45;
 }
+/* 說明文字留在 HTML 給搜尋引擎與 AI 讀，畫面上只放標題，縮短首頁 */
 .prose .lf-news-body p {
+    display: none;
     margin: 0;
     color: var(--color-soil);
     font-size: 0.95rem;
     line-height: 1.6;
     opacity: 0.85;
 }
-.prose .lf-news-more { margin: 0; text-align: center; }
-.prose .lf-news-more a {
-    display: inline-block;
-    padding: 0.6rem 1.75rem;
-    border: 1px solid var(--color-bark-light);
-    border-radius: 9999px;
-    color: var(--color-soil);
-    text-decoration: none;
-}
-.prose .lf-news-more a:hover { background: rgba(138, 99, 57, 0.08); }
 @media (max-width: 767px) {
     .lf-news { grid-template-columns: 1fr; gap: 0.9rem; }
-    .prose .lf-news-card { position: relative; min-height: 112px; text-align: left; }
+    .prose .lf-news-card { position: relative; min-height: 88px; text-align: left; }
     .prose .lf-news-card img { position: absolute; inset: 0 auto 0 0; width: 34%; height: 100%; }
     .lf-news-body { margin-left: 34%; padding: 0.85rem 1rem; }
     .prose .lf-news-body h3 { margin: 0; font-size: 1rem; }
-    .prose .lf-news-body p { display: none; }
 }
 
 /* =====================================================================
@@ -990,12 +981,6 @@ article > section.prose > .min-w-0 {
 .prose .lf-about-links a:hover,
 .prose .lf-section-more a:hover { text-decoration: underline; }
 .prose .lf-section-more { margin: -0.5rem 0 0 0; }
-.lf-subscribe {
-    margin-top: 2.5rem;
-    padding: 1rem;
-    border-radius: 12px;
-    scroll-margin-top: 1.5rem;
-}
 
 /* 首頁「認識光農」裡的創辦人簡介：小圓照＋一句話 */
 .lf-founder-brief { display: flex; align-items: center; gap: 1.25rem; margin: 1.75rem auto 0; max-width: 46rem; text-align: left; }
@@ -1194,9 +1179,6 @@ article > section.prose > .min-w-0 {
     .lf-band .intent-card-icon { flex: 0 0 3.4rem; padding: 1rem 0 0 1rem; font-size: 1.6rem; }
     .lf-band .intent-card-body, .lf-band .lf-season-body { flex: 1; min-width: 0; padding: 0.9rem 1rem; }
     .lf-band .lf-stats { grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1.75rem; }
-    .lf-band .shop-board { padding: 12px; margin-top: 1rem; }
-    .lf-band .shop-grid { gap: 12px; }
-    .prose .lf-band img.shop-photo { aspect-ratio: 16 / 9; }
 }
 
 /* 首屏的「下一場活動」（layouts/shortcodes/next_event.html） */
@@ -1245,3 +1227,37 @@ footer nav li, footer nav a { white-space: nowrap; }
     .lf-band { padding: 2.25rem 0; }
     .lf-founder-brief { align-items: flex-start; gap: 1rem; }
 }
+
+/* 首頁的小舖精簡卡片（shop_products brief） */
+.shop-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; text-align: left; }
+.prose .shop-mini-card { display: flex; border-radius: 14px; overflow: hidden; color: var(--color-soil); text-decoration: none; }
+.prose .shop-mini-card img { flex: 0 0 32%; width: 32%; min-height: 100%; margin: 0; object-fit: cover; }
+.shop-mini-body { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; min-width: 0; padding: 0.8rem 0.9rem; }
+.shop-mini-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font-size: 1.1rem; font-weight: 700; color: var(--color-leaf); }
+.shop-mini-name small { font-weight: 400; }
+.shop-mini-name b { margin-left: auto; color: var(--color-soil); white-space: nowrap; }
+.shop-mini-desc { font-size: 0.9rem; line-height: 1.5; }
+.shop-mini-allergens { font-size: 0.8rem; line-height: 1.5; font-weight: 700; color: #8a3b12; }
+.prose .lf-news-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem 1.5rem; margin: 1.25rem 0 0; scroll-margin-top: 1.5rem; }
+.prose .lf-band--sun .lf-news-actions a:not(.lf-btn-leaf) { color: var(--color-leaf-dark); }
+@media (max-width: 900px) { .shop-mini { grid-template-columns: 1fr; gap: 0.7rem; } .prose .shop-mini-card img { flex-basis: 7rem; width: 7rem; } }
+
+/* 手機底部固定的報名按鈕；右邊留給「回到頂端」按鈕，開啟全螢幕選單時藏起來 */
+.lf-cta-bar { display: none; }
+@media (max-width: 767px) {
+    .lf-cta-bar {
+        position: fixed; z-index: 40; left: 1rem; right: 5.5rem;
+        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        display: flex; align-items: center; justify-content: center; min-height: 3rem;
+        border-radius: 9999px; background: #eea23a; color: #2b2118; font-size: 1.1rem; font-weight: 700; text-decoration: none;
+        box-shadow: 0 6px 20px rgba(43, 33, 24, 0.35);
+        opacity: 0; visibility: hidden; transform: translateY(1rem);
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+    .lf-cta-bar.is-shown { opacity: 1; visibility: visible; transform: none; }
+    body:has(#preorder-form) .lf-cta-bar,
+    body:has(#mobile-menu-toggle:checked) .lf-cta-bar { display: none; }
+    body:not(:has(#preorder-form)) footer { padding-bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lf-cta-bar { transition: none; } }
+@media print { .lf-cta-bar { display: none !important; } }
