@@ -10,3 +10,11 @@
 /posts/page/1/ /posts/ 301
 /tags/:tag/page/1/ /tags/:tag/ 301
 /categories/:name/page/1/ /categories/:name/ 301
+# 2026-09 移除的「光農快訊」與「活動紀實」：有對應主題的轉到該頁，其餘轉到文章列表與光農足跡。
+# 由上往下比對，個別網址要寫在 * 之前。中文網址要用百分比編碼。
+/news/2026-04-10-%E5%85%89%E8%BE%B2%E9%A3%9F%E5%85%89%E9%80%B1%E5%A0%B1-002%E7%82%BA%E4%BB%80%E9%BA%BC-ernst-g%C3%B6tsch-%E8%AA%AA%E9%99%A4%E8%8D%89%E6%98%AF%E5%9C%A8%E6%AE%BA%E6%AD%BB%E5%9C%9F%E5%A3%A4%E7%9A%84%E6%9C%AA%E4%BE%86/ /posts/what-is-syntropic-farming/ 301
+/records/2025-03-29-%E7%AC%AC%E4%BA%8C%E5%B1%86%E6%A8%B9%E6%9C%A8%E6%BA%9D%E9%80%9A%E5%B7%A5%E4%BD%9C%E5%9D%8A%E5%9C%93%E6%BB%BF%E8%90%BD%E5%B9%95/ /tree-talk/ 301
+/news /posts/ 301
+/news/* /posts/ 301
+/records /footprints/ 301
+/records/* /footprints/ 301

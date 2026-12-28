@@ -2,6 +2,7 @@
 title: "光農共生圈：勞動登記"
 layout: "community"
 # 導覽列已移除光農碳積分入口，不再讓搜尋引擎收錄這頁
+robots: noindex
 sitemap:
   disable: true
 ---

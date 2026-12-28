@@ -133,6 +133,17 @@
       "inLanguage" site.LanguageCode
       "mainEntity" $questions) -}}
   {{- $graph = $graph | append $org -}}
+{{- else if not (and .IsPage (in (slice "posts" "events") .Section)) -}}
+  {{- /* 列表頁與一般介紹頁：不是文章，不標 Article */ -}}
+  {{- $web := dict
+      "@type" (cond .IsPage "WebPage" "CollectionPage")
+      "name" .Title
+      "url" .Permalink
+      "inLanguage" site.LanguageCode
+      "about" (dict "@id" $orgID)
+      "publisher" (dict "@id" $orgID) -}}
+  {{- with .Description -}}{{- $web = merge $web (dict "description" .) -}}{{- end -}}
+  {{- $graph = $graph | append $web $org -}}
 {{- else -}}
   {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
   {{- $author := dict "@id" $orgID -}}
@@ -153,7 +164,25 @@
   {{- with .Lastmod -}}{{- $article = merge $article (dict "dateModified" (.Format $iso8601)) -}}{{- end -}}
   {{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" .) -}}{{- end -}}
   {{- with .Params.translator -}}{{- $article = merge $article (dict "translator" (dict "@id" $orgID)) -}}{{- end -}}
+  {{- /* 翻譯或改寫自別處的文章：原文網址 */ -}}
+  {{- with .Params.source_url -}}{{- $article = merge $article (dict "isBasedOn" .) -}}{{- end -}}
+  {{- /* 圖片：front matter 的 image，沒有就用內文第一張圖 */ -}}
+  {{- $img := .Params.image -}}
+  {{- if not $img -}}
+    {{- with findRESubmatch `<img[^>]+src="([^"]+)"` .Content 1 -}}{{- $img = index (index . 0) 1 | htmlUnescape -}}{{- end -}}
+  {{- end -}}
+  {{- with $img -}}{{- $article = merge $article (dict "image" (slice (absURL .))) -}}{{- end -}}
   {{- $graph = $graph | append $article $org -}}
+{{- end -}}
+
+{{- /* 麵包屑：首頁 › 分類 › 本頁 */ -}}
+{{- if not .IsHome -}}
+  {{- $crumbs := slice -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (cond .IsHome (cond $isEn "Home" "首頁") .Title) "item" .Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
 {{- end -}}
 
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
