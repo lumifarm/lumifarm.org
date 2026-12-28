@@ -1,0 +1,22 @@
+{{- /* 活動獨立頁：從 data/checkin_events.json（由 scripts/sync-events.mjs 自動同步）產生，不要手動改那個檔。
+       版面在 layouts/events/checkin.html。publishDate 用同步時間，否則未來的活動不會被建置。 */ -}}
+{{- range site.Data.checkin_events -}}
+  {{- $start := time.AsTime (printf "%s+08:00" (((time.AsTime .date).Add (time.ParseDuration "8h")).Format "2006-01-02T15:04:05")) -}}
+  {{- $synced := time.AsTime .updated -}}
+  {{- $desc := replace .summary "\n" " " | truncate 110 -}}
+  {{- $params := dict
+      "checkin_id" .id
+      "series" .series
+      "location" .location
+      "summary_text" .summary
+      "body_text" .description
+      "price" .price
+      "description" (printf "%s，%s。%s" ($start.Format "2006/1/2 15:04") .location $desc) -}}
+  {{- $.AddPage (dict
+      "kind" "page"
+      "path" .slug
+      "title" .title
+      "layout" "checkin"
+      "dates" (dict "date" $start "publishDate" $synced "lastmod" $synced)
+      "params" $params) -}}
+{{- end -}}

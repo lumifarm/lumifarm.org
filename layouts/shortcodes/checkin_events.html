@@ -1,0 +1,3 @@
+{{- /* 用法：{{< checkin_events >}} 農法與食農活動；{{< checkin_events "tree-talk" >}} 樹木溝通 */ -}}
+{{- $s := .Get 0 | default "" -}}
+{{- partial "checkin-list.html" (dict "series" $s "empty" (cond (eq $s "") "目前沒有開放報名的場次，新活動會先公告在光農電子報。" "目前沒有開放報名的場次。")) -}}

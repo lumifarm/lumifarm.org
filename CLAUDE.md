@@ -46,6 +46,11 @@
 - `content/footprints.md`（光農足跡）：里程碑手動維護，活動紀錄由 `layouts/shortcodes/event_list.html` 從 `content/events` 自動列出。依內容規則不寫營收金額。
 - 農場從開墾到現在的照片在 `data/farm_journey.yaml`，由 `layouts/shortcodes/farm_journey.html` 產生：光農足跡放全部，首頁（中英文）只放 `home: true` 的四張。
 - `content/get-involved.md`（參與光農）：所有參與方式的總入口，入口在頁尾與網站地圖。
+- **活動獨立頁**（`/events/<日期-代碼>/`）：`.github/workflows/sync-events.yml` 每小時執行 `scripts/sync-events.mjs`，把報名系統的公開活動資訊存進 `data/checkin_events.json`，有變動才提交到 `main`。**不要手動改這個檔**，要改活動內容請到報名系統改。`content/events/_content.gotmpl` 從它產生頁面，版面在 `layouts/events/checkin.html`，JSON-LD 是 Event。
+  - 辦過的活動從報名系統刪除後仍保留；還沒辦就刪除的視為取消，一起移除。網址（`slug`）第一次同步時決定，之後不變。
+  - 標題或摘要含樹木溝通相關字詞的歸在 `tree-talk` 系列：不顯示費用、只放摘要，不出現在活動月曆與光農足跡，只列在 `/tree-talk/`。
+  - 名額與「已結束」由 `assets/js/event-state.js` 在瀏覽器判斷。
+- `content/farm-visit.md`（桃園中壢農場體驗，`/farm-visit/`）：給在地搜尋的入口頁。地點只寫到中壢區，不寫團體價格。
 - `content/partner.md`（合作與邀約，`/partner/`）：給學校、社區、企業團體與媒體的頁面，首頁分流卡片與參與光農都連到這裡。不寫價格。
 - `content/game.md`（食農新日常遊戲介紹，`/game/`）：主選單「學習資源 → 遊玩遊戲」連到這頁，再連到 game.lumifarm.org。遊戲關卡或功能有變動時一起更新，`faq` front matter 會產生 FAQPage。插圖放在 `static/images/game/`（從遊戲 repo 複製）。
 - `content/tree-talk.md`（樹木溝通，`/tree-talk/`）：**獨立的課程系列，和光農主軸（趨合農法、食農教育、合作經濟）分開呈現**，不要放進參與光農、常見問題、光農足跡的里程碑或光農的計畫書；首頁的「近期活動」可以出現樹木溝通場次（由報名系統自動帶入）。入口只有首頁導覽按鈕、頁尾、網站地圖和 `llms.txt`。日程、地點在 `data/tree_talk.yaml`，由 `layouts/shortcodes/tree_schedule.html` 產生總覽圖與日程表；費用先不公開，場地談定才寫名稱。辦完新場次就更新「辦過的活動」。定位為自然體驗，不寫療效；回饋只放統計數字；不放有人臉的照片。帶領者稱「引導師」，不稱「老師」。

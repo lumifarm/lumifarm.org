@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $tree := eq $p.series "tree-talk" -}}
+{{- $weekday := dict "Sun" "日" "Mon" "一" "Tue" "二" "Wed" "三" "Thu" "四" "Fri" "五" "Sat" "六" -}}
+{{- $signup := printf "https://checkin.lumifarm.org/#/event?id=%s" $p.checkin_id -}}
+<article class="lf-event prose" data-event-id="{{ $p.checkin_id }}" data-event-start="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+  {{- if $tree }}
+  <p class="lf-event-crumb"><a href="/tree-talk/">樹木溝通（獨立課程系列）</a></p>
+  {{- else }}
+  <p class="lf-event-crumb"><a href="/events/">活動月曆</a></p>
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+  <p class="lf-event-ended" data-when="past" hidden>這場活動已經結束，謝謝每一位來參加的朋友。</p>
+  <dl class="lf-event-facts natural-card">
+    <div><dt>🕒 時間</dt><dd>{{ .Date.Format "2006 年 1 月 2 日" }}（{{ index $weekday (.Date.Format "Mon") }}）{{ .Date.Format "15:04" }}</dd></div>
+    {{- with $p.location }}<div><dt>📍 地點</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- if not $tree }}<div><dt>💰 費用</dt><dd>{{ if gt (int $p.price) 0 }}NT${{ int $p.price }}{{ else }}免費{{ end }}</dd></div>{{ end }}
+    <div data-seats data-when="upcoming" hidden><dt>🎟️ 名額</dt><dd></dd></div>
+  </dl>
+  <p class="lf-post-cta" data-when="upcoming"><a class="lf-btn-leaf" href="{{ $signup }}" target="_blank" rel="noopener noreferrer">我要報名 →</a></p>
+  {{- with $p.summary_text }}
+  <p class="lf-event-summary">{{ range $i, $l := split . "\n" }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
+  {{- end }}
+  {{- with $p.body_text }}
+  <h2>活動介紹</h2>
+  {{- range split (replaceRE `\n{2,}` "\n\n" .) "\n\n" }}
+  <p>{{ range $i, $l := split . "\n" }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
+  {{- end }}
+  {{- end }}
+  <p class="lf-post-cta" data-when="upcoming"><a class="lf-btn-leaf" href="{{ $signup }}" target="_blank" rel="noopener noreferrer">到報名系統看詳情並報名 →</a></p>
+  <p class="lf-post-cta" data-when="past" hidden><a class="lf-btn-leaf" href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer">看近期活動 →</a>{{ if $tree }}<a href="/tree-talk/">認識樹木溝通 →</a>{{ else }}<a href="/footprints/">看光農足跡 →</a>{{ end }}</p>
+  <p class="lf-source">活動資訊以<a href="{{ $signup }}" target="_blank" rel="noopener noreferrer">報名系統的活動頁</a>為準。有問題歡迎來信 <a href="mailto:info@lumifarm.org">info@lumifarm.org</a>。</p>
+</article>
+{{ partial "event-state.html" . }}
+{{ end }}

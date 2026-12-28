@@ -108,6 +108,12 @@ theme = 'blowfish'
     weight = 220
 
   [[menu.main]]
+    name = "農場體驗"
+    parent = "action"
+    pageRef = "/farm-visit"
+    weight = 225
+
+  [[menu.main]]
     name = "志工招募"
     parent = "action"
     pageRef = "/volunteer"
