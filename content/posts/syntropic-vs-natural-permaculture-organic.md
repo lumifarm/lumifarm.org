@@ -1,6 +1,5 @@
 ---
 title: "趨合農法、自然農法、樸門、有機農業差在哪裡？"
-draft: true
 slug: syntropic-vs-natural-permaculture-organic
 date: 2026-12-28T08:00:00+08:00
 description: "趨合農法是種植與管理的方法，自然農法重視減少人為介入，樸門是一套設計系統，有機農業在台灣有法律定義與驗證。光農合作社群用一張表整理四者的差別，並附上資料來源。"
