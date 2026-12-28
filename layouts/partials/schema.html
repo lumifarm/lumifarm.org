@@ -118,6 +118,31 @@
         "organizer" (dict "@id" $orgID)) -}}
   {{- end -}}
   {{- $graph = $graph | append $org -}}
+{{- else if .Params.checkin_id -}}
+  {{- /* 報名系統同步過來的活動獨立頁 */ -}}
+  {{- $signup := printf "https://checkin.lumifarm.org/#/event?id=%s" .Params.checkin_id -}}
+  {{- $online := in .Params.location "線上" -}}
+  {{- $tree := eq .Params.series "tree-talk" -}}
+  {{- $ev := dict
+      "@type" "Event"
+      "name" .Title
+      "url" .Permalink
+      "description" .Params.description
+      "inLanguage" site.LanguageCode
+      "startDate" (.Date.Format "2006-01-02T15:04:05-07:00")
+      "eventStatus" "https://schema.org/EventScheduled"
+      "eventAttendanceMode" (printf "https://schema.org/%sEventAttendanceMode" (cond $online "Online" "Offline"))
+      "image" (slice (absURL (cond $tree "/images/tree-talk/banner.jpg" "/images/farm-journey/10-now.jpg")))
+      "organizer" (dict "@id" $orgID) -}}
+  {{- if $online -}}
+    {{- $ev = merge $ev (dict "location" (dict "@type" "VirtualLocation" "url" $signup)) -}}
+  {{- else -}}
+    {{- $ev = merge $ev (dict "location" (dict "@type" "Place" "name" .Params.location "address" (dict "@type" "PostalAddress" "addressLocality" .Params.location "addressCountry" "TW"))) -}}
+  {{- end -}}
+  {{- if not $tree -}}
+    {{- $ev = merge $ev (dict "offers" (dict "@type" "Offer" "price" (int .Params.price) "priceCurrency" "TWD" "url" $signup)) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $ev $org -}}
 {{- else if .Params.faq -}}
   {{- $questions := slice -}}
   {{- range .Params.faq -}}
@@ -178,7 +203,9 @@
 {{- /* 麵包屑：首頁 › 分類 › 本頁 */ -}}
 {{- if not .IsHome -}}
   {{- $crumbs := slice -}}
-  {{- range .Ancestors.Reverse -}}
+  {{- $ancestors := .Ancestors.Reverse -}}
+  {{- if eq .Params.series "tree-talk" -}}{{- $ancestors = slice site.Home (site.GetPage "/tree-talk") -}}{{- end -}}
+  {{- range $ancestors -}}
     {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (cond .IsHome (cond $isEn "Home" "首頁") .Title) "item" .Permalink) -}}
   {{- end -}}
   {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}

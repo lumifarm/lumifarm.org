@@ -1,0 +1,4 @@
+{{- /* 依現在時間切換活動頁與活動清單的「即將舉辦／已結束」，並即時讀取名額 */ -}}
+{{- with resources.Get "js/event-state.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

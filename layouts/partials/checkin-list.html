@@ -1,0 +1,16 @@
+{{- /* 報名系統同步過來、還沒舉辦的活動清單，連到官網的活動獨立頁。series 空字串＝農法與食農活動，"tree-talk"＝樹木溝通 */ -}}
+{{- $weekday := dict "Sun" "日" "Mon" "一" "Tue" "二" "Wed" "三" "Thu" "四" "Fri" "五" "Sat" "六" -}}
+<div class="lf-event-list" data-event-list>
+  {{- $n := 0 }}
+  {{- range (where site.RegularPages "Layout" "checkin").ByDate }}
+  {{- if and (eq .Params.series $.series) (gt (.Date.Add (time.ParseDuration "6h")).Unix now.Unix) }}
+  {{- $n = add $n 1 }}
+  <a class="natural-card" href="{{ .RelPermalink }}" data-event-start="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+    <span>{{ .Date.Format "2006/1/2" }}（{{ index $weekday (.Date.Format "Mon") }}）{{ .Date.Format "15:04" }}{{ with .Params.location }}・{{ . }}{{ end }}</span>
+    <strong>{{ .Title }} →</strong>
+  </a>
+  {{- end }}
+  {{- end }}
+  <p data-empty{{ if $n }} hidden{{ end }}>{{ .empty }}</p>
+</div>
+{{ partial "event-state.html" . }}

@@ -12,7 +12,7 @@ showDate: false
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">
     <h3 style="margin-top: 0; color: var(--color-leaf);">🎫 參加活動</h3>
     <p>趨合農法實作、樹木溝通、食農合作工作坊，以及線上分享會。用 Google 帳號登入就能報名，現場掃 QR Code 報到。</p>
-    <p style="margin-bottom: 0;"><a href="https://checkin.lumifarm.org/"><strong>看近期活動 →</strong></a></p>
+    <p style="margin-bottom: 0;"><a href="https://checkin.lumifarm.org/"><strong>看近期活動 →</strong></a>　<a href="/farm-visit/"><strong>農場體驗怎麼玩 →</strong></a></p>
   </div>
 
   <div class="natural-card" style="padding: 24px; border-radius: 16px;">

@@ -51,12 +51,17 @@
     </div>
 </div>
 
+<section class="prose" style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 3rem;">
+  <h2>即將舉辦</h2>
+  {{ partial "checkin-list.html" (dict "series" "" "empty" "目前沒有開放報名的場次，新活動會先公告在光農電子報。") }}
+</section>
+
 <script>
 // 1. 抓取後台活動 (使用最高權限的抓法，無視任何層級限制)
 const events = [
-    {{ range where .Site.RegularPages "Section" "events" }}
+    {{ range where (where .Site.RegularPages "Section" "events") "Params.series" "ne" "tree-talk" }}
     {
-        title: "{{ .Title }}",
+        title: "{{ .Title | htmlEscape }}",
         date: "{{ .Date.Format "2006-01-02" }}",
         displayDate: "{{ .Date.Format "2006.01.02" }}",
         link: "{{ if .Params.link }}{{ .Params.link }}{{ else }}{{ .Permalink }}{{ end }}"
