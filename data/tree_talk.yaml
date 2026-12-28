@@ -31,7 +31,6 @@ series:
     teacher: 林奕衡（趨合農法）、引導師如芸（靈魂與土地的連結）
 
 sessions:
-  - { series: online, date: "2026-12-30", note: 2027 年度說明會, link: "https://checkin.lumifarm.org/#/event?id=MX2zJhJJnrwwV31VelXz" }
   - { series: flower, date: "2027-02-13", signup: "2027-01" }
   - { series: online, date: "2027-03-19", signup: "2027-03" }
   - { series: flower, date: "2027-03-20", signup: "2027-02" }
