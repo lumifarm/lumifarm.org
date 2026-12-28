@@ -29,7 +29,7 @@ showWordCount: false
     <img src="/images/volunteer-recruitment.webp" alt="光農共餐志工" style="border-radius: 15px; width: 100%; height: auto; box-shadow: 0 10px 30px rgba(63,50,38,0.25); display: block; margin: 0 auto;">
   </div>
   <div style="flex: 1.5 1 280px; max-width: 100%; box-sizing: border-box; text-align: left;">
-    <h2 style="margin-top: 0; color: var(--color-leaf); font-size: 1.6rem;">🌿 2026 每月共學共餐志工招募｜在泥土中找回生活的節奏</h2>
+    <h2 style="margin-top: 0; color: var(--color-leaf); font-size: 1.6rem;">🌿 2027 每月共學共餐志工招募｜在泥土中找回生活的節奏</h2>
     <p style="line-height: 1.8; opacity: 0.9;">想要感受雙手沾滿泥土的療癒感嗎？光農合作社群即將舉辦每月一次的「農務共食日」！我們邀請你一起走入田間，從整地中學習與自然共處。除了能夠在舒適的環境下進行勞動，並加入田邊的野餐派對。農場將準備特製點心，也邀請你帶一道菜與大家分享（一人一菜），讓我們在汗水後共享美味。</p>
     <ul style="list-style: none; padding: 0; margin-top: 1.5rem; margin-bottom: 2rem;">
       <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px;"><span style="color: var(--color-leaf); margin-top: 4px;">■</span> <span><strong>時間：</strong> 每月一天週末</span></li>

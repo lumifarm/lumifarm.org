@@ -164,6 +164,8 @@
   {{- with .Lastmod -}}{{- $article = merge $article (dict "dateModified" (.Format $iso8601)) -}}{{- end -}}
   {{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" .) -}}{{- end -}}
   {{- with .Params.translator -}}{{- $article = merge $article (dict "translator" (dict "@id" $orgID)) -}}{{- end -}}
+  {{- /* 翻譯或改寫自別處的文章：原文網址 */ -}}
+  {{- with .Params.source_url -}}{{- $article = merge $article (dict "isBasedOn" .) -}}{{- end -}}
   {{- /* 圖片：front matter 的 image，沒有就用內文第一張圖 */ -}}
   {{- $img := .Params.image -}}
   {{- if not $img -}}
