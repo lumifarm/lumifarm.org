@@ -35,8 +35,9 @@
 
 ## AEO（讓 AI 找得到我們）相關檔案
 
-- `layouts/partials/schema.html`：JSON-LD。首頁輸出 Organization + Person，`/about/` 輸出 AboutPage，有 `faq` front matter 的頁面輸出 FAQPage，其他頁面輸出 Article。
+- `layouts/partials/schema.html`：JSON-LD。首頁輸出 Organization + Person，`/about/` 輸出 AboutPage，有 `faq` front matter 的頁面輸出 FAQPage，`posts` 與 `events` 的內頁輸出 Article（圖片取 front matter 的 `image`，沒有就用內文第一張），其他頁面輸出 WebPage／CollectionPage；首頁以外都有 BreadcrumbList。Google 在 2026 年 5 月停用 FAQ 複合式搜尋結果，FAQPage 只留給其他搜尋引擎與 AI 參考。
 - `content/faq.md`：常見問題，`faq` front matter 同時產生頁面和 FAQPage。
+- `content/posts/2026-04-05-test.md`（什麼是趨合農法）：官網搜尋與 AI 流量的主力，網址不要改。開頭的定義、實踐段落與常見問題是光農自己寫的，中間是翻譯內容，不要改寫譯文；常見問題寫在內文，不要改用 `faq` front matter（會讓它不再是 Article）。
 - `static/llms.txt`：給 AI 的網站摘要。新增重要頁面時記得更新。
 - `static/_redirects`：舊網址的 301 轉址。文章改網址時寫在這裡，不要用 front matter 的 `aliases`（Hugo 的轉址頁帶 noindex，Search Console 會回報）。
 - `static/robots.txt`：放行 AI 搜尋即時抓取的爬蟲，擋掉收集訓練資料的爬蟲。不要隨意改。

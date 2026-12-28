@@ -1,6 +1,6 @@
 ---
-title: "志工招募"
-description: "加入光農合作社群，在泥土中找回生活的節奏，與我們一起實踐永續農業。"
+title: "桃園中壢農務志工招募"
+description: "每月一天週末，在桃園中壢的樸爪農園一起整地、照顧食物森林，再來場一人一菜的田邊野餐。不需要農業經驗，歡迎加入光農合作社群的農務志工。"
 type: "page"
 showDate: false
 showAuthor: false
@@ -33,9 +33,10 @@ showWordCount: false
     <p style="line-height: 1.8; opacity: 0.9;">想要感受雙手沾滿泥土的療癒感嗎？光農合作社群即將舉辦每月一次的「農務共食日」！我們邀請你一起走入田間，從整地中學習與自然共處。除了能夠在舒適的環境下進行勞動，並加入田邊的野餐派對。農場將準備特製點心，也邀請你帶一道菜與大家分享（一人一菜），讓我們在汗水後共享美味。</p>
     <ul style="list-style: none; padding: 0; margin-top: 1.5rem; margin-bottom: 2rem;">
       <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px;"><span style="color: var(--color-leaf); margin-top: 4px;">■</span> <span><strong>時間：</strong> 每月一天週末</span></li>
-      <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px;"><span style="color: var(--color-leaf); margin-top: 4px;">■</span> <span><strong>地點：</strong> 樸爪農園</span></li>
+      <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px;"><span style="color: var(--color-leaf); margin-top: 4px;">■</span> <span><strong>地點：</strong> 樸爪農園（桃園市中壢區），詳細位置寫在活動頁</span></li>
       <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px;"><span style="color: var(--color-leaf); margin-top: 4px;">■</span> <span><strong>活動：</strong> 友善農耕體驗 + Potluck 共食派對</span></li>
     </ul>
+    <p style="margin: 0;"><a class="lf-btn-leaf" href="https://checkin.lumifarm.org/" target="_blank" rel="noopener noreferrer">看近期場次並報名 →</a></p>
   </div>
 </div>
 

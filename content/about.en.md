@@ -1,6 +1,6 @@
 ---
-title: About Us
-description: "Luminous Farmers' Network is a food-and-farming community founded by Lin Yi-Heng in Zhongli, Taoyuan, Taiwan, in 2024. We grow a food forest at Puzhua Farm with syntropic farming. Read about our vision, our farm and our founder."
+title: "About Us: A Food-and-Farming Community in Zhongli, Taiwan"
+description: "We grow a food forest with syntropic farming in Zhongli, Taiwan, and run workshops, farm days and shared meals that anyone can join. Meet Luminous Farmers' Network, Puzhua Farm and our founder, Lin Yi-Heng."
 ---
 Luminous Farmers' Network (光農合作社群) is a food-and-farming community **founded by Lin Yi-Heng in Zhongli District, Taoyuan City, Taiwan, in March 2024**. We grow a food forest using **syntropic farming**, and we connect local young farmers, community care centers and city residents through workshops, farm days and shared meals. We believe farming does more than produce food. It can also repair ecosystems and bring people together.
 
